@@ -1,4 +1,6 @@
-Primera versión de ADN Ritmo.
+Los botones vibran al tocarlos y el registro de errores queda más limpio.
+
+Lo que trae ADN Ritmo:
 
 - Nueve ritmos con bases propias: cumbia, cuarteto, reggaetón, trap, salsa, bachata, house, funk y caminata.
 - Arranca sola cuando te ve de cuerpo entero, y avisa si algo queda afuera.

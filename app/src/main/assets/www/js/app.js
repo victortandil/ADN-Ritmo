@@ -19,7 +19,7 @@ const EM = { cumbia: '🪗', cuarteto: '🎹', reggaeton: '🔊', trap: '🎤', 
 const P = { tema: G.pref('tema') || 'vidrio', seg: G.pref('seg') || 20, camara: G.pref('camara') || 'user', nombre: G.pref('nombre') || '', vib: G.pref('vib') !== false }; cfg.vib = P.vib;
 const guardaPref = (k, v) => { P[k] = v; G.pref(k, v); };
 const errores = []; const anotar = (m, x) => { errores.push(`${new Date().toLocaleTimeString()} ${m} ${x || ''}`.slice(0, 600)); if (errores.length > 40) errores.shift(); };
-addEventListener('error', e => anotar(e.message, `${e.filename}:${e.lineno}`)); addEventListener('unhandledrejection', e => anotar('promesa', e.reason && (e.reason.stack || e.reason))); const ce = console.error; console.error = (...a) => { anotar(a.map(x => x && x.stack || String(x)).join(' ')); ce(...a); };
+addEventListener('error', e => anotar(e.message, `${e.filename}:${e.lineno}`)); addEventListener('unhandledrejection', e => anotar('promesa', e.reason && (e.reason.stack || e.reason))); const ce = console.error; console.error = (...a) => { if (!/^INFO/.test(a[0])) anotar(a.map(x => x && x.stack || String(x)).join(' ')); ce(...a); };
 { const c = nat.cierre(); if (c) anotar('Cierre anterior', c); }
 function ponerTema() { const t = THEMES[P.tema] || THEMES.vidrio; apply(t); document.documentElement.dataset.tema = THEMES[P.tema] ? P.tema : 'vidrio'; document.documentElement.classList.toggle('claro', !!t.light); window.Nativo && Nativo.bars(!t.light, t.bg[1]); }
 
