@@ -34,6 +34,28 @@ def video(w, f): # el video se le pasa a la página en memoria
         time.sleep(2)
         if w.js('return !!document.querySelector(".poster")||!document.querySelector("#hoja").hidden'): return
     raise RuntimeError('el análisis no terminó: ' + str(w.js('return [document.body.innerText.slice(0,300),__adn.errores]')))
+def tocar(*textos, espera=12): # toca un botón del sistema por su texto
+    for i in range(espera):
+        x = sh('uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml')
+        for n in re.findall(r'<node [^>]*>', x):
+            d = dict(re.findall(r'([\w-]+)="([^"]*)"', n))
+            if d.get('text', '').lower() in [t.lower() for t in textos]: b = list(map(int, re.findall(r'\d+', d['bounds']))); sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); return True
+        time.sleep(1.5)
+    return False
+def carpeta(w): # carga la carpeta Music con el selector real de Android
+    for c, f in (('Cumbia', 'Tema de prueba.mp3'), ('varios', 'La Mona Jimenez - Prueba.mp3')): sh(f'mkdir -p "/sdcard/Music/{c}"'); adb('push', 'pruebas/cancion.mp3', f'/sdcard/Music/{c}/{f}')
+    w.js('__adn.musica()'); time.sleep(2); shot('14_musica'); w.js('[...document.querySelectorAll("button")].find(b=>/Cargar una carpeta/.test(b.textContent)).click()'); time.sleep(5); shot('15_selector')
+    a = tocar('Use this folder', 'Usar esta carpeta'); time.sleep(2); b = tocar('Allow', 'Permitir'); log('selector de carpeta', a, b); assert a and b, 'no se pudo elegir la carpeta'
+    for i in range(40):
+        time.sleep(1.5); t = w.js('return document.querySelector("#app").innerText')
+        if 'Así quedan' in t: break
+    log('reparto', t); shot('16_reparto'); assert 'Reconocidas (2)' in t
+    w.js('[...document.querySelectorAll("button")].find(b=>/^Agregar/.test(b.textContent.trim())).click()'); time.sleep(3)
+    log('canciones', w.js('return Object.entries(await __adn.M.porEstilo()).map(([k,v])=>[k,v.map(c=>[c.nombre,c.bpm,c.desde])])'))
+    # tras cerrar y abrir la app el permiso tiene que seguir
+    sh(f'am force-stop {PKG}'); time.sleep(2); sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(7)
+    r = w.js('const L=await __adn.M.porEstilo();const r=await __adn.M.recorte(L.cumbia[0],10);return [r.titulo,r.bpm,r.dur,r.buffer.length]'); log('suena después de reiniciar', r); assert r[3] > 200000
+    w.js('__adn.elegir("camara")'); time.sleep(2); w.js('document.querySelector("[data-id=cumbia]").click()'); time.sleep(3); shot('17_con_cancion'); return w
 def app():
     adb('install', '-r', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300); log(sh('dumpsys webviewupdate | grep -i "current webview"').strip())
     sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(6); shot('1_bienvenida'); w.js('[...document.querySelectorAll("button")].find(b=>/Empezar/.test(b.textContent)).click()'); time.sleep(3); shot('2_ayuda'); w.js('__back()'); time.sleep(1); shot('3_inicio')
@@ -55,6 +77,7 @@ def app():
         if re.search('hooser|esolver', act): break
     log('compartir', act.strip()[:200]); shot('9_compartir'); sh('input keyevent 4'); time.sleep(2)
     w.js('__adn.perfiles()'); time.sleep(2); shot('10_perfiles'); w.js('__adn.fantasmas()'); time.sleep(2); shot('11_fantasmas'); w.js('document.querySelector(".sel").click()'); time.sleep(15); shot('12_fantasma'); log('fantasma', w.js('return [document.querySelector(".cart")?.innerText,__adn.errores]')); w.js('__back()'); time.sleep(1)
+    w = carpeta(w); w.js('__back()'); time.sleep(1)
     w.js('__adn.P.tema="caramelo";__adn.G.pref("tema","caramelo");location.reload()'); time.sleep(8); shot('13_caramelo'); log('buscar versión', w.js('const n=await import("/js/nativo.js");try{return await n.buscarVersion()||"al día"}catch(e){return "error "+e.message}'))
 def actualizar():
     adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())

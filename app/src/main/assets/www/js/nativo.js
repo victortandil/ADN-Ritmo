@@ -33,3 +33,9 @@ export async function buscarVersion() {
   const j = await r.json(), a = (j.assets || []).find(x => x.name.endsWith('.apk')); return a && masNueva(j.tag_name, version) ? { v: j.tag_name.replace(/^v/, ''), url: a.browser_download_url, notas: j.body || '' } : null;
 }
 export function instalar(url, cb) { avisoUpd = cb; N ? N.install(url) : cb('error', 'Solo disponible en la app'); }
+
+// ---------- canciones: en el teléfono se guarda una referencia al archivo; en un navegador, el archivo mismo ----------
+const delNavegador = (carpeta) => new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.accept = 'audio/*'; if (carpeta) i.webkitdirectory = true; i.onchange = () => r([...i.files].filter(f => f.type.startsWith('audio/') || /\.(mp3|m4a|aac|ogg|opus|flac|wav)$/i.test(f.name)).map(f => ({ blob: f, nombre: f.name, peso: f.size, carpeta: (f.webkitRelativePath || '').split('/').slice(0, -1).join('/') }))); i.oncancel = () => r(null); i.click(); });
+export async function elegirCanciones(carpeta) { if (!N) return delNavegador(carpeta); const t = await pedir(id => carpeta ? N.pickFolder(id) : N.pickSongs(id)); return t ? JSON.parse(t) : null; }
+export async function datosCancion(c) { if (!N || !c.ref) return {}; try { return JSON.parse(await pedir(id => N.songInfo(id, c.ref))); } catch (_) { return {}; } }
+export async function leerCancion(c) { if (c.blob) return c.blob.arrayBuffer(); const u = N ? N.openSong(c.ref) : ''; if (!u) throw new Error('la canción ya no está en el teléfono'); const r = await fetch(u + '?raw'); if (!r.ok) throw new Error('no se pudo leer la canción'); return r.arrayBuffer(); }

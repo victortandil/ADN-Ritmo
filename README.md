@@ -7,7 +7,7 @@
 ## Cómo está hecha
 
 - `app/src/main/java`: contenedor de Android (cámara, galería, compartir, actualización).
-- `app/src/main/assets/www`: la app. `musica.js` sintetiza las bases, `cuerpo.js` detecta el cuerpo, `analisis.js` calcula los rasgos, `sello.js` dibuja la huella y `fantasma.js` compara dos bailes.
+- `app/src/main/assets/www`: la app. `musica.js` sintetiza las bases, `canciones.js`, `estilos.js` y `tempo.js` manejan la música propia, `cuerpo.js` detecta el cuerpo, `analisis.js` calcula los rasgos, `sello.js` dibuja la huella y `fantasma.js` compara dos bailes.
 - `pruebas`: se corren solas en un Android emulado antes de publicar.
 
 Para publicar una versión: subir `version.properties` (nombre y código), escribir `NOVEDADES.md` y mandar a `main`. GitHub compila, prueba y publica; la app avisa.

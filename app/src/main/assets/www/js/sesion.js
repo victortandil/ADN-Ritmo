@@ -5,9 +5,11 @@ export function audio() { if (!ctx) { ctx = new AudioContext({ latencyHint: 'int
 const sfx = {}; export async function sonar(n, v = .5) { try { const c = audio(); sfx[n] = sfx[n] || fetch(`sfx/gen-${n}.m4a`).then(r => r.arrayBuffer()).then(b => c.decodeAudioData(b)); const s = c.createBufferSource(), g = c.createGain(); s.buffer = await sfx[n]; g.gain.value = v; s.connect(g).connect(c.destination); s.start(); } catch (e) { console.warn('sonido', n, e); } }
 // ---------- música en otro hilo ----------
 let W, nw = 0; const pend = {}, cache = new Map();
+const taller = (datos, pasar = []) => { if (!W) { W = new Worker(new URL('./musica-taller.js', import.meta.url), { type: 'module' }); W.onmessage = e => { const { n, r, error } = e.data, p = pend[n]; delete pend[n]; if (p) error ? p[1](new Error(error)) : p[0](r); }; W.onerror = e => { for (const n in pend) { pend[n][1](new Error(e.message || 'música')); delete pend[n]; } }; } return new Promise((ok, no) => { pend[++nw] = [ok, no]; W.postMessage({ n: nw, ...datos }, pasar); }); };
 export function componer(id, seg) { const k = id + seg; if (cache.has(k)) return cache.get(k); if (cache.size > 6) cache.delete(cache.keys().next().value);
-  if (!W) { W = new Worker(new URL('./musica-taller.js', import.meta.url), { type: 'module' }); W.onmessage = e => { const { n, r, error } = e.data, p = pend[n]; delete pend[n]; error ? p[1](new Error(error)) : p[0](r); }; W.onerror = e => { for (const n in pend) { pend[n][1](new Error(e.message || 'música')); delete pend[n]; } }; }
-  const P = new Promise((ok, no) => { pend[++nw] = [ok, no]; W.postMessage({ n: nw, id, seg }); }).then(r => { const b = audio().createBuffer(2, r.ch[0].length, 44100); r.ch.forEach((c, i) => b.copyToChannel(c, i)); return { ...r, ch: null, buffer: b }; }); P.catch(() => cache.delete(k)); cache.set(k, P); return P; }
+  const P = taller({ id, seg }).then(r => { const b = audio().createBuffer(2, r.ch[0].length, 44100); r.ch.forEach((c, i) => b.copyToChannel(c, i)); return { ...r, ch: null, buffer: b }; }); P.catch(() => cache.delete(k)); cache.set(k, P); return P; }
+/** x: audio mono; se entrega al taller (acá queda vacío). */
+export const estudiar = (x, sr, estilo) => taller({ x, sr, estilo }, [x.buffer]);
 export function tocar(buffer, cuando = 0, destino = salida) { const s = audio().createBufferSource(); s.buffer = buffer; s.connect(destino); s.start(cuando); return s; }
 // ---------- cuadros ----------
 export class Sesion {

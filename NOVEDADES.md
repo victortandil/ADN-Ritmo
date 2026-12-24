@@ -1,10 +1,7 @@
-Los botones vibran al tocarlos y el registro de errores queda más limpio.
+Ahora podés bailar con tu propia música.
 
-Lo que trae ADN Ritmo:
-
-- Nueve ritmos con bases propias: cumbia, cuarteto, reggaetón, trap, salsa, bachata, house, funk y caminata.
-- Arranca sola cuando te ve de cuerpo entero, y avisa si algo queda afuera.
-- Graba el video con tu esqueleto y arma tu sello, tus rasgos y tu perfil.
-- También con videos de tu galería.
-- Modo fantasma: bailá encima de otro registro y sumá puntos según el parecido.
-- Nueve temas y actualización desde la app.
+- Cargá canciones en cada estilo: suenan esas en la vista previa y al bailar, en lugar de las bases de la app.
+- Cargá una carpeta entera: la app analiza cada canción, la reparte por ritmo y te muestra la lista para corregirla. Con barra de progreso y porcentaje.
+- Calcula el tempo de cada canción. Si se equivoca, lo marcás tocando al pulso.
+- Elegí desde dónde empieza cada tema, o cuál suena siempre.
+- El fantasma baila con la misma canción que usaste.
