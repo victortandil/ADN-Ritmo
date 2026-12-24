@@ -62,8 +62,10 @@ class Mesa {
       for (const d of [225, 556]) { const b = new Float32Array(d); let j = 0; for (let i = 0; i < this.n; i++) { const y = b[j], x = w[i]; b[j] = x + y * .5; if (++j === d) j = 0; w[i] = y - x; } }
       for (let i = 0; i < this.n; i++) out[i] += w[i] * .5;
     }
-    biquad(this.L, 'hp', 32); biquad(this.R, 'hp', 32);
-    let s = 0; const a = Math.floor(dur * SR); for (let i = 0; i < a; i++) s += this.L[i] ** 2 + this.R[i] ** 2; const g = .24 / Math.sqrt(s / (2 * a) || 1); // mismo volumen para todos
+    biquad(this.L, 'hp', 38); biquad(this.R, 'hp', 38); const a = Math.floor(dur * SR); let s = 0;
+    for (const x of [this.L, this.R]) { const me = biquad(Float32Array.from(x), 'hp', 150, .6), hi = biquad(Float32Array.from(x), 'hp', 3200, .6); for (let i = 0; i < this.n; i++) x[i] = x[i] * .3 + me[i] + Math.tanh((x[i] - me[i]) * 2.4) * .1 + hi[i] * .5; // menos graves y más brillo: el parlante del teléfono casi no reproduce lo que está abajo de 200 Hz
+      const m = biquad(Float32Array.from(x), 'hp', 200); for (let i = 0; i < a; i++) s += m[i] ** 2; }
+    const g = .17 / Math.sqrt(s / (2 * a) || 1); // mismo volumen para todos, medido en lo que se escucha
     const fin = Math.floor((dur + .05) * SR), cola = this.n - fin;
     for (let i = 0; i < this.n; i++) { const f = i < fin ? 1 : (1 - (i - fin) / cola) ** 2; this.L[i] = Math.tanh(this.L[i] * g * 1.1) * .95 * f; this.R[i] = Math.tanh(this.R[i] * g * 1.1) * .95 * f; }
     return [this.L, this.R];

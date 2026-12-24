@@ -11,7 +11,7 @@ export function preparar() {
   return carga || (carga = (async () => {
     const c = document.createElement('canvas'); c.width = 360; c.height = 640; c.getContext('2d').fillRect(0, 0, 360, 640);
     const medir = () => { let t = 0; for (let i = 0; i < 6; i++) { const a = performance.now(); det.detectForVideo(c, ++reloj); if (i > 2) t += performance.now() - a; } return t / 3; };
-    try { det = await crear('full', true); tipo = 'full'; medir(); } catch (e) { console.warn('sin GPU', e); gpu = false; det = await crear('full', false); tipo = 'full'; }
+    try { if (window.__sinGPU) throw new Error('prueba sin GPU'); det = await crear('full', true); tipo = 'full'; medir(); } catch (e) { console.warn('sin GPU', e); gpu = false; det = await crear('full', false); tipo = 'full'; }
     if (medir() > 34) { try { const l = await crear('lite', gpu); det.close(); det = l; tipo = 'lite'; medir(); } catch (e) { console.warn('modelo liviano', e); } }
     return estado();
   })().catch(e => { carga = null; throw e; }));

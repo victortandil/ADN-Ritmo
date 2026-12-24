@@ -39,7 +39,7 @@ def app():
     sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(6); shot('1_bienvenida'); w.js('[...document.querySelectorAll("button")].find(b=>/Empezar/.test(b.textContent)).click()'); time.sleep(3); shot('2_ayuda'); w.js('__back()'); time.sleep(1); shot('3_inicio')
     log('equipo', w.js('return Nativo.device()')); log('grabación', w.js('return ["video/mp4;codecs=avc1.42E01F,mp4a.40.2","video/mp4","video/webm;codecs=vp8,opus"].map(x=>x+": "+MediaRecorder.isTypeSupported(x))'))
     # el codificador H.264 cierra el emulador de GitHub: acá se graba en VP8; el MP4 se prueba en el teléfono
-    w.js('window.__tipoPrueba="video/webm;codecs=vp8,opus"'); log('modelo', w.js('const t=performance.now();const e=await __adn.preparar();return [e,Math.round(performance.now()-t)]'))
+    w.js('window.__tipoPrueba="video/webm;codecs=vp8,opus";window.__sinGPU=true'); log('modelo', w.js('const t=performance.now();const e=await __adn.preparar();return [e,Math.round(performance.now()-t)]'))
     w.js('__adn.elegir("camara")'); time.sleep(2); shot('4_ritmos'); w.js('document.querySelector("[data-id=cumbia]").click()'); time.sleep(4); log('vista previa', w.js('return !!document.querySelector(".suena")||"terminó"'))
     w.js('__adn.camara(["cumbia"])'); time.sleep(25); shot('5_camara'); r = w.js('const c=document.querySelector(".cam canvas");return [c&&c.width,c&&c.height,document.querySelector(".cart")?.innerText,__adn.errores]'); log('cámara', r); assert r[0] and r[0] != 300, 'la cámara no dio imagen'
     w.js('__back()'); time.sleep(2)
