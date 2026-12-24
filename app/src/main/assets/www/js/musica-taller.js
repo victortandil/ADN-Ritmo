@@ -2,7 +2,7 @@
 import { componer, SR } from './musica.js';
 import { RITMOS, ritmo } from './ritmos.js';
 import { tempo, mejorParte, dibujo, parecido } from './tempo.js';
-let moldes; const patrones = () => moldes || (moldes = RITMOS.filter(r => r.id !== 'caminata').map(r => { const q = componer(r.id, 16), x = q.ch[0].map((v, i) => (v + q.ch[1][i]) / 2); return { id: r.id, bpm: r.bpm, d: dibujo(x, SR, r.bpm, 0) }; }));
+let moldes; const patrones = () => moldes || (moldes = RITMOS.filter(r => !['caminata', 'soft', 'pop'].includes(r.id)).map(r => { const q = componer(r.id, 16), x = q.ch[0].map((v, i) => (v + q.ch[1][i]) / 2); return { id: r.id, bpm: r.bpm, d: dibujo(x, SR, r.bpm, 0) }; }));
 export function estudiar(x, sr, estilo) {
   const d0 = mejorParte(x, sr, 30), y = x.subarray(d0 * sr, Math.min(x.length, (d0 + 45) * sr)); let e = estilo, nota = null, t;
   if (!e) { // sin ninguna pista escrita: se compara tempo y dibujo rítmico con las bases de la app

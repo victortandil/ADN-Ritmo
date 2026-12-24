@@ -50,6 +50,9 @@ const INST = {
   bronce: (f, d) => biquad(buf(d + .07, t => (sierra(f, 16, t) + sierra(f * 1.004, 16, t, .7)) * .35 * adsr(t, d, .02, .04, .8)), 'lp', 3000),
   colchon: (f, d) => biquad(buf(d + .5, t => (sierra(f, 8, t) + sierra(f * 1.007, 8, t, 1) + sierra(f * .994, 8, t, 2)) * .22 * adsr(t, d, .12, .25, .9)), 'lp', 1100),
   pluma: (f, d) => biquad(buf(d + .2, t => (sierra(f, 10, t) + .7 * sierra(f * 1.008, 10, t, .5)) * .4 * Math.exp(-t * 7) * Math.min(1, t / .003)), 'lp', 2600),
+  distor: (f, d) => biquad(buf(d + .05, t => Math.tanh((sierra(f, 10, t) + sierra(f * 1.498, 8, t, .6) + .6 * sierra(f * 2.003, 6, t)) * 2.4) * .55 * adsr(t, d, .003, .025, .85)), 'lp', 3200),
+  acido: (f, d) => biquad(buf(d + .04, t => Math.tanh(sierra(f, 18, t) * (.5 + 1.6 * Math.exp(-t * 16))) * adsr(t, d, .002, .02, .5)), 'lp', 2400, 3.5),
+  cuerdas: (f, d) => biquad(buf(d + .14, t => (sierra(f, 9, t + .0006 * Math.sin(TAU * 5.4 * t)) + sierra(f * 1.005, 9, t, .8)) * .32 * adsr(t, d, .035, .08, .9)), 'lp', 3400),
   campana: (f, d) => buf(d + .5, t => (Math.sin(TAU * f * t + 1.8 * Math.exp(-t * 6) * Math.sin(TAU * f * 3.5 * t)) * Math.exp(-t * 3.2)) * .6 * Math.min(1, t / .002)),
 };
 // ---------- mezcla ----------
@@ -150,6 +153,73 @@ const TEMAS = {
       [[0, 0, .5], [3, 0, .3], [5, 12, .2], [6, 10, .4], [10, 7, .3], [12, 10, .25], [14, 12, .3]].forEach(([s, k, d]) => z.i('bajoF', r + k > 52 ? r + k - 12 : r + k, B, s, q * d, .5));
       golpes(b % 2 ? '..xo.xo...xo.xx.' : '..xo..xo..xo..x.', (i, g) => v.forEach(m => z.i('rasguido', m, B, i, q * .12, .3 * g, -.35, .1)));
       if (b > 1 && b % 2) [[0, 1], [3, 1], [6, 3]].forEach(([i, d]) => v.forEach(m => z.i('bronce', m, B, i, q * d * .24, .15, .3, .35))); if (b % 4 === 3) golpes('..........x.xx.x', i => z.p('timbal', B, i, .3, .1, .15)); });
+  },
+  rock(z) {
+    const A = ['A', 'A', 'D', 'A', 'G', 'D', 'A', 'E'];
+    z.compases((b, B) => { const c = ac(A[b % 8]), q = z.q, r = enRango(c.r, 40), bj = enRango(c.r, 28);
+      golpes(b % 2 ? 'x.....x.x.......' : 'x.......x.x.....', i => z.p('bombo', B, i, .9)); golpes('....x.......x...', i => { z.p('caja', B, i, .75, 0, .2); z.p('palma', B, i, .15); }); golpes('x.x.x.x.x.x.x.x.', i => z.p(b % 8 > 3 ? 'plato' : 'hh', B, i, b % 8 > 3 ? .05 : i % 4 ? .16 : .24, .3)); if (b % 4 === 0) z.p('plato', B, 0, .26, .2, .2);
+      golpes('x.x.x.x.x.x.x.x.', i => z.i('bajoF', bj, B, i, q * .45, .4)); golpes(b % 2 ? 'x.xx..x.x.x.x.x.' : 'x.xx..x.x..x..x.', (i, g) => z.i('distor', r + (i === 8 && b % 4 === 3 ? 2 : 0), B, i, q * (i % 4 ? .22 : .42), .2, -.35, .15)); golpes('x.......x.......', i => z.i('distor', r + 12, B, i, q * 1.8, .1, .45, .2));
+      if (b > 3) { const e = [57, 60, 62, 64, 67, 69, 72]; (b % 2 ? [[0, 4], [3, 5], [6, 4], [8, 3], [10, 2], [12, 3]] : [[0, 5], [4, 6], [6, 5], [8, 4], [12, 3], [14, 2]]).forEach(([s, k]) => z.i('distor', e[k] + 12, B, s, q * .5, .09, .15, .5)); } if (b % 8 === 7) golpes('........xxxxxxxx', i => z.p(i < 12 ? 'timbal' : 'caja', B, i, .3 + i * .02, (i - 12) / 10)); });
+  },
+  pop(z) {
+    const A = ['C', 'G', 'Am', 'F'];
+    z.compases((b, B) => { const c = ac(A[b % 4]), v = voz(c, 60), q = z.q, r = enRango(c.r, 33);
+      golpes('x...x...x...x...', i => z.p('bomboH', B, i, .85)); golpes('....x.......x...', i => { z.p('palma', B, i, .4, 0, .2); z.p('caja', B, i, .25); }); golpes('..x...x...x...x.', i => z.p('hho', B, i, .14, .25)); for (let i = 0; i < 16; i += 2) z.p('shaker', B, i, i % 4 ? .18 : .1, -.4);
+      golpes('x..x..x.x..x..x.', i => z.i('bajoF', r, B, i, q * .5, .36)); if (b > 0) golpes('x..x..x...x..x..', i => v.forEach(m => z.i('pluma', m, B, i, q * .5, .17, .2, .35))); v.forEach(m => z.i('colchon', m, B, 0, q * 3.8, .06, 0, .4));
+      if (b > 1) (b % 2 ? [[0, 4], [2, 4], [4, 3], [7, 2], [8, 3], [12, 1]] : [[0, 2], [3, 3], [6, 4], [8, 4], [10, 3], [14, 2]]).forEach(([s, k]) => z.i('campana', [...v, v[0] + 12, v[1] + 12][k] + 12, B, s, q * .8, .17, -.2, .45)); });
+  },
+  soft(z) {
+    const A = ['CM7', 'Am7', 'Dm7', 'G7', 'Em7', 'Am7', 'FM7', 'G7'];
+    z.compases((b, B) => { const c = ac(A[b % 8]), v = voz(c, 57), q = z.q, r = enRango(c.r, 36);
+      golpes('x.........x.....', i => z.p('bomboS', B, i, .5)); golpes('....x.......x...', i => z.p('aro', B, i, .3, .1, .4)); for (let i = 0; i < 16; i += 2) z.p('hh', B, i, i % 4 ? .07 : .1, .3); z.i('bajo', r, B, 0, q * 2.2, .5); z.i('bajo', r + 7 > 48 ? r - 5 : r + 7, B, 10, q * 1.2, .38);
+      const e = [v[0], v[1], v[2], v[3] || v[0] + 12, v[1] + 12]; [0, 2, 4, 6, 8, 10, 12, 14].forEach((s, i) => z.i('piano', e[[0, 2, 3, 4, 3, 2, 4, 3][i]], B, s, q * 1.1, .2, -.15, .45)); v.forEach(m => z.i('cuerdas', m + 12, B, 0, q * 3.8, .035, .25, .6)); if (b > 1) (b % 2 ? [[0, 6, 4], [6, 2, 3], [8, 8, 2]] : [[0, 4, 2], [4, 4, 3], [8, 6, 4]]).forEach(([s, d, k]) => z.i('campana', e[k] + 12, B, s, d * q / 4, .16, .15, .6)); });
+  },
+  dance(z) {
+    const A = ['Fm', 'Eb', 'C#', 'Eb'];
+    z.compases((b, B) => { const c = ac(A[b % 4]), v = voz(c, 60), q = z.q, r = enRango(c.r, 33);
+      golpes('x...x...x...x...', i => z.p('bomboH', B, i, 1)); golpes('....x.......x...', i => z.p('palma', B, i, .5, 0, .25)); golpes('..x...x...x...x.', i => { z.p('hho', B, i, .26, .15); z.i('bajoF', r, B, i, q * .42, .46); }); golpes('x.xxx.xxx.xxx.xx', i => z.p('hh', B, i, .1, -.3));
+      if (b > 0) golpes('x..x..x..x..x.x.', i => v.forEach(m => { z.i('pluma', m, B, i, q * .4, .2, -.2, .4); z.i('pluma', m + 12, B, i, q * .4, .12, .25, .4); })); if (b > 1) (b % 2 ? [[0, 3], [3, 3], [6, 2], [8, 4], [11, 3], [14, 2]] : [[0, 2], [3, 2], [6, 3], [9, 4], [12, 3], [14, 3]]).forEach(([s, k]) => z.i('cuerdas', [...v, v[0] + 12, v[1] + 12][k] + 12, B, s, q * .6, .14, .1, .45)); if (b % 4 === 3) golpes('........x.x.xxxx', i => z.p('caja', B, i, .12 + i * .018)); if (b % 4 === 0) z.p('plato', B, 0, .22, 0, .3); });
+  },
+  techno(z) {
+    z.compases((b, B) => { const q = z.q, r = 33;
+      golpes('x...x...x...x...', i => z.p('bomboH', B, i, 1.05)); golpes('..x...x...x...x.', i => z.p('hho', B, i, .24, .1)); for (let i = 0; i < 16; i++) z.p('hh', B, i, i % 4 === 3 ? .16 : .08, .35); if (b > 0) golpes('....x.......x...', i => z.p('palma', B, i, .32, 0, .3)); golpes(b % 2 ? '...x..x...x..x..' : '...x..x......x..', i => z.p('cencerro', B, i, .1, -.4, .3));
+      const n = b % 4 < 2 ? [0, 0, 12, 0, 3, 0, 0, 10, 0, 12, 0, 0, 3, 0, 7, 0] : [0, 0, 12, 0, 5, 0, 0, 10, 0, 12, 0, 1, 3, 0, 7, 12]; n.forEach((k, i) => { if (i % 4) z.i('acido', r + k, B, i, q * .22, .34, 0, .08); }); if (b > 1) golpes('x.....x.........', i => [57, 60, 64].forEach(m => z.i('pluma', m, B, i, q * .5, .16, .2, .7))); if (b % 4 === 3) golpes('............xxxx', i => z.p('caja', B, i, .2)); });
+  },
+  disco(z) {
+    const A = ['Am7', 'Dm7', 'G7', 'CM7', 'FM7', 'Dm7', 'E7', 'E7'];
+    z.compases((b, B) => { const c = ac(A[b % 8]), v = voz(c, 60), q = z.q, r = enRango(c.r, 33);
+      golpes('x...x...x...x...', i => z.p('bombo', B, i, .95)); golpes('....x.......x...', i => { z.p('caja', B, i, .4, 0, .15); z.p('palma', B, i, .28, 0, .2); }); golpes('x.o.x.o.x.o.x.o.', (i, g, k) => z.p(k === 'o' ? 'hho' : 'hh', B, i, k === 'o' ? .24 : .14, .25)); golpes('..xx..xx..xx..xx', i => z.p('conga', B, i, .16, -.45, .1));
+      golpes('x.x.x.x.x.x.x.x.', i => z.i('bajoF', i % 4 === 2 ? r + 12 : r, B, i, q * .4, .46)); golpes('..xo..xo..xo..xo', (i, g) => v.forEach(m => z.i('rasguido', m + 12 > 80 ? m : m + 12, B, i, q * .1, .28 * g, -.4, .1))); if (b > 0) v.forEach(m => z.i('cuerdas', m + 12, B, 0, q * 1.8, .08, .3, .45)); if (b > 1) (b % 2 ? [[8, 0], [10, 1], [12, 2], [14, 3]] : [[8, 3], [11, 2], [14, 1]]).forEach(([s, k]) => z.i('cuerdas', [...v, v[0] + 12][k % 4] + 12, B, s, q * .5, .15, .2, .5)); });
+  },
+  hiphop(z) {
+    const A = ['Dm7', 'Dm7', 'Bb', 'A7'];
+    z.compases((b, B) => { const c = ac(A[b % 4]), v = voz(c, 57), q = z.q, r = enRango(c.r, 31), sw = i => i + (i % 2 ? .28 : 0); // con el balanceo típico
+      golpes(b % 2 ? 'x......x..x.....' : 'x..x...x..x.....', i => z.p('bombo', B, sw(i), i ? .8 : 1)); golpes('....x.......x...', i => z.p('caja', B, i, .85, 0, .15)); for (let i = 0; i < 16; i += 2) z.p('hh', B, i, i % 4 ? .15 : .24, .25); golpes('.......x.......x', i => z.p('hh', B, sw(i), .12, .25));
+      [[0, 0, .9], [7, 0, .4], [10, 7, .6], [14, 10, .3]].forEach(([s, k, d]) => z.i('sub', r + k, B, sw(s), q * d, .42)); golpes('x.....x.........', i => v.forEach(m => z.i('piano', m, B, i, q * 1.1, .15, -.2, .3))); if (b > 1) (b % 2 ? [[4, 3], [6, 2], [8, 1], [11, 2]] : [[2, 2], [4, 3], [8, 3], [10, 2]]).forEach(([s, k]) => z.i('guitarra', v[k % v.length] + 12, B, sw(s), q * .7, .26, .3, .35)); });
+  },
+  merengue(z) {
+    const A = ['C', 'C', 'G7', 'G7', 'G7', 'G7', 'C', 'C'];
+    z.compases((b, B) => { const c = ac(A[b % 8]), v = voz(c, 60), q = z.q, r = enRango(c.r, 36);
+      golpes('x...x...x...x...', i => z.p('bombo', B, i, .7)); golpes('xoooxoooxoooxooo', (i, g, k) => z.p(k === 'x' ? 'guiraL' : 'guiraC', B, i, k === 'x' ? .24 : .15, .4)); golpes(b % 2 ? 'x..xx.x.x.xxx.x.' : 'x...x...x.x.xxxx', (i) => z.p(i % 4 ? 'conga' : 'timbal', B, i, .3, -.35, .1)); golpes('....x.......x...', i => z.p('congaS', B, i, .3, -.3));
+      [0, 4, 8, 12].forEach((s, k) => z.i('bajo', k % 2 ? (r + 7 > 47 ? r - 5 : r + 7) : r, B, s, q * .7, .6)); [0, 2, 3, 5, 6, 8, 10, 11, 13, 14].forEach((s, i) => z.i('piano', [...v, v[0] + 12][[0, 2, 1, 3, 2, 0, 2, 1, 3, 2][i]] + 12, B, s, q * .22, .2, .2, .15)); if (b > 1 && b % 4 >= 2) (b % 2 ? [[0, 1], [3, 1], [6, 2], [12, 3]] : [[0, 2], [4, 1], [6, 1], [8, 4]]).forEach(([s, d]) => v.forEach(m => z.i('bronce', m + 12, B, s, q * d * .22, .12, -.1, .3))); });
+  },
+  reggae(z) {
+    const A = ['Am', 'G', 'F', 'G'];
+    z.compases((b, B) => { const c = ac(A[b % 4]), v = voz(c, 60), q = z.q, r = enRango(c.r, 33);
+      golpes('........x.......', i => { z.p('bomboH', B, i, .95); z.p('aro', B, i, .55, 0, .35); }); golpes('x.x.x.x.x.x.x.x.', i => z.p('hh', B, i, i % 4 === 2 ? .2 : .12, .3)); if (b % 4 === 3) golpes('............x.xx', i => z.p('timbal', B, i, .3, -.2, .3));
+      golpes('....x.......x...', i => v.forEach(m => { z.i('rasguido', m, B, i, q * .25, .34, -.3, .3); z.i('piano', m, B, i, q * .22, .12, .3, .3); })); golpes('..xx..xx..xx..xx', i => v.forEach(m => z.i('organo', m, B, i, q * .16, .06, .25, .2))); [[0, 0, .9], [3, 0, .4], [6, 7, .5], [8, 12, .7], [11, 7, .4], [14, 3, .4]].forEach(([s, k, d]) => z.i('bajo', r + k > 50 ? r + k - 12 : r + k, B, s, q * d, .66)); if (b > 1 && b % 2) [[0, 4], [3, 3], [6, 2], [8, 3]].forEach(([s, k]) => z.i('campana', [...v, v[0] + 12, v[1] + 12][k], B, s, q * .8, .16, .2, .7)); });
+  },
+  tango(z) { // marcato en cuatro y arrastre
+    const A = ['Am', 'Am', 'E7', 'E7', 'E7', 'E7', 'Am', 'Am'];
+    z.compases((b, B) => { const c = ac(A[b % 8]), v = voz(c, 57), q = z.q, r = enRango(c.r, 33), sinc = b % 4 === 3;
+      (sinc ? [0, 6, 8, 14] : [0, 4, 8, 12]).forEach((s, k) => { z.i('bajo', k % 2 ? (r + 7 > 45 ? r - 5 : r + 7) : r, B, s, q * .5, .62); v.forEach(m => { z.i('piano', m, B, s, q * .3, .2, .2, .2); z.i('acordeon', m, B, s, q * .22, .1, -.25, .15); }); z.p('bomboS', B, s, .3); }); golpes('...............x', i => z.i('bajo', r - 1, B, i, q * .22, .4)); golpes('..o...o...o...o.', i => z.p('aro', B, i, .06, .3));
+      const e = [...v, v[0] + 12, v[1] + 12, v[2] + 12]; if (b > 0) (b % 2 ? [[0, 3, 5], [3, 1, 4], [4, 4, 3], [8, 2, 4], [10, 2, 3], [12, 4, 2]] : [[0, 6, 4], [6, 2, 5], [8, 1, 4], [9, 1, 3], [10, 2, 2], [12, 4, 3]]).forEach(([s, d, k]) => { z.i('acordeon', e[k] + 12, B, s, d * q / 4 * .85, .2, -.15, .35); if (b % 8 > 3) z.i('cuerdas', e[k] + 12, B, s, d * q / 4 * .9, .1, .3, .45); }); });
+  },
+  folklore(z) { // chacarera: seis por ocho y tres por cuatro a la vez; cada pulso se divide en tres
+    const A = ['Am', 'G', 'F', 'E7'], T = 4 / 3;
+    z.compases((b, B) => { const c = ac(A[b % 4]), v = voz(c, 57), q = z.q, r = enRango(c.r, 40); [0, 6].forEach(o => { [[1, .75], [2, .6], [4, .85], [5, .5]].forEach(([k, g]) => z.p(k === 4 ? 'bombo' : 'bomboS', B, (o + k) * T, g * .8, 0, .15)); [0, 3].forEach(k => z.p('aro', B, (o + k) * T, .3, .2, .15)); });
+      [0, 6].forEach(o => { z.i('bajo', r, B, (o + 2) * T, q * .5, .4); z.i('bajo', r + 7 > 50 ? r - 5 : r + 7, B, (o + 4) * T, q * .5, .4); [0, 1, 2, 3, 4, 5].forEach(k => v.forEach((m, j) => z.i('guitarra', m, B, (o + k) * T + j * .06, q * (k % 3 === 2 ? .12 : .28), k === 0 || k === 3 ? .2 : .12, -.2, .2))); });
+      if (b > 0) { const e = [...v, v[0] + 12, v[1] + 12, v[2] + 12]; (b % 2 ? [[0, 5], [1, 4], [2, 3], [4, 4], [6, 3], [8, 2], [10, 1]] : [[0, 3], [2, 4], [3, 5], [5, 4], [6, 4], [9, 3]]).forEach(([s, k]) => z.i(b % 8 > 3 ? 'cuerdas' : 'guitarra', e[k] + 12, B, s * T, q * .6, b % 8 > 3 ? .16 : .34, .2, .4)); } });
   },
   caminata(z) {
     const A = ['CM7', 'Am7', 'FM7', 'G'];

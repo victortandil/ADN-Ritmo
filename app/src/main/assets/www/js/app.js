@@ -18,7 +18,7 @@ function h(q, p = {}, ...c) { const [t, ...k] = q.split('.'), e = document.creat
 const tecla = (em, txt, f, cl = '', sub) => h('button.k' + cl, { onclick: f, html: (em ? emo(em, cl.includes('gr') ? 60 : 42) : '') + `<span>${txt}${sub ? `<small>${sub}</small>` : ''}</span>` });
 const redonda = (em, nombre, f) => h('button.k.rd', { onclick: f, 'aria-label': nombre, html: emo(em, 36) });
 let tav; const avisar = m => { const t = $('#aviso'); t.textContent = m; t.classList.add('on'); clearTimeout(tav); tav = setTimeout(() => t.classList.remove('on'), 3200); };
-const EM = { cumbia: '🪗', cuarteto: '🎹', reggaeton: '🔊', trap: '🎤', salsa: '💃', bachata: '🎸', house: '🪩', funk: '🕺', caminata: '🚶', otro: '🎵' };
+const EM = { cumbia: '🪗', cuarteto: '🎹', reggaeton: '🔊', trap: '🎤', salsa: '💃', bachata: '🎸', house: '🎛', funk: '🕺', rock: '🤘', pop: '🌟', soft: '🌙', dance: '🎆', techno: '🤖', disco: '🪩', hiphop: '🧢', merengue: '🪘', reggae: '🌴', tango: '🌹', folklore: '🧉', caminata: '🚶', otro: '🎵' };
 const P = { tema: G.pref('tema') || 'vidrio', seg: G.pref('seg') || 20, camara: G.pref('camara') || 'user', nombre: G.pref('nombre') || '', vib: G.pref('vib') !== false }; cfg.vib = P.vib;
 const guardaPref = (k, v) => { P[k] = v; G.pref(k, v); };
 const errores = []; const anotar = (m, x) => { errores.push(`${new Date().toLocaleTimeString()} ${m} ${x || ''}`.slice(0, 600)); if (errores.length > 40) errores.shift(); };
