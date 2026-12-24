@@ -57,7 +57,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net", BASE = "https://" + HOST + "/";
     static final String RELEASES = "https://github.com/victortandil/adn-ritmo/releases/download/";
-    static final int PICK = 1, SOURCES = 3, CAM = 5, SONGS = 6, FOLDER = 7, AUDIO = 8, FONDO = Color.rgb(0x0F, 0x17, 0x38);
+    static final int PICK = 1, SOURCES = 3, CAM = 5, SONGS = 6, FOLDER = 7, AUDIO = 8, VERSUS = 9, FONDO = Color.rgb(0x0F, 0x17, 0x38);
     static volatile MainActivity current;
 
     private WebView web;
@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
     private final Map<String, Uri> media = new ConcurrentHashMap<>();
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private volatile String pickId, updateUrl;
-    private volatile Job job; private volatile String audioId;
+    private volatile Job job; private volatile String audioId, versusId; private Cercano cercano;
     private final Map<String, byte[]> blobs = new ConcurrentHashMap<>();
     private PermissionRequest camReq;
     private boolean ready;
@@ -123,6 +123,7 @@ public class MainActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int q, String[] p, int[] g) {
         if (q == AUDIO) { String id = audioId; audioId = null; if (id != null) { if (g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED) io.execute(() -> library(id)); else js("r", id, "negado"); } return; }
+        if (q == VERSUS) { String id = versusId; versusId = null; boolean ok = g.length > 0; for (int x : g) ok &= x == PackageManager.PERMISSION_GRANTED; if (id != null) js("r", id, ok ? "ok" : "negado"); return; }
         if (q != CAM || camReq == null) return;
         PermissionRequest r = camReq; camReq = null;
         if (g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED) r.grant(r.getResources()); else r.deny();
@@ -142,6 +143,10 @@ public class MainActivity extends Activity {
 
     private String expose(Uri u) { String k = UUID.randomUUID().toString(); media.put(k, u); return BASE + "media/" + k; }
 
+    String exponer(Uri u) { return expose(u); }
+    void enFondo(Runnable r) { io.execute(r); }
+    private Cercano cercano() { if (cercano == null) cercano = new Cercano(this); return cercano; }
+
     void js(String kind, String a, String b) {
         String c = "window.__nat&&__nat(" + JSONObject.quote(kind) + "," + JSONObject.quote(a) + "," + (b == null ? "null" : JSONObject.quote(b)) + ")";
         runOnUiThread(() -> { if (web != null) web.evaluateJavascript(c, null); });
@@ -151,7 +156,7 @@ public class MainActivity extends Activity {
     @Override public void onBackPressed() { back(); }
     @Override protected void onPause() { super.onPause(); if (web != null) { web.evaluateJavascript("window.__pausa&&__pausa()", null); web.onPause(); } }
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
-    @Override protected void onDestroy() { if (current == this) current = null; if (web != null) { root.removeAllViews(); web.destroy(); web = null; } io.shutdown(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (cercano != null) cercano.cerrar(); if (current == this) current = null; if (web != null) { root.removeAllViews(); web.destroy(); web = null; } io.shutdown(); super.onDestroy(); }
 
     // ---------- archivos de la app ----------
     private class Client extends WebViewClient {
@@ -187,7 +192,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void clearTemp() { File[] l = getCacheDir().listFiles((d, n) -> n.startsWith("salida")); if (l != null) for (File f : l) { File[] q = f.listFiles(); if (q != null) for (File x : q) x.delete(); f.delete(); } }
+    private void clearTemp() { File[] l = getCacheDir().listFiles((d, n) -> n.startsWith("salida") || n.startsWith("versus")); if (l != null) for (File f : l) { File[] q = f.listFiles(); if (q != null) for (File x : q) x.delete(); f.delete(); } }
 
     // ---------- puente ----------
     private class Bridge {
@@ -221,6 +226,18 @@ public class MainActivity extends Activity {
             pickId = id;
             runOnUiThread(() -> { try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION).putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, android.provider.DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Music")), FOLDER); } catch (ActivityNotFoundException e) { js("r", id, null); } });
         }
+        // ---------- modo versus ----------
+        @JavascriptInterface public void vsPermiso(String id) {
+            String[] p = Build.VERSION.SDK_INT >= 33 ? new String[] { Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.NEARBY_WIFI_DEVICES } : Build.VERSION.SDK_INT >= 31 ? new String[] { Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION } : new String[] { Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION };
+            boolean ok = true; for (String x : p) ok &= checkSelfPermission(x) == PackageManager.PERMISSION_GRANTED;
+            if (ok) js("r", id, "ok"); else runOnUiThread(() -> { versusId = id; requestPermissions(p, VERSUS); });
+        }
+        @JavascriptInterface public void vsCrear(String n) { runOnUiThread(() -> cercano().crear(n)); }
+        @JavascriptInterface public void vsBuscar(String n) { runOnUiThread(() -> cercano().buscar(n)); }
+        @JavascriptInterface public void vsConectar(String id) { runOnUiThread(() -> cercano().conectar(id)); }
+        @JavascriptInterface public void vsAceptar(boolean si) { runOnUiThread(() -> cercano().aceptar(si)); }
+        @JavascriptInterface public void vsEnviar(String t) { cercano().enviar(t); }
+        @JavascriptInterface public void vsCerrar() { runOnUiThread(() -> { if (cercano != null) cercano.cerrar(); }); }
         /** Toda la música del teléfono, según el índice de Android. */
         @JavascriptInterface public void allSongs(String id) {
             String p = Build.VERSION.SDK_INT >= 33 ? Manifest.permission.READ_MEDIA_AUDIO : Manifest.permission.READ_EXTERNAL_STORAGE;
@@ -257,6 +274,7 @@ public class MainActivity extends Activity {
             io.execute(() -> {
                 try {
                     j.out.close();
+                    if (j.mode.equals("versus")) { cercano().archivo(j.file); js("r", j.id, "ok"); return; }
                     Uri u = store(j);
                     drop(j);
                     if (j.mode.equals("share")) { Intent s = new Intent(Intent.ACTION_SEND).setType(j.mime).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); s.setClipData(ClipData.newRawUri(j.name, u)); runOnUiThread(() -> startActivity(Intent.createChooser(s, "Compartir"))); }
@@ -336,7 +354,7 @@ public class MainActivity extends Activity {
         java.util.List<String> col = new java.util.ArrayList<>(java.util.Arrays.asList(MediaStore.Audio.Media._ID, MediaStore.Audio.Media.DISPLAY_NAME, MediaStore.Audio.Media.SIZE, MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST, MediaStore.Audio.Media.RELATIVE_PATH)); if (g) col.add(MediaStore.Audio.Media.GENRE);
         try (android.database.Cursor c = getContentResolver().query(base, col.toArray(new String[0]), null, null, MediaStore.Audio.Media.DISPLAY_NAME)) {
             while (c != null && c.moveToNext()) {
-                String path = String.valueOf(c.getString(6)); long ms = c.getLong(3); if (path.matches("(?i)(Ringtones|Notifications|Alarms|Recordings|Android)/.*") || (ms > 0 && ms < 30000)) continue;
+                String path = String.valueOf(c.getString(6)); long ms = c.getLong(3); if (path.matches("(?i)(.*/)?(Ringtones|Notifications|Alarms|Recordings|Voice Recorder|WhatsApp( Business)? Voice Notes|WhatsApp( Business)? (Notifications|Ringtones)|Call)/.*") || (ms > 0 && ms < 15000)) continue;
                 String ar = c.getString(5), n = c.getString(1), t = c.getString(4); if ("<unknown>".equals(ar)) ar = null; if (t != null && n != null && n.startsWith(t)) t = null;
                 a.put(new JSONObject().put("ref", android.content.ContentUris.withAppendedId(base, c.getLong(0)).toString()).put("nombre", n).put("peso", c.getLong(2)).put("ms", ms).put("titulo", t).put("artista", ar).put("carpeta", path.replaceAll("/$", "")).put("genero", g ? c.getString(7) : null));
             }

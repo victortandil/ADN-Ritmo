@@ -25,3 +25,8 @@ for g in ('cumbia', 'cuarteto', 'salsa', 'bachata', 'reggaeton', 'reggaetón', '
     I += archive(f'(subject:"{g}" OR title:"{g}") AND mediatype:audio AND licenseurl:*creativecommons.org* AND NOT licenseurl:*nd*')
 I += archive('creator:"Carlos Gardel" AND mediatype:audio', 30)
 json.dump(dict(videos=list(V.values()), audios=list(A.values()), archive=I), open('salida/recursos.json', 'w'), ensure_ascii=False, indent=0); print(len(V), len(A), len(I))
+
+# videos elegidos: 25 segundos, achicados, solo para probar la detección (no van en la app)
+import subprocess, time
+for p in json.load(open('pruebas/recursos_pedido.json')) if os.path.exists('pruebas/recursos_pedido.json') else []:
+    time.sleep(3); r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-user_agent', UA['User-Agent'], '-ss', '4', '-i', p['url'], '-t', '25', '-vf', "scale='if(gt(iw,ih),-2,540)':'if(gt(iw,ih),540,-2)'", '-r', '30', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '27', '-c:a', 'aac', '-b:a', '96k', f"salida/{p['n']}.mp4"], capture_output=True, text=True); print(p['t'], r.returncode, r.stderr[-300:])

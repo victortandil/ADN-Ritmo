@@ -2,7 +2,8 @@
 const N = window.Nativo; export const REPO = 'victortandil/ADN-Ritmo';
 export const version = N ? N.version() : '0.0.0', esApp = !!N;
 const espera = {}; let seq = 1, avisoUpd = null;
-window.__nat = (k, a, b) => { if (k === 'upd') avisoUpd && avisoUpd(a, b); else if (espera[a]) { const f = espera[a]; delete espera[a]; f(b); } };
+let avisoVs = null; export const alVersus = f => { avisoVs = f; }; export const permisoVersus = () => pedir(id => N.vsPermiso(id));
+window.__nat = (k, a, b) => { if (k === 'vs') avisoVs && avisoVs(a, b); else if (k === 'upd') avisoUpd && avisoUpd(a, b); else if (espera[a]) { const f = espera[a]; delete espera[a]; f(b); } };
 const pedir = f => new Promise(r => { const id = String(seq++); espera[id] = r; f(id); });
 export const despierto = on => { N && N.awake(on); };
 export const volumen = () => N ? N.volume() : 1;

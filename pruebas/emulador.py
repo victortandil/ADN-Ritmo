@@ -44,7 +44,7 @@ def tocar(*textos, espera=12): # toca un botón del sistema por su texto
     return False
 def carpeta(w): # carga la carpeta Music con el selector real de Android
     for c, f in (('Cumbia', 'Tema de prueba.mp3'), ('varios', 'La Mona Jimenez - Prueba.mp3')): sh(f'mkdir -p "/sdcard/Music/{c}"'); adb('push', 'pruebas/cancion.mp3', f'/sdcard/Music/{c}/{f}')
-    adb('push', 'pruebas/cancion.mp3', '/sdcard/Download/descargada.mp3'); subprocess.run('for i in $(seq 1 60); do echo "file \'$PWD/pruebas/cancion.mp3\'"; done > /tmp/l.txt; ffmpeg -v error -y -f concat -safe 0 -i /tmp/l.txt -c copy /tmp/largo.mp3', shell=True); adb('push', '/tmp/largo.mp3', '/sdcard/Download/enganchado cumbia.mp3'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(6)
+    adb('push', 'pruebas/cancion.mp3', '/sdcard/Download/descargada.mp3'); open('/tmp/largo.mp3', 'wb').write(open('pruebas/cancion.mp3', 'rb').read() * 60); adb('push', '/tmp/largo.mp3', '/sdcard/Download/enganchado cumbia.mp3'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(6)
     L = w.js('return (await (await import("/js/nativo.js")).todaLaMusica()).map(c=>[c.nombre,c.carpeta,c.ms])'); log('música encontrada', L); assert any(x[1] == 'Download' for x in L)
     log('enganchado largo', w.js('const n=await import("/js/nativo.js");const d=(await n.todaLaMusica()).find(c=>/enganchado/.test(c.nombre));const t=performance.now();const c=await __adn.M.preparar(d,null);const r=await __adn.M.recorte(c,15);return [c.estilo,c.bpm,Math.round(c.dur),c.desde,r.dur,Math.round(performance.now()-t)]'))
     w.js('__adn.musica()'); time.sleep(2); shot('14_musica'); w.js('__adn.biblioteca(null,()=>__adn.musica())'); time.sleep(3); shot('14b_carpetas'); w.js('[...document.querySelectorAll("button")].find(b=>/Elegir otra carpeta/.test(b.textContent)).click()'); time.sleep(5); shot('15_selector')
@@ -96,6 +96,7 @@ def app():
     w.js('__adn.perfiles()'); time.sleep(2); shot('10_perfiles'); w.js('__adn.fantasmas()'); time.sleep(2); shot('11_fantasmas'); w.js('document.querySelector(".sel").click()'); time.sleep(15); shot('12_fantasma'); log('fantasma', w.js('return [document.querySelector(".cart")?.innerText,__adn.errores]')); w.js('__back()'); time.sleep(1)
     w = carpeta(w); w.js('__back()'); time.sleep(1)
     persona(w)
+    w.js('window.__v=[];const n=await import("/js/nativo.js");n.alVersus((t,x)=>__v.push(t+" "+x));Nativo.vsCrear("Prueba")'); time.sleep(8); log('versus sin Servicios de Google (tiene que avisar, no cerrarse)', w.js('Nativo.vsCerrar();return __v')); w.js('__adn.VS.entrar()'); time.sleep(1); shot('22_versus'); w.js('__back()')
     w.js('__adn.P.tema="caramelo";__adn.G.pref("tema","caramelo");location.reload()'); time.sleep(8); shot('13_caramelo'); log('buscar versión', w.js('const n=await import("/js/nativo.js");try{return await n.buscarVersion()||"al día"}catch(e){return "error "+e.message}'))
 def actualizar():
     adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())

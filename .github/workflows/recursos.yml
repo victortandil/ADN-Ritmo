@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: python3 pruebas/recursos.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && python3 pruebas/recursos.py
       - name: Subir listado
         if: always()
         run: |

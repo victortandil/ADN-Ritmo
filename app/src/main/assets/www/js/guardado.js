@@ -5,7 +5,7 @@ export const todos = async () => (await op('sellos', 'readonly', s => s.getAll()
 export const poner = s => op('sellos', 'readwrite', o => o.put(s));
 export const ponerVideo = (id, b) => op('videos', 'readwrite', o => o.put(b, id));
 export const video = id => op('videos', 'readonly', o => o.get(id));
-export const borrar = async id => { await op('sellos', 'readwrite', o => o.delete(id)); await op('videos', 'readwrite', o => o.delete(id)); };
+export const borrar = async id => { await op('sellos', 'readwrite', o => o.delete(id)); await op('videos', 'readwrite', o => { o.delete('m' + id); return o.delete(id); }); };
 export const canciones = () => op('canciones', 'readonly', o => o.getAll());
 export const cancion = id => op('canciones', 'readonly', o => o.get(id));
 export const ponerCancion = c => op('canciones', 'readwrite', o => o.put(c));

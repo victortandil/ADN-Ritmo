@@ -1,6 +1,6 @@
 name: Compilar y publicar
 on:
-  push: { branches: [main] }
+  push: { branches: [main], paths-ignore: ['pruebas/recursos*', '.github/workflows/recursos.yml'] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: publicar, cancel-in-progress: true }
