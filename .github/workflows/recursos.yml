@@ -1,0 +1,17 @@
+name: Buscar recursos libres
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: ['pruebas/recursos.py', 'pruebas/recursos_pedido.json'] }
+permissions: { contents: write }
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 pruebas/recursos.py
+      - name: Subir listado
+        if: always()
+        run: |
+          mkdir -p salida; cd salida; git init -q -b recursos; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm "Recursos de $GITHUB_SHA" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" recursos

@@ -57,7 +57,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net", BASE = "https://" + HOST + "/";
     static final String RELEASES = "https://github.com/victortandil/adn-ritmo/releases/download/";
-    static final int PICK = 1, SOURCES = 3, CAM = 5, SONGS = 6, FOLDER = 7, FONDO = Color.rgb(0x0F, 0x17, 0x38);
+    static final int PICK = 1, SOURCES = 3, CAM = 5, SONGS = 6, FOLDER = 7, AUDIO = 8, FONDO = Color.rgb(0x0F, 0x17, 0x38);
     static volatile MainActivity current;
 
     private WebView web;
@@ -65,7 +65,8 @@ public class MainActivity extends Activity {
     private final Map<String, Uri> media = new ConcurrentHashMap<>();
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private volatile String pickId, updateUrl;
-    private volatile Job job;
+    private volatile Job job; private volatile String audioId;
+    private final Map<String, byte[]> blobs = new ConcurrentHashMap<>();
     private PermissionRequest camReq;
     private boolean ready;
 
@@ -121,6 +122,7 @@ public class MainActivity extends Activity {
         camReq = r; requestPermissions(new String[] { Manifest.permission.CAMERA }, CAM);
     }
     @Override public void onRequestPermissionsResult(int q, String[] p, int[] g) {
+        if (q == AUDIO) { String id = audioId; audioId = null; if (id != null) { if (g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED) io.execute(() -> library(id)); else js("r", id, "negado"); } return; }
         if (q != CAM || camReq == null) return;
         PermissionRequest r = camReq; camReq = null;
         if (g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED) r.grant(r.getResources()); else r.deny();
@@ -167,6 +169,7 @@ public class MainActivity extends Activity {
             Map<String, String> h = new HashMap<>();
             h.put("Cache-Control", "no-store");
             try {
+                if (p.startsWith("pcm/")) { byte[] b = blobs.remove(p.substring(4)); if (b == null) throw new IOException("sin datos"); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, new ByteArrayInputStream(b)); }
                 if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("raw".equals(u.getQuery())) return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, getContentResolver().openInputStream(m)); return ranged(m, r, h); }
                 if (p.contains("..")) throw new IOException(p);
                 return new WebResourceResponse(mime(p), p.matches(".*\\.(html|js|mjs|css|svg)") ? "utf-8" : null, 200, "OK", h, getAssets().open("www/" + p));
@@ -212,11 +215,20 @@ public class MainActivity extends Activity {
         // ---------- canciones propias: se guarda el permiso de lectura, no se copian ----------
         @JavascriptInterface public void pickSongs(String id) {
             pickId = id;
-            runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("audio/*").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true); try { startActivityForResult(i, SONGS); } catch (ActivityNotFoundException e) { js("r", id, null); } });
+            runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").putExtra(Intent.EXTRA_MIME_TYPES, new String[] { "audio/*", "application/ogg", "application/octet-stream" }).addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true); try { startActivityForResult(i, SONGS); } catch (ActivityNotFoundException e) { js("r", id, null); } });
         }
         @JavascriptInterface public void pickFolder(String id) {
             pickId = id;
             runOnUiThread(() -> { try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION).putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, android.provider.DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Music")), FOLDER); } catch (ActivityNotFoundException e) { js("r", id, null); } });
+        }
+        /** Toda la música del teléfono, según el índice de Android. */
+        @JavascriptInterface public void allSongs(String id) {
+            String p = Build.VERSION.SDK_INT >= 33 ? Manifest.permission.READ_MEDIA_AUDIO : Manifest.permission.READ_EXTERNAL_STORAGE;
+            if (checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED) io.execute(() -> library(id)); else runOnUiThread(() -> { audioId = id; requestPermissions(new String[] { p }, AUDIO); });
+        }
+        /** Un pedazo de canción ya decodificado: "dirección frecuencia canales". */
+        @JavascriptInterface public void pcm(String id, String uri, double from, double dur) {
+            io.execute(() -> { try { Pcm r = Pcm.read(MainActivity.this, Uri.parse(uri), (long) from, (long) dur); String k = UUID.randomUUID().toString(); blobs.put(k, r.data); js("r", id, BASE + "pcm/" + k + " " + r.rate + " " + r.channels); } catch (Throwable e) { Log.e("ADNRitmo", "decodificar", e); js("r", id, "error:" + (e instanceof OutOfMemoryError ? "falta memoria" : e instanceof java.io.FileNotFoundException || e instanceof SecurityException ? "la canción ya no está en el teléfono" : e instanceof IOException && e.getMessage() != null && !e.getMessage().contains("prepare") && !e.getMessage().contains("instantiate") ? e.getMessage() : "formato no compatible")); } });
         }
         /** Dirección temporal para leer una canción; vacío si el archivo ya no está. */
         @JavascriptInterface public String openSong(String uri) {
@@ -318,6 +330,18 @@ public class MainActivity extends Activity {
         h.put("Accept-Ranges", "bytes"); h.put("Content-Length", String.valueOf(n));
         if (rg == null) return new WebResourceResponse(mt, null, 200, "OK", h, in);
         h.put("Content-Range", "bytes " + a + "-" + b + "/" + len); return new WebResourceResponse(mt, null, 206, "Partial Content", h, in);
+    }
+    private void library(String id) {
+        org.json.JSONArray a = new org.json.JSONArray(); boolean g = Build.VERSION.SDK_INT >= 30; Uri base = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
+        java.util.List<String> col = new java.util.ArrayList<>(java.util.Arrays.asList(MediaStore.Audio.Media._ID, MediaStore.Audio.Media.DISPLAY_NAME, MediaStore.Audio.Media.SIZE, MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST, MediaStore.Audio.Media.RELATIVE_PATH)); if (g) col.add(MediaStore.Audio.Media.GENRE);
+        try (android.database.Cursor c = getContentResolver().query(base, col.toArray(new String[0]), null, null, MediaStore.Audio.Media.DISPLAY_NAME)) {
+            while (c != null && c.moveToNext()) {
+                String path = String.valueOf(c.getString(6)); long ms = c.getLong(3); if (path.matches("(?i)(Ringtones|Notifications|Alarms|Recordings|Android)/.*") || (ms > 0 && ms < 30000)) continue;
+                String ar = c.getString(5), n = c.getString(1), t = c.getString(4); if ("<unknown>".equals(ar)) ar = null; if (t != null && n != null && n.startsWith(t)) t = null;
+                a.put(new JSONObject().put("ref", android.content.ContentUris.withAppendedId(base, c.getLong(0)).toString()).put("nombre", n).put("peso", c.getLong(2)).put("ms", ms).put("titulo", t).put("artista", ar).put("carpeta", path.replaceAll("/$", "")).put("genero", g ? c.getString(7) : null));
+            }
+        } catch (Exception e) { Log.e("ADNRitmo", "biblioteca", e); }
+        js("r", id, a.toString());
     }
     private JSONObject song(Uri u, String folder) throws Exception {
         JSONObject o = new JSONObject().put("ref", u.toString()).put("carpeta", folder);

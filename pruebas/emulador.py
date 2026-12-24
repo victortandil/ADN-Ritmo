@@ -44,7 +44,10 @@ def tocar(*textos, espera=12): # toca un botón del sistema por su texto
     return False
 def carpeta(w): # carga la carpeta Music con el selector real de Android
     for c, f in (('Cumbia', 'Tema de prueba.mp3'), ('varios', 'La Mona Jimenez - Prueba.mp3')): sh(f'mkdir -p "/sdcard/Music/{c}"'); adb('push', 'pruebas/cancion.mp3', f'/sdcard/Music/{c}/{f}')
-    w.js('__adn.musica()'); time.sleep(2); shot('14_musica'); w.js('[...document.querySelectorAll("button")].find(b=>/Cargar una carpeta/.test(b.textContent)).click()'); time.sleep(5); shot('15_selector')
+    adb('push', 'pruebas/cancion.mp3', '/sdcard/Download/descargada.mp3'); subprocess.run('for i in $(seq 1 60); do echo "file \'$PWD/pruebas/cancion.mp3\'"; done > /tmp/l.txt; ffmpeg -v error -y -f concat -safe 0 -i /tmp/l.txt -c copy /tmp/largo.mp3', shell=True); adb('push', '/tmp/largo.mp3', '/sdcard/Download/enganchado cumbia.mp3'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(6)
+    L = w.js('return (await (await import("/js/nativo.js")).todaLaMusica()).map(c=>[c.nombre,c.carpeta,c.ms])'); log('música encontrada', L); assert any(x[1] == 'Download' for x in L)
+    log('enganchado largo', w.js('const n=await import("/js/nativo.js");const d=(await n.todaLaMusica()).find(c=>/enganchado/.test(c.nombre));const t=performance.now();const c=await __adn.M.preparar(d,null);const r=await __adn.M.recorte(c,15);return [c.estilo,c.bpm,Math.round(c.dur),c.desde,r.dur,Math.round(performance.now()-t)]'))
+    w.js('__adn.musica()'); time.sleep(2); shot('14_musica'); w.js('__adn.biblioteca(null,()=>__adn.musica())'); time.sleep(3); shot('14b_carpetas'); w.js('[...document.querySelectorAll("button")].find(b=>/Elegir otra carpeta/.test(b.textContent)).click()'); time.sleep(5); shot('15_selector')
     a = tocar('Use this folder', 'Usar esta carpeta'); time.sleep(2); b = tocar('Allow', 'Permitir'); log('selector de carpeta', a, b); assert a and b, 'no se pudo elegir la carpeta'
     for i in range(40):
         time.sleep(1.5); t = w.js('return document.querySelector("#app").innerText')
@@ -53,19 +56,19 @@ def carpeta(w): # carga la carpeta Music con el selector real de Android
     w.js('[...document.querySelectorAll("button")].find(b=>/^Agregar/.test(b.textContent.trim())).click()'); time.sleep(3)
     log('canciones', w.js('return Object.entries(await __adn.M.porEstilo()).map(([k,v])=>[k,v.map(c=>[c.nombre,c.bpm,c.desde])])'))
     # tras cerrar y abrir la app el permiso tiene que seguir
-    sh(f'am force-stop {PKG}'); time.sleep(2); sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(7); w.js('window.__sinGPU=true')
+    sh(f'am force-stop {PKG}'); time.sleep(2); sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(7); w.js('window.__sinGPU=true;localStorage.setItem("adn.modelo","lite")')
     r = w.js('const L=await __adn.M.porEstilo();const r=await __adn.M.recorte(L.cumbia[0],10);return [r.titulo,r.bpm,r.dur,r.buffer.length]'); log('suena después de reiniciar', r); assert r[3] > 200000
     w.js('__adn.elegir("camara")'); time.sleep(2); w.js('document.querySelector("[data-id=cumbia]").click()'); time.sleep(3); shot('17_con_cancion'); return w
 def persona(w): # la cámara muestra al muñeco bailando: se registra un baile y después se practica
     import base64
     b = base64.b64encode(open('pruebas/muneco.webm', 'rb').read()).decode(); w.js('window.__b="";'); [w.js('window.__b+=%s' % json.dumps(b[i:i + 200000])) for i in range(0, len(b), 200000)]
-    w.js("""const v=document.createElement('video');v.muted=v.loop=true;v.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(window.__b),c=>c.charCodeAt(0))],{type:'video/webm'}));document.body.append(v);v.style.cssText='position:fixed;width:2px;height:2px;opacity:.01';await v.play();const c=document.createElement('canvas');c.width=540;c.height=960;const g=c.getContext('2d');setInterval(()=>g.drawImage(v,0,0,540,960),66);navigator.mediaDevices.getUserMedia=async()=>c.captureStream(15);window.__tipoPrueba='video/webm;codecs=vp8,opus';__adn.P.seg=15;__adn.P.nombre='Prueba'""")
+    w.js("""const v=document.createElement('video');v.muted=v.loop=true;v.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(window.__b),c=>c.charCodeAt(0))],{type:'video/webm'}));document.body.append(v);v.style.cssText='position:fixed;width:2px;height:2px;opacity:.01';await v.play();const c=document.createElement('canvas');c.width=288;c.height=512;const g=c.getContext('2d');setInterval(()=>g.drawImage(v,0,0,288,512),80);navigator.mediaDevices.getUserMedia=async()=>c.captureStream(15);window.__tipoPrueba='video/webm;codecs=vp8,opus';__adn.P.seg=30;__adn.P.nombre='Prueba'""")
     def hasta(q, n, que):
         for i in range(n):
             if w.js(f'return !!document.querySelector({json.dumps(q)})'): return
             time.sleep(1)
         shot('falla_' + que); raise RuntimeError(que + ': ' + str(w.js('return [document.body.innerText.slice(0,400),__adn.errores]')))
-    w.js('__adn.camara(["cumbia"])'); hasta('.poster', 90, 'baile'); time.sleep(2); log('baile con cámara', w.js('const s=(await __adn.G.todos())[0];return [s.codigo,s.cobertura,s.pistas[0].titulo||"base",s.poses.length/100]')); w.js('__adn.G.todos().then(S=>__adn.conFantasma(S[0]))'); time.sleep(1.5); shot('18_practica_velocidad')
+    w.js('__adn.camara(["cumbia"])'); hasta('.poster', 120, 'baile'); time.sleep(2); log('baile con cámara', w.js('const s=(await __adn.G.todos())[0];return [s.codigo,s.cobertura,s.pistas[0].titulo||"base",s.poses.length/100]')); w.js('__adn.G.todos().then(S=>__adn.conFantasma(S[0]))'); time.sleep(1.5); shot('18_practica_velocidad')
     w.js('[...document.querySelectorAll(".vel .k")][0].click()'); hasta('.cam .mini', 40, 'practica'); hasta('.cuenta i', 60, 'cuenta'); time.sleep(9)
     m = 'return [performance.now(),[...document.querySelectorAll(".partes i")].reduce((a,i)=>a+(+(i.style.transform.match(/[\\d.]+/)||[0])[0]),0)*%s]'
     dur = w.js('const s=(await __adn.G.todos())[0];return s.pistas[0].t1/document.querySelectorAll(".partes i").length'); a = w.js(m % dur); time.sleep(6); b = w.js(m % dur); v = (b[1] - a[1]) / (b[0] - a[0]) * 1000; log('velocidad real a 0,5x', round(v, 3)); shot('19_practica'); assert .4 < v < .6, v

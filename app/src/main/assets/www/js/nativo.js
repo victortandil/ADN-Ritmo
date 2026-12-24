@@ -39,3 +39,8 @@ const delNavegador = (carpeta) => new Promise(r => { const i = document.createEl
 export async function elegirCanciones(carpeta) { if (!N) return delNavegador(carpeta); const t = await pedir(id => carpeta ? N.pickFolder(id) : N.pickSongs(id)); return t ? JSON.parse(t) : null; }
 export async function datosCancion(c) { if (!N || !c.ref) return {}; try { return JSON.parse(await pedir(id => N.songInfo(id, c.ref))); } catch (_) { return {}; } }
 export async function leerCancion(c) { if (c.blob) return c.blob.arrayBuffer(); const u = N ? N.openSong(c.ref) : ''; if (!u) throw new Error('la canción ya no está en el teléfono'); const r = await fetch(u + '?raw'); if (!r.ok) throw new Error('no se pudo leer la canción'); return r.arrayBuffer(); }
+/** Música de todo el teléfono: lista, 'negado' o null si no se puede (navegador). */
+export async function todaLaMusica() { if (!N || !N.allSongs) return null; const t = await pedir(id => N.allSongs(id)); return t === 'negado' ? t : JSON.parse(t); }
+export const leePartes = c => !!(N && N.pcm && c.ref);
+/** Decodifica en el teléfono solo una parte. Devuelve { x: Int16Array intercalado, sr, ch } */
+export async function parteCancion(c, desde, dur) { const r = await pedir(id => N.pcm(id, c.ref, desde * 1000, dur * 1000)); if (r.startsWith('error:')) throw new Error(r.slice(6)); const [u, sr, ch] = r.split(' '), b = await (await fetch(u)).arrayBuffer(); return { x: new Int16Array(b), sr: +sr, ch: +ch }; }
