@@ -2,7 +2,7 @@
 import { muneco, TINTAS } from './cuerpo-dibujo.js';
 export function pose(t, bpm, e = 1) {
   const w = Math.PI * bpm / 60 * t, s = Math.sin(w), c = Math.cos(w), s2 = Math.abs(Math.sin(w)), k = Math.floor(t * bpm / 60 / 8) % 3, P = Array.from({ length: 33 }, () => [.5, .5, 1]), hx = .5 + .035 * s * e, hy = .545 + .014 * s2 * e, set = (i, x, y) => { P[i] = [x, y, 1]; }, tx = hx - .012 * s, ty = hy - .2;
-  for (let i = 0; i < 11; i++) set(i, tx + .018 * s, ty - .115); set(7, tx + .045 + .018 * s, ty - .115); set(8, tx - .045 + .018 * s, ty - .115);
+  for (let i = 0; i < 11; i++) set(i, tx + .018 * s, ty - .115); const mira = Math.sin(w / 4) * .7 * e; set(0, tx + .018 * s + .056 * Math.sin(mira), ty - .104); set(7, tx + .045 * Math.cos(mira) + .018 * s, ty - .115); set(8, tx - .045 * Math.cos(mira) + .018 * s, ty - .115);
   for (const [d, a] of [[1, 0], [-1, 1]]) { const f = d > 0 ? s : -s, up = k === 1 ? Math.max(0, f) : k === 2 ? 1 : 0; set(11 + a, tx + d * .085, ty + .01 * f); const ex = tx + d * (.15 + .03 * up), ey = ty + .1 - .12 * up + .03 * f; set(13 + a, ex, ey); const mx = ex + d * (.02 + .06 * up) - d * .05 * (1 - up) + .03 * c * e, my = ey + .09 - .2 * up - .05 * f * e; set(15 + a, mx, my); set(19 + a, mx + d * .012, my - .02); set(23 + a, hx + d * .05, hy); const lev = Math.max(0, f) * e; set(25 + a, hx + d * (.07 + .025 * lev) + .01 * s, hy + .15 - .02 * lev); set(27 + a, .5 + d * .085 + .012 * lev * d, hy + .31 - .045 * lev); set(31 + a, .5 + d * .115 + .012 * lev * d, hy + .33 - .04 * lev); }
   return P;
 }

@@ -10,7 +10,7 @@ export const RASGOS = [
   { k: 'P', id: 'pulso', a: 'Libre', b: 'Pegado al pulso', d: 'Cuánto se repite tu movimiento al tempo de la música' },
   { k: 'V', id: 'variedad', a: 'Repite', b: 'Cambia siempre', d: 'Cuánto cambian tus pasos de un compás a otro' },
 ];
-const FS = 30, BINS = 240, J = [0, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28];
+const FS = 30, BINS = 240, J = [0, 7, 8, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28];
 const media = a => { let s = 0; for (const v of a) s += v; return s / (a.length || 1); }, mediana = a => { const b = [...a].sort((x, y) => x - y); return b[b.length >> 1] || 0; }, lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const escala = (v, a, b) => lim((v - a) / (b - a)), desvio = a => { const m = media(a); return Math.sqrt(media(a.map(v => (v - m) ** 2))); };
 function suave(a, s, circ = false) { const r = Math.ceil(s * 3), w = []; for (let i = -r; i <= r; i++) w.push(Math.exp(-i * i / (2 * s * s))); const n = a.length, o = new Float32Array(n); for (let i = 0; i < n; i++) { let y = 0, t = 0; for (let k = -r; k <= r; k++) { let j = i + k; if (circ) j = (j % n + n) % n; else if (j < 0 || j >= n) continue; y += a[j] * w[k + r]; t += w[k + r]; } o[i] = y / t; } return o; }
@@ -43,7 +43,8 @@ function tramo(C, tr, asp, S) {
   const med = (a, b) => [0, 1].map(e => s[a][e].map((v, i) => (v + s[b][e][i]) / 2)), rel = (a, b) => [0, 1].map(e => a[e].map((v, i) => v - b[e][i])), cad = med(23, 24), hom = med(11, 12), tob = med(27, 28);
   const vel = q => { const o = new Float32Array(n); for (let i = 1; i < n - 1; i++) o[i] = hueco[i - 1] || hueco[i] || hueco[i + 1] ? 0 : Math.min(8, Math.hypot(q[0][i + 1] - q[0][i - 1], q[1][i + 1] - q[1][i - 1]) * FS / 2); return o; }, prom = (...L) => L[0].map((_, i) => L.reduce((a, x) => a + x[i], 0) / L.length);
   const V = { cadera: vel(rel(cad, tob)), torso: prom(vel(rel(hom, cad)), vel(rel(s[11], s[12]))), piernaI: prom(vel(rel(s[25], cad)), vel(rel(s[27], cad))), piernaD: prom(vel(rel(s[26], cad)), vel(rel(s[28], cad))), brazoI: prom(vel(rel(s[13], hom)), vel(rel(s[15], hom))), brazoD: prom(vel(rel(s[14], hom)), vel(rel(s[16], hom))), cabeza: vel(rel(s[0], hom)) };
-  const E = prom(...PARTES.map(k => V[k])), ve = {}; for (const k of PARTES) ve[k] = media(V[k]); const v = media(E);
+  const E = prom(...PARTES.map(k => V[k])), ve = {}; { const g = vel(rel(s[0], med(7, 8))); V.cabeza = V.cabeza.map((v, i) => v + 1.5 * g[i]); } // girar la cabeza también es moverla, aunque casi no se desplace
+  for (const k of PARTES) ve[k] = media(V[k]); const v = media(E);
   // amplitud: cuánto se alejan y cuánto recorren manos y pies
   const alcance = media([15, 16].map(j => { const q = rel(s[j], hom); return media(q[0].map((x, i) => Math.hypot(x, q[1][i] - .32))) + desvio(q[0]) + desvio(q[1]); })), paso = media([27, 28].map(j => desvio(s[j][0]) + desvio(s[j][1]))) + Math.abs(media(s[27][0].map((x, i) => Math.abs(x - s[28][0][i]))));
   // fluidez: cuánto cambia la velocidad en relación con la velocidad misma

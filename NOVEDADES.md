@@ -1,6 +1,6 @@
-Ahora podés elegir quién baila en la portada.
+Los bailarines 3D ya no se atraviesan el cuerpo con los brazos.
 
-- Cinco bailarines 3D: Nico, Oficial Ramos, Mateo, Lucía y un robot. También sigue el muñeco de siempre.
-- Copian los movimientos de tus perfiles, con giros incluidos.
-- Se cambia tocando al que baila o desde Opciones.
-- Los rasgos se ven como barras llenas, con su porcentaje.
+- Cada personaje tiene en cuenta su volumen: las manos pasan por delante del torso, la cabeza y las piernas.
+- Codos, rodillas y palmas doblan de forma más natural.
+- La cabeza gira, baja y se ladea como la persona, también en el muñeco y en el esqueleto del video.
+- En los sellos nuevos, girar la cabeza cuenta como movimiento de la cabeza.
