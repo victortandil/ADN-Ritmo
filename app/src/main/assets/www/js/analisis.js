@@ -16,8 +16,14 @@ const escala = (v, a, b) => lim((v - a) / (b - a)), desvio = a => { const m = me
 function suave(a, s, circ = false) { const r = Math.ceil(s * 3), w = []; for (let i = -r; i <= r; i++) w.push(Math.exp(-i * i / (2 * s * s))); const n = a.length, o = new Float32Array(n); for (let i = 0; i < n; i++) { let y = 0, t = 0; for (let k = -r; k <= r; k++) { let j = i + k; if (circ) j = (j % n + n) % n; else if (j < 0 || j >= n) continue; y += a[j] * w[k + r]; t += w[k + r]; } o[i] = y / t; } return o; }
 const corr = (a, b) => { const n = Math.min(a.length, b.length), ma = media(a), mb = media(b); let s = 0, x = 0, y = 0; for (let i = 0; i < n; i++) { s += (a[i] - ma) * (b[i] - mb); x += (a[i] - ma) ** 2; y += (b[i] - mb) ** 2; } return s / Math.sqrt(x * y || 1); };
 
+/** Con más gente en la imagen el detector puede pasar de una persona a otra: se sigue a la que más tiempo aparece y el resto no cuenta. */
+function unaPersona(cuadros, asp) {
+  const H = []; for (const c of cuadros) { if (!c.ok) continue; const p = c.p, x = (p[23][0] + p[24][0]) / 2 * asp, y = (p[23][1] + p[24][1]) / 2, S = Math.max(.08, Math.hypot((p[11][0] + p[12][0] - p[27][0] - p[28][0]) / 2 * asp, (p[11][1] + p[12][1] - p[27][1] - p[28][1]) / 2)); let mejor = null, m = 1e9; for (const h of H) { const dt = c.t - h.t, d = Math.hypot(x - h.x, y - h.y) / S; if (d < .4 + Math.min(.8, dt * 1.6) && Math.abs(Math.log(S / h.S)) < .5 && d < m) { m = d; mejor = h; } } if (!mejor) H.push(mejor = { n: [] }); Object.assign(mejor, { t: c.t, x, y, S }); mejor.n.push(c); }
+  if (H.length < 2) return; H.sort((a, b) => b.n.length - a.n.length); for (const h of H.slice(1)) for (const c of h.n) { c.ok = false; c.falta = 'otra'; }
+}
 /** cuadros: [{t, p, ok}] con t en segundos; aspecto = ancho/alto; tramos: [{id, t0, t1, bpm}] */
 export function analizar(cuadros, aspecto, tramos) {
+  unaPersona(cuadros, aspecto);
   const buenos = cuadros.filter(c => c.ok), quejas = {}; cuadros.forEach(c => { if (!c.ok) quejas[c.falta] = (quejas[c.falta] || 0) + 1; });
   const cobertura = buenos.length / (cuadros.length || 1), falta = Object.keys(quejas).sort((a, b) => quejas[b] - quejas[a])[0] || '';
   const total = tramos.reduce((s, r) => s + r.t1 - r.t0, 0); if (cobertura >= .6 && buenos.length < 30) return { error: 'pocos', cobertura }; if (cobertura < .6 || total < 4) return { error: 'cuerpo', cobertura, falta, parte: falta ? quejas[falta] / cuadros.length : 0 };

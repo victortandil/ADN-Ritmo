@@ -35,4 +35,4 @@ export function completo(p) {
   const falta = !alguno([0, 2, 5, 7, 8]) ? 'cabeza' : !(alguno([27, 31]) && alguno([28, 32])) && !(ve(27) && ve(28)) ? 'pies' : !(alguno([25, 26]) && alguno([23, 24]) && alguno([11, 12])) ? 'cuerpo' : !(dentro(15) && dentro(16)) ? 'manos' : '';
   const alto = Math.max(p[27][1], p[28][1]) - p[0][1]; return { ok: !falta, falta, lejos: !falta && alto < .34 };
 }
-export const FALTA = { nadie: ['No te veo', 'no se ve a nadie'], cabeza: ['Falta tu cabeza', 'no se ve la cabeza'], pies: ['Faltan tus pies', 'no se ven los pies'], cuerpo: ['No te veo entero', 'el cuerpo está tapado o cortado'], manos: ['Tus manos se salen', 'las manos se salen del cuadro'] };
+export const FALTA = { nadie: ['No te veo', 'no se ve a nadie'], cabeza: ['Falta tu cabeza', 'no se ve la cabeza'], pies: ['Faltan tus pies', 'no se ven los pies'], cuerpo: ['No te veo entero', 'el cuerpo está tapado o cortado'], otra: ['Hay más gente', 'aparece otra persona'], manos: ['Tus manos se salen', 'las manos se salen del cuadro'] };
