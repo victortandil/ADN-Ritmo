@@ -1,6 +1,5 @@
-Los bailarines 3D ya no se atraviesan el cuerpo con los brazos.
+Nuevo juego: El muro.
 
-- Cada personaje tiene en cuenta su volumen: las manos pasan por delante del torso, la cabeza y las piernas.
-- Codos, rodillas y palmas doblan de forma más natural.
-- La cabeza gira, baja y se ladea como la persona, también en el muñeco y en el esqueleto del video.
-- En los sellos nuevos, girar la cabeza cuenta como movimiento de la cabeza.
+- Un muro con un hueco avanza hacia vos: copiá la pose y quedate quieto hasta que pase. Si no entrás, ¡al agua!
+- De a uno, con el teléfono parado, o de a dos en la misma pantalla, con el teléfono acostado.
+- 22 poses, tres dificultades, con 3 vidas o a un solo golpe, récord y fotos de cada pose para compartir.

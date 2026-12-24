@@ -6,6 +6,7 @@ let avisoVs = null; export const alVersus = f => { avisoVs = f; }; export const 
 window.__nat = (k, a, b) => { if (k === 'vs') avisoVs && avisoVs(a, b); else if (k === 'upd') avisoUpd && avisoUpd(a, b); else if (espera[a]) { const f = espera[a]; delete espera[a]; f(b); } };
 const pedir = f => new Promise(r => { const id = String(seq++); espera[id] = r; f(id); });
 export const despierto = on => { N && N.awake(on); };
+export const girar = acostado => { N && N.girar && N.girar(acostado); };
 export const volumen = () => N ? N.volume() : 1;
 export const camaraNegada = () => !!(N && N.cameraDenied());
 export const abrirAjustes = () => N && N.openSettings();

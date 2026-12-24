@@ -97,6 +97,14 @@ def app():
     w.js('window.__v=[];const n=await import("/js/nativo.js");n.alVersus((t,x)=>__v.push(t+" "+x));Nativo.vsCrear("Prueba")'); time.sleep(8); log('versus sin Servicios de Google (tiene que avisar, no cerrarse)', w.js('Nativo.vsCerrar();return __v')); w.js('__adn.VS.entrar()'); time.sleep(1); shot('22_versus'); w.js('__back()')
     w.js('__adn.inicio()'); time.sleep(3); log('portada', w.js('return document.querySelector(".quien").textContent')); shot('23_portada')
     w.js('__adn.P.tema="caramelo";__adn.G.pref("tema","caramelo");location.reload()'); time.sleep(8); shot('13_caramelo'); log('buscar versión', w.js('const n=await import("/js/nativo.js");try{return await n.buscarVersion()||"al día"}catch(e){return "error "+e.message}'))
+    # el muro: un muñeco copia la pose que pide el juego
+    w.js("const {muneco}=await import('/js/cuerpo-dibujo.js'),m=await import('/js/muro-poses.js'),c=document.createElement('canvas');c.width=288;c.height=512;const g=c.getContext('2d'),par=m.figura(['',0,0,[14,8],[14,8],[5,5],[5,5]]);setInterval(()=>{g.fillStyle='#b8c6cc';g.fillRect(0,0,288,410);g.fillStyle='#7d5f55';g.fillRect(0,410,288,102);const p=__adn.partida,e=p&&p.estado(),f=p&&p.J[0].pose&&e.vivo&&e.nivel<2&&/viene|llega/.test(e.fase)?m.figura(m.espejar(p.J[0].pose)):par,x=144+4*Math.sin(performance.now()/600);muneco(g,m.comoPuntos(f,a=>x+a*205,a=>440-a*205),1,1,[])},90);navigator.mediaDevices.getUserMedia=async()=>c.captureStream(12);__adn.MURO.entrar()"); time.sleep(3); shot('26_muro'); w.js('__adn.MURO.jugar({n:1,dif:0,vidas:1})'); fin = False
+    for i in range(90):
+        time.sleep(1); e = w.js('const p=__adn.partida;return p?[p.estado().fase,p.estado().nivel,p.J[0].puntos,p.J[0].vidas,Math.round(p.estado().ms)]:null')
+        if e and e[0] == 'viene' and e[1] == 0: shot('27_muro_viene')
+        if w.js('return !!document.querySelector(".fotos")'): fin = True; break
+    time.sleep(1); log('el muro', e, w.js('return [document.querySelector(".logro")?.innerText,__adn.errores]')); shot('28_muro_fin'); assert fin and e[1] >= 1, 'el muro no terminó'
+    a = w.js('const n=await import("/js/nativo.js"),z=()=>[innerWidth,innerHeight],r=[z()];n.girar(true);await new Promise(o=>setTimeout(o,3000));r.push(z());n.girar(false);await new Promise(o=>setTimeout(o,3000));r.push(z());return r'); log('giro de pantalla', a); assert a[1][0] > a[1][1] and a[2][0] < a[2][1], 'no giró'
     try: # los bailarines 3D usan WebGL: va al final por si el emulador no lo aguanta
         w.js('__adn.P.baila="ramos";__adn.inicio()'); time.sleep(12); log('bailarín 3D', w.js('return [document.querySelector("#bail").width,__adn.errores]')); shot('24_bailarin'); w.js('document.querySelector("#bail").click()'); time.sleep(2); shot('25_elenco')
     except Exception as e: log('bailarín 3D: no se pudo probar acá', e)

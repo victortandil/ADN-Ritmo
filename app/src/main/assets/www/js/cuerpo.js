@@ -1,7 +1,7 @@
 // Detección del cuerpo en el propio teléfono (MediaPipe) y dibujo del esqueleto.
 export { esqueleto, TINTAS } from './cuerpo-dibujo.js';
 import { FilesetResolver, PoseLandmarker } from '../lib/vision_bundle.mjs';
-let det, tipo = '', gpu = true, carga;
+let det, tipo = '', gpu = true, carga, det2 = null;
 async function crear(m, g) {
   const f = await FilesetResolver.forVisionTasks(new URL('../lib/wasm', import.meta.url).href);
   return PoseLandmarker.createFromOptions(f, { baseOptions: { modelAssetPath: new URL(`../modelos/pose_landmarker_${m}.task`, import.meta.url).href, delegate: g ? 'GPU' : 'CPU' }, runningMode: 'VIDEO', numPoses: 1, minPoseDetectionConfidence: .5, minPosePresenceConfidence: .5, minTrackingConfidence: .5 });
@@ -19,7 +19,7 @@ export function preparar() {
 const recordado = () => { try { return localStorage.getItem('adn.modelo'); } catch (_) { return null; } };
 let cambiando = false;
 /** Con una persona a la vista el trabajo es mayor que en la medición inicial: si no alcanza la velocidad, pasa al modelo liviano y lo recuerda. */
-export async function aligerar() { if (cambiando || tipo !== 'full') return; cambiando = true; try { const l = await crear('lite', gpu), v = det; det = l; tipo = 'lite'; setTimeout(() => v.close(), 0); try { localStorage.setItem('adn.modelo', 'lite'); } catch (_) { } console.log('modelo liviano por velocidad'); } catch (e) { console.warn('modelo liviano', e); } }
+export async function aligerar(recordar = true) { if (cambiando || tipo !== 'full') return; cambiando = true; try { const l = await crear('lite', gpu), l2 = det2 && await crear('lite', gpu), v = det, v2 = det2; det = l; if (l2) det2 ? det2 = l2 : l2.close(); tipo = 'lite'; setTimeout(() => { v.close(); l2 && v2 && v2.close(); }, 0); if (recordar) try { localStorage.setItem('adn.modelo', 'lite'); } catch (_) { } console.log('modelo liviano por velocidad'); } catch (e) { console.warn('modelo liviano', e); } }
 export const estado = () => ({ tipo, gpu });
 let reloj = 0;
 const PAR = [[1, 4], [2, 5], [3, 6], [7, 8], [9, 10], [11, 12], [13, 14], [15, 16], [17, 18], [19, 20], [21, 22], [23, 24], [25, 26], [27, 28], [29, 30], [31, 32]];
@@ -27,6 +27,14 @@ const PAR = [[1, 4], [2, 5], [3, 6], [7, 8], [9, 10], [11, 12], [13, 14], [15, 1
 export function detectar(img, espejo) {
   reloj = Math.max(reloj + 1, Math.round(performance.now())); const r = det.detectForVideo(img, reloj), l = r.landmarks && r.landmarks[0]; if (!l) return null;
   const p = l.map(q => [q.x, q.y, q.visibility]); if (espejo) for (const [a, b] of PAR) { const t = p[a]; p[a] = p[b]; p[b] = t; } return p;
+}
+/** De a dos: un detector para cada mitad de la imagen. Es más confiable que pedirle dos personas a uno solo, y nadie se confunde con el de al lado. */
+export async function dePares(si) { if (!si) { const v = det2; det2 = null; mitad = null; v && v.close(); return; } await preparar(); det2 = det2 || await crear(tipo, gpu); mitad = [0, 1].map(() => document.createElement('canvas')); }
+let mitad = null; const PARTE = .56; // las mitades se pisan un poco, para que un brazo abierto no quede cortado
+/** Las personas que se ven, sobre la imagen sin espejar: una, o la de la izquierda y la de la derecha. */
+export function detectarVarios(img) {
+  reloj = Math.max(reloj + 1, Math.round(performance.now())); const uno = (d, c, x0, k) => { const l = d.detectForVideo(c, reloj).landmarks[0]; return l ? l.map(q => [x0 + q.x * k, q.y, q.visibility]) : null; }; if (!mitad) { const p = uno(det, img, 0, 1); return p ? [p] : []; }
+  const w = Math.round(img.width * PARTE); return [det, det2].map((d, i) => { const c = mitad[i], x = i ? img.width - w : 0; if (c.width !== w || c.height !== img.height) { c.width = w; c.height = img.height; } c.getContext('2d', { alpha: false }).drawImage(img, x, 0, w, img.height, 0, 0, w, img.height); const p = uno(d, c, x / img.width, w / img.width), m = p && (p[23][0] + p[24][0]) / 2; return p && (i ? m > .47 : m < .53) ? p : null; }).filter(Boolean);
 }
 /** ¿Se ve el cuerpo entero? Devuelve { ok, falta, lejos } */
 export function completo(p) {
