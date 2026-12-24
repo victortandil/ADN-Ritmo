@@ -25,6 +25,8 @@ Los rasgos describen un baile, no lo califican. Dos registros de la misma person
 | Recurso | Licencia |
 |---|---|
 | MediaPipe Tasks Vision y modelos Pose Landmarker, de Google | Apache 2.0 |
+| three.js r170 y meshoptimizer (`lib/tres.js`) | MIT |
+| Bailarines 3D (`personajes/`): Nico, Ramos, Mateo y Lucía, del juego La Casa sin Luz, y el robot, aportados por el autor del repositorio | Origen y licencia por confirmar |
 | Fluent Emoji, de Microsoft | MIT |
 | Baloo 2 | OFL |
 | Bases musicales y sonidos | Propios |

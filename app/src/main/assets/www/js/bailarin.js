@@ -1,5 +1,5 @@
 // El bailarín de la portada: un esqueleto de mentira que se mueve al tempo que le digan.
-import { muneco } from './cuerpo-dibujo.js';
+import { muneco, TINTAS } from './cuerpo-dibujo.js';
 export function pose(t, bpm, e = 1) {
   const w = Math.PI * bpm / 60 * t, s = Math.sin(w), c = Math.cos(w), s2 = Math.abs(Math.sin(w)), k = Math.floor(t * bpm / 60 / 8) % 3, P = Array.from({ length: 33 }, () => [.5, .5, 1]), hx = .5 + .035 * s * e, hy = .545 + .014 * s2 * e, set = (i, x, y) => { P[i] = [x, y, 1]; }, tx = hx - .012 * s, ty = hy - .2;
   for (let i = 0; i < 11; i++) set(i, tx + .018 * s, ty - .115); set(7, tx + .045 + .018 * s, ty - .115); set(8, tx - .045 + .018 * s, ty - .115);
@@ -18,4 +18,18 @@ export class Elenco {
     if (this.previa && u < .7) { const a = u / .7, e = a * a * (3 - 2 * a); p = p.map((v, i) => [this.previa[i][0] + (v[0] - this.previa[i][0]) * e, this.previa[i][1] + (v[1] - this.previa[i][1]) * e, 1]); } this.ultima = p; return p;
   }
 }
-export function animar(lienzo, bpm = () => 100, fondo, elenco) { const g = lienzo.getContext('2d'), est = []; let on = true; const f = ms => { if (!on || !lienzo.isConnected) return; const d = Math.min(2, devicePixelRatio), W = Math.floor(lienzo.clientWidth * d), H = Math.floor(lienzo.clientHeight * d); if (W && lienzo.width !== W) lienzo.width = W; if (H && lienzo.height !== H) lienzo.height = H; g.clearRect(0, 0, lienzo.width, lienzo.height); const t = ms / 1000; fondo && fondo(g, lienzo.width, lienzo.height, t); const p = (elenco && elenco.pose(t)) || pose(t, bpm()); est.push(p); if (est.length > 16) est.shift(); const q = Math.min(lienzo.width / .62, lienzo.height / .86), ox = lienzo.width / 2 - q * .5, oy = lienzo.height / 2 - q * .535; g.save(); g.translate(ox, oy); muneco(g, p, q, q, est); g.restore(); requestAnimationFrame(f); }; requestAnimationFrame(f); return () => { on = false; }; }
+/** Los que pueden bailar en la portada. El primero se dibuja acá; los demás son modelos 3D. */
+export const BAILARINES = { muneco: 'Muñeco ADN', nico: 'Nico', ramos: 'Oficial Ramos', mateo: 'Mateo', lucia: 'Lucía', robot: 'Robot' };
+function estelas(g, est, r) { g.save(); g.lineCap = g.lineJoin = 'round'; for (const [k, i] of [['brazoI', 15], ['brazoD', 16], ['piernaI', 27], ['piernaD', 28]]) for (const [gr, al] of [[1.5, .22], [.5, .8]]) for (let j = 1; j < est.length; j++) { const a = est[j - 1][i], b = est[j][i]; g.globalAlpha = al * (j / est.length) ** 1.5; g.strokeStyle = TINTAS[k]; g.lineWidth = r * gr * (.3 + j / est.length); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); } g.restore(); }
+/** quien: clave de BAILARINES. Mientras carga el 3D, o si falla, baila el muñeco. */
+export function animar(lienzo, bpm = () => 100, fondo, elenco, quien) {
+  const g = lienzo.getContext('2d'), est = [], es3 = []; let on = true, P3 = null, espera = 0;
+  if (quien && quien !== 'muneco' && BAILARINES[quien]) { espera = performance.now() + 4000; import('./bailarin3d.js').then(m => m.Personaje.cargar(`personajes/${quien}.glb`)).then(x => { if (on) P3 = x; else x.soltar(); }).catch(e => console.error('bailarín 3D', e)).finally(() => { espera = 0; }); }
+  const f = ms => {
+    if (!on || !lienzo.isConnected) return; const d = Math.min(2, devicePixelRatio), W = Math.floor(lienzo.clientWidth * d), H = Math.floor(lienzo.clientHeight * d); if (W && lienzo.width !== W) lienzo.width = W; if (H && lienzo.height !== H) lienzo.height = H; g.clearRect(0, 0, lienzo.width, lienzo.height); const t = ms / 1000; fondo && fondo(g, lienzo.width, lienzo.height, t);
+    const pe = elenco && elenco.pose(t), p = pe || pose(t, bpm()); est.push(p); if (est.length > 16) est.shift(); const q = Math.min(lienzo.width / .62, lienzo.height / .86), ox = lienzo.width / 2 - q * .5, oy = lienzo.height / 2 - q * .535;
+    if (P3) { try { es3.push(P3.dibujar(g, p, pe ? .415 : .51, ox, oy, q)); if (es3.length > 16) es3.shift(); estelas(g, es3, q * .022); P3.lista(); } catch (e) { console.error('bailarín 3D', e); P3 = null; } }
+    if (!P3 && performance.now() > espera) { g.save(); g.translate(ox, oy); muneco(g, p, q, q, est); g.restore(); } requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f); return () => { on = false; if (P3) { P3.soltar(); P3 = null; } };
+}
