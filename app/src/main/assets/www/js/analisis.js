@@ -20,7 +20,7 @@ const corr = (a, b) => { const n = Math.min(a.length, b.length), ma = media(a), 
 export function analizar(cuadros, aspecto, tramos) {
   const buenos = cuadros.filter(c => c.ok), quejas = {}; cuadros.forEach(c => { if (!c.ok) quejas[c.falta] = (quejas[c.falta] || 0) + 1; });
   const cobertura = buenos.length / (cuadros.length || 1), falta = Object.keys(quejas).sort((a, b) => quejas[b] - quejas[a])[0] || '';
-  const total = tramos.reduce((s, r) => s + r.t1 - r.t0, 0); if (cobertura < .6 || buenos.length < 45 || total < 4) return { error: 'cuerpo', cobertura, falta, parte: falta ? quejas[falta] / cuadros.length : 0 };
+  const total = tramos.reduce((s, r) => s + r.t1 - r.t0, 0); if (cobertura >= .6 && buenos.length < 30) return { error: 'pocos', cobertura }; if (cobertura < .6 || total < 4) return { error: 'cuerpo', cobertura, falta, parte: falta ? quejas[falta] / cuadros.length : 0 };
   const S = mediana(buenos.map(({ p }) => Math.hypot(((p[11][0] + p[12][0]) - (p[27][0] + p[28][0])) / 2 * aspecto, ((p[11][1] + p[12][1]) - (p[27][1] + p[28][1])) / 2))) || .5; // de hombros a tobillos
   const R = tramos.map(tr => tramo(buenos.filter(c => c.t >= tr.t0 && c.t <= tr.t1), tr, aspecto, S)).filter(Boolean); if (!R.length) return { error: 'cuerpo', cobertura, falta, parte: 0 };
   const T = R.reduce((s, r) => s + r.seg, 0), rasgos = {}; for (const r of RASGOS) { const L = R.filter(x => x.rasgos[r.id] != null); rasgos[r.id] = L.length ? L.reduce((s, x) => s + x.rasgos[r.id] * x.seg, 0) / L.reduce((s, x) => s + x.seg, 0) : null; }

@@ -11,11 +11,15 @@ export function preparar() {
   return carga || (carga = (async () => {
     const c = document.createElement('canvas'); c.width = 360; c.height = 640; c.getContext('2d').fillRect(0, 0, 360, 640);
     const medir = () => { let t = 0; for (let i = 0; i < 6; i++) { const a = performance.now(); det.detectForVideo(c, ++reloj); if (i > 2) t += performance.now() - a; } return t / 3; };
-    try { if (window.__sinGPU) throw new Error('prueba sin GPU'); det = await crear('full', true); tipo = 'full'; medir(); } catch (e) { console.warn('sin GPU', e); gpu = false; det = await crear('full', false); tipo = 'full'; }
-    if (medir() > 34) { try { const l = await crear('lite', gpu); det.close(); det = l; tipo = 'lite'; medir(); } catch (e) { console.warn('modelo liviano', e); } }
+    const M = recordado() || 'full'; try { if (window.__sinGPU) throw new Error('prueba sin GPU'); det = await crear(M, true); tipo = M; medir(); } catch (e) { console.warn('sin GPU', e); gpu = false; det = await crear(M, false); tipo = M; }
+    if (tipo === 'full' && medir() > 34) { try { const l = await crear('lite', gpu); det.close(); det = l; tipo = 'lite'; medir(); } catch (e) { console.warn('modelo liviano', e); } }
     return estado();
   })().catch(e => { carga = null; throw e; }));
 }
+const recordado = () => { try { return localStorage.getItem('adn.modelo'); } catch (_) { return null; } };
+let cambiando = false;
+/** Con una persona a la vista el trabajo es mayor que en la medición inicial: si no alcanza la velocidad, pasa al modelo liviano y lo recuerda. */
+export async function aligerar() { if (cambiando || tipo !== 'full') return; cambiando = true; try { const l = await crear('lite', gpu), v = det; det = l; tipo = 'lite'; setTimeout(() => v.close(), 0); try { localStorage.setItem('adn.modelo', 'lite'); } catch (_) { } console.log('modelo liviano por velocidad'); } catch (e) { console.warn('modelo liviano', e); } }
 export const estado = () => ({ tipo, gpu });
 let reloj = 0;
 const PAR = [[1, 4], [2, 5], [3, 6], [7, 8], [9, 10], [11, 12], [13, 14], [15, 16], [17, 18], [19, 20], [21, 22], [23, 24], [25, 26], [27, 28], [29, 30], [31, 32]];

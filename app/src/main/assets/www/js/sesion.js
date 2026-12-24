@@ -1,5 +1,5 @@
 // Una sesión: cada cuadro se dibuja, se detecta el cuerpo sobre ese mismo cuadro y se le pone el esqueleto encima. Así quedan siempre alineados.
-import { detectar, completo, esqueleto } from './cuerpo.js';
+import { detectar, completo, esqueleto, aligerar } from './cuerpo.js';
 export let ctx, salida; let mezcla;
 export function audio() { if (!ctx) { ctx = new AudioContext({ latencyHint: 'interactive' }); salida = ctx.createGain(); salida.connect(ctx.destination); } if (ctx.state !== 'running') ctx.resume(); return ctx; }
 const sfx = {}; export async function sonar(n, v = .5) { try { const c = audio(); sfx[n] = sfx[n] || fetch(`sfx/gen-${n}.m4a`).then(r => r.arrayBuffer()).then(b => c.decodeAudioData(b)); const s = c.createBufferSource(), g = c.createGain(); s.buffer = await sfx[n]; g.gain.value = v; s.connect(g).connect(c.destination); s.start(); } catch (e) { console.warn('sonido', n, e); } }
@@ -19,7 +19,7 @@ export class Sesion {
     const v = this.video, w = v.videoWidth, h = v.videoHeight; if (!w || !h) return; const k = Math.min(1, 1280 / Math.max(w, h)), W = Math.round(w * k / 2) * 2, H = Math.round(h * k / 2) * 2, g = this.g;
     if ((!this.grabador || this.grabador.state !== 'recording' || !this.medido) && (this.lienzo.width !== W || this.lienzo.height !== H)) { this.lienzo.width = W; this.lienzo.height = H; } this.medido = true;
     const LW = this.lienzo.width, LH = this.lienzo.height, a = performance.now(); g.save(); if (this.espejo) { g.translate(LW, 0); g.scale(-1, 1); } g.drawImage(v, 0, 0, LW, LH); g.restore();
-    const p = detectar(this.lienzo, this.espejo), c = completo(p); this.ms = this.ms * .9 + (performance.now() - a) * .1; this.estela.push(p); this.tes = (this.tes || []); this.tes.push(a); while (this.tes.length && a - this.tes[0] > 420) { this.tes.shift(); this.estela.shift(); }
+    const p = detectar(this.lienzo, this.espejo), c = completo(p); this.ms = this.ms * .9 + (performance.now() - a) * .1; if (p && (this.vistos = (this.vistos || 0) + 1) > 14 && this.ms > 48) aligerar(); this.estela.push(p); this.tes = (this.tes || []); this.tes.push(a); while (this.tes.length && a - this.tes[0] > 420) { this.tes.shift(); this.estela.shift(); }
     this.debajo && this.debajo(g, LW, LH, p, c); // el fantasma va entre la imagen y el esqueleto
     esqueleto(g, p, LW, LH, this.estela, '#000', !c.ok && c.falta !== 'manos');
     if (this.marca) { const z = LH * .026; g.font = `800 ${z}px Baloo`; g.textBaseline = 'top'; g.lineJoin = 'round'; g.lineWidth = z * .22; g.strokeStyle = '#0009'; g.fillStyle = '#fff'; g.strokeText(this.marca, z, z * .8); g.fillText(this.marca, z, z * .8); }
