@@ -1,5 +1,5 @@
-Once estilos nuevos: rock, pop, soft, dance, techno, disco, hip hop, merengue, reggae, tango y folklore.
+El personaje de la portada ahora baila como tus perfiles.
 
-- Cada uno trae su base propia, y podés cargarle tus canciones.
-- Al analizar tu música, la app reconoce también estos estilos por la etiqueta, la carpeta o el artista.
-- Se reconocen mejor las canciones etiquetadas como "Pop" que en realidad son de otro estilo.
+- Elige uno al azar, con su huella detrás, y va cambiando si tenés varios. Tocá el nombre para ver el perfil.
+- El muñeco ya no se afina al inclinarse.
+- De la versión anterior: once estilos nuevos (rock, pop, soft, dance, techno, disco, hip hop, merengue, reggae, tango y folklore).

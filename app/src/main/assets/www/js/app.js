@@ -8,7 +8,7 @@ import { muneco as figura, TINTAS } from './cuerpo-dibujo.js';
 import { analizar, RASGOS, PARTES, NOMBRE } from './analisis.js';
 import { afiche, huella, tintas, nombresRitmos, fechaTxt } from './sello.js';
 import { Sesion, audio, salida, sonar, componer, tocar } from './sesion.js';
-import { animar } from './bailarin.js';
+import { animar, Elenco } from './bailarin.js';
 import { Fantasma } from './fantasma.js';
 import * as M from './canciones.js';
 import { crearVersus } from './versus.js';
@@ -41,12 +41,12 @@ function cartelUpd() { const t = h('div', { textContent: `Hay una versión nueva
 
 async function inicio() {
   const c = h('canvas', { id: 'bail', 'aria-label': 'Figura bailando' }), S = await G.todos().catch(e => { console.error('sellos', e); return []; });
-  const el = pantalla(h('div.pant.in', {},
+  const quien = h('button.quien', { hidden: true, 'aria-label': 'Ver su perfil' }); let H = datosDemo(); const el = pantalla(h('div.pant.in', {},
     h('div.barra', {}, h('div.marca', {}, h('span', { html: emo('🧬', 52) }), h('div', {}, h('h1', { textContent: 'ADN Ritmo' }), h('p', { textContent: 'Registrá tu Ritmo' }))), redonda('⚙', 'Opciones', opciones)),
-    h('div', { id: 'hueco' }, version ? cartelUpd() : null), c,
+    h('div', { id: 'hueco' }, version ? cartelUpd() : null), c, quien,
     tecla('💃', 'Registrar mi ritmo', () => elegir('camara'), '.pr.gr'),
     h('div.dos', {}, tecla('🎬', 'Subir un video', () => elegir('video')), tecla('🖐', 'Perfiles', perfiles, '', S.length ? `${S.length} sello${S.length > 1 ? 's' : ''}` : ''), tecla('👻', 'Fantasma', fantasmas), tecla('🎧', 'Mi música', () => musica()), tecla('⚔', 'Versus', () => VS.entrar(), '.ancho', 'Dos teléfonos, un baile'))));
-  if (!version) $('#hueco').style.display = 'contents'; const H = datosDemo(); salir = animar(c, () => 104, (g, w, a, t) => { g.save(); g.globalAlpha = .3; const R = Math.min(w * .6, a * .52); g.translate(w / 2, a / 2); g.rotate(Math.sin(t * .4) * .12); g.scale(1 + .02 * Math.sin(t * 5.44), 1 + .02 * Math.sin(t * 5.44)); if (!H.img || H.R !== R) { H.R = R; H.img = document.createElement('canvas'); H.img.width = H.img.height = Math.ceil(R * 2.2); huella(H.img.getContext('2d'), R * 1.1, R * 1.1, R, H, getComputedStyle(document.documentElement).getPropertyValue('--hi').trim() || '#fff'); } g.drawImage(H.img, -R * 1.1, -R * 1.1); g.restore(); }); return el;
+  if (!version) $('#hueco').style.display = 'contents'; const elenco = S.length ? new Elenco(S, s => new Fantasma(s, s.espejo), s => { H = { curvas: s.curvas, cuerpo: s.cuerpo, rasgos: s.rasgos }; quien.hidden = false; quien.textContent = s.nombre ? `Así baila ${s.nombre}` : 'Así baila uno de tus perfiles'; quien.onclick = () => perfil(s.nombre); }) : null; salir = animar(c, () => 104, (g, w, a, t) => { g.save(); g.globalAlpha = .3; const R = Math.min(w * .6, a * .52); g.translate(w / 2, a / 2); g.rotate(Math.sin(t * .4) * .12); g.scale(1 + .02 * Math.sin(t * 5.44), 1 + .02 * Math.sin(t * 5.44)); if (!H.img || H.R !== R) { H.R = R; H.img = document.createElement('canvas'); H.img.width = H.img.height = Math.ceil(R * 2.2); huella(H.img.getContext('2d'), R * 1.1, R * 1.1, R, H, getComputedStyle(document.documentElement).getPropertyValue('--hi').trim() || '#fff'); } g.drawImage(H.img, -R * 1.1, -R * 1.1); g.restore(); }, elenco); return el;
 }
 function datosDemo() { const curvas = {}, cuerpo = {}; PARTES.forEach((k, j) => { cuerpo[k] = [.12, .08, .16, .15, .2, .22, .07][j]; curvas[k] = Array.from({ length: 240 }, (_, i) => .55 + .4 * Math.sin(i * Math.PI / 120 * (3 + j) + j * 1.7) * Math.cos(i * Math.PI / 120 * 2)); }); return { curvas, cuerpo, rasgos: { amplitud: .5, rebote: .5 } }; }
 function ayuda() { hoja('¿Cómo es?', ...[['🤳', 'Dejá el teléfono fijo', 'Parado y apoyado en algo, a 2 o 3 metros tuyo'], ['🙆', 'Entrá entero en la imagen', 'De la cabeza a los pies. Si algo queda afuera, la app te avisa'], ['🎵', 'Bailá como te salga', 'Arranca sola cuando te ve completo. Nadie te pone nota'], ['🧬', 'Llevate tu sello', 'Se dibuja con tus movimientos, junto al video con tu esqueleto']].map(([e, t, s]) => h('div.fila', { html: emo(e, 52) + `<span>${t}<small>${s}</small></span>` })), tecla('', 'Entendido', cerrarHoja, '.pr')); }

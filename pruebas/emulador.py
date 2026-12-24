@@ -95,6 +95,7 @@ def app():
     w = carpeta(w); w.js('__back()'); time.sleep(1)
     persona(w)
     w.js('window.__v=[];const n=await import("/js/nativo.js");n.alVersus((t,x)=>__v.push(t+" "+x));Nativo.vsCrear("Prueba")'); time.sleep(8); log('versus sin Servicios de Google (tiene que avisar, no cerrarse)', w.js('Nativo.vsCerrar();return __v')); w.js('__adn.VS.entrar()'); time.sleep(1); shot('22_versus'); w.js('__back()')
+    w.js('__adn.inicio()'); time.sleep(3); log('portada', w.js('return document.querySelector(".quien").textContent')); shot('23_portada')
     w.js('__adn.P.tema="caramelo";__adn.G.pref("tema","caramelo");location.reload()'); time.sleep(8); shot('13_caramelo'); log('buscar versión', w.js('const n=await import("/js/nativo.js");try{return await n.buscarVersion()||"al día"}catch(e){return "error "+e.message}'))
 def actualizar():
     adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())
