@@ -1,5 +1,5 @@
-El personaje de la portada ahora baila como tus perfiles.
+Tus rasgos ahora se ven como barras llenas, con su porcentaje.
 
-- Elige uno al azar, con su huella detrás, y va cambiando si tenés varios. Tocá el nombre para ver el perfil.
-- El muñeco ya no se afina al inclinarse.
-- De la versión anterior: once estilos nuevos (rock, pop, soft, dance, techno, disco, hip hop, merengue, reggae, tango y folklore).
+- El título queda fijo arriba y el texto ya no se mezcla con la hora del teléfono.
+- El dibujo del fondo ya no se corta al bajar.
+- El personaje de la portada baila como tus perfiles.
