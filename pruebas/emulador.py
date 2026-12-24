@@ -1,0 +1,80 @@
+"""Prueba la app real en un emulador, por el protocolo de depuración del WebView."""
+import json, os, re, subprocess, sys, time, traceback, urllib.request
+import websocket
+PKG = 'com.victortandil.adnritmo'; OUT = 'salida'; os.makedirs(OUT, exist_ok=True); LOG = []
+def log(*a): s = ' '.join(map(str, a)); print(s, flush=True); LOG.append(s)
+def adb(*a, **k): return subprocess.run(['adb', *a], capture_output=True, timeout=k.get('t', 120)).stdout
+def sh(c, **k): return adb('shell', c, **k).decode(errors='replace')
+def shot(n): open(f'{OUT}/{n}.png', 'wb').write(adb('exec-out', 'screencap', '-p'))
+class Web:
+    def __init__(s):
+        for i in range(60):
+            m = re.findall(r'@(webview_devtools_remote_\d+)', sh('cat /proc/net/unix'))
+            if m:
+                adb('forward', 'tcp:9222', 'localabstract:' + m[-1])
+                try:
+                    t = [x for x in json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=5)) if x['type'] == 'page']
+                    if t: s.w = websocket.create_connection(t[0]['webSocketDebuggerUrl'], timeout=600, suppress_origin=True); s.n = 0; return
+                except Exception as e: log('espera', e)
+            time.sleep(2)
+        raise SystemExit('no apareció el WebView')
+    def js(s, code):
+        s.n += 1; s.w.send(json.dumps(dict(id=s.n, method='Runtime.evaluate', params=dict(expression='(async()=>{' + code + '})()', awaitPromise=True, returnByValue=True))))
+        while True:
+            r = json.loads(s.w.recv())
+            if r.get('id') == s.n:
+                q = r['result']
+                if 'exceptionDetails' in q: raise RuntimeError(json.dumps(q['exceptionDetails'])[:900])
+                return q['result'].get('value')
+def video(w, f): # el video se le pasa a la página en memoria
+    import base64
+    b = base64.b64encode(open(f, 'rb').read()).decode(); w.js('window.__b="";'); [w.js('window.__b+=%s' % json.dumps(b[i:i + 200000])) for i in range(0, len(b), 200000)]
+    w.js('const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(window.__b),c=>c.charCodeAt(0))],{type:"video/webm"}));__adn.subir("cumbia",u)')
+    for i in range(80):
+        time.sleep(2)
+        if w.js('return !!document.querySelector(".poster")||!document.querySelector("#hoja").hidden'): return
+    raise RuntimeError('el análisis no terminó: ' + str(w.js('return [document.body.innerText.slice(0,300),__adn.errores]')))
+def app():
+    adb('install', '-r', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300); log(sh('dumpsys webviewupdate | grep -i "current webview"').strip())
+    sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(6); shot('1_bienvenida'); w.js('[...document.querySelectorAll("button")].find(b=>/Empezar/.test(b.textContent)).click()'); time.sleep(3); shot('2_ayuda'); w.js('__back()'); time.sleep(1); shot('3_inicio')
+    log('equipo', w.js('return Nativo.device()')); log('grabación', w.js('return ["video/mp4;codecs=avc1.42E01F,mp4a.40.2","video/mp4","video/webm;codecs=vp8,opus"].map(x=>x+": "+MediaRecorder.isTypeSupported(x))'))
+    # el codificador H.264 cierra el emulador de GitHub: acá se graba en VP8; el MP4 se prueba en el teléfono
+    w.js('window.__tipoPrueba="video/webm;codecs=vp8,opus"'); log('modelo', w.js('const t=performance.now();const e=await __adn.preparar();return [e,Math.round(performance.now()-t)]'))
+    w.js('__adn.elegir("camara")'); time.sleep(2); shot('4_ritmos'); w.js('document.querySelector("[data-id=cumbia]").click()'); time.sleep(4); log('vista previa', w.js('return !!document.querySelector(".suena")||"terminó"'))
+    w.js('__adn.camara(["cumbia"])'); time.sleep(25); shot('5_camara'); r = w.js('const c=document.querySelector(".cam canvas");return [c&&c.width,c&&c.height,document.querySelector(".cart")?.innerText,__adn.errores]'); log('cámara', r); assert r[0] and r[0] != 300, 'la cámara no dio imagen'
+    w.js('__back()'); time.sleep(2)
+    video(w, 'pruebas/cortado.webm'); time.sleep(1); shot('6_cortado'); r = w.js('return document.querySelector("#hoja").innerText'); log('cuerpo cortado', r); assert 'cuerpo completo' in r
+    w.js('__back()'); time.sleep(1); video(w, 'pruebas/muneco.webm'); time.sleep(6); shot('7_sello'); w.js('__back()')
+    r = w.js('const s=(await __adn.G.todos())[0],v=await __adn.G.video(s.id);return [s.codigo,s.cobertura,s.w,s.al,s.poses.length/100,v&&v.size,v&&v.type]'); log('sello', r); assert r[5] and r[5] > 20000, 'no se grabó el video'
+    w.js('document.querySelector(".caja").scrollIntoView()'); time.sleep(1); shot('8_rasgos')
+    for t in ('Guardar sello', 'Guardar video'): w.js('[...document.querySelectorAll("button")].find(b=>b.textContent.includes("%s")).click()' % t); time.sleep(5)
+    x = sh('ls -la "/sdcard/Pictures/ADN Ritmo" "/sdcard/Movies/ADN Ritmo"'); log(x); assert '.png' in x and '.webm' in x, 'no se guardó en la galería'
+    w.js('[...document.querySelectorAll("button")].find(b=>b.textContent.includes("Compartir sello")).click()'); act = ''
+    for i in range(10):
+        time.sleep(2); act = sh('dumpsys activity activities | grep -E "ResumedActivity"')
+        if re.search('hooser|esolver', act): break
+    log('compartir', act.strip()[:200]); shot('9_compartir'); sh('input keyevent 4'); time.sleep(2)
+    w.js('__adn.perfiles()'); time.sleep(2); shot('10_perfiles'); w.js('__adn.fantasmas()'); time.sleep(2); shot('11_fantasmas'); w.js('document.querySelector(".sel").click()'); time.sleep(15); shot('12_fantasma'); log('fantasma', w.js('return [document.querySelector(".cart")?.innerText,__adn.errores]')); w.js('__back()'); time.sleep(1)
+    w.js('__adn.P.tema="caramelo";__adn.G.pref("tema","caramelo");location.reload()'); time.sleep(8); shot('13_caramelo'); log('buscar versión', w.js('const n=await import("/js/nativo.js");try{return await n.buscarVersion()||"al día"}catch(e){return "error "+e.message}'))
+def actualizar():
+    adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())
+    sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(6); w.js('document.querySelector(".hola .k")?.click()'); time.sleep(3); w.js('__back()'); time.sleep(6)
+    for i in range(12): # la API de GitHub a veces tarda en mostrar la versión recién publicada o limita los pedidos desde Actions
+        if w.js('return !!document.querySelector("#upd .k")'): break
+        log('sin aviso todavía', w.js('const n=await import("/js/nativo.js");try{const u=await n.buscarVersion();return u?u.v:"no ve versión nueva"}catch(e){return "error "+e.message}')); time.sleep(15); w.js('location.reload()'); time.sleep(8)
+    shot('9_aviso'); log('aviso', w.js('return document.querySelector("#upd").innerText'))
+    w.js('document.querySelector("#upd .k").click()')
+    for i in range(60):
+        time.sleep(3); x = sh('uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml'); m = re.search(r'text="(?:Update|Actualizar|Install|Instalar)"[^>]*package="[^"]*packageinstaller[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+        if m: shot('10_confirmar'); a = list(map(int, m.groups())); sh(f'input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}'); log('confirmado')
+        v = sh(f'dumpsys package {PKG} | grep versionName').strip()
+        if '0.0.1' not in v and v: break
+    log('después', v); shot('11_final')
+    if '0.0.1' in v or not v: raise SystemExit('no se actualizó')
+# los Servicios de Google se actualizan al primer arranque y cierran las apps que usan su proveedor de fuentes
+sh('settings put global hide_error_dialogs 1; settings put global heads_up_notifications_enabled 0'); sh('pm disable-user --user 0 com.google.android.gms'); time.sleep(25)
+rc = 0
+try: globals()[sys.argv[1]]()
+except BaseException as e: rc = 1; log('FALLÓ', traceback.format_exc()); log('emulador vivo' if b'device' in adb('get-state') else 'SE CERRÓ EL EMULADOR (no la app)'); shot('falla')
+open(f'{OUT}/{sys.argv[1]}.txt', 'w').write('\n'.join(LOG)); open(f'{OUT}/{sys.argv[1]}_logcat.txt', 'w').write('\n'.join(l for l in adb('logcat', '-d').decode(errors='replace').splitlines() if re.search(r'ADNRitmo|AndroidRuntime|chromium|PackageInst|DEBUG|libc |lowmemory|Killing|has died|Fatal|crash|lmkd|cr_', l))[-150000:])
+sys.exit(rc)

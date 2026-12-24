@@ -1,0 +1,34 @@
+// Detección del cuerpo en el propio teléfono (MediaPipe) y dibujo del esqueleto.
+export { esqueleto, TINTAS } from './cuerpo-dibujo.js';
+import { FilesetResolver, PoseLandmarker } from '../lib/vision_bundle.mjs';
+let det, tipo = '', gpu = true, carga;
+async function crear(m, g) {
+  const f = await FilesetResolver.forVisionTasks(new URL('../lib/wasm', import.meta.url).href);
+  return PoseLandmarker.createFromOptions(f, { baseOptions: { modelAssetPath: new URL(`../modelos/pose_landmarker_${m}.task`, import.meta.url).href, delegate: g ? 'GPU' : 'CPU' }, runningMode: 'VIDEO', numPoses: 1, minPoseDetectionConfidence: .5, minPosePresenceConfidence: .5, minTrackingConfidence: .5 });
+}
+/** Carga el modelo preciso y, si el teléfono no llega, el liviano. */
+export function preparar() {
+  return carga || (carga = (async () => {
+    const c = document.createElement('canvas'); c.width = 360; c.height = 640; c.getContext('2d').fillRect(0, 0, 360, 640);
+    const medir = () => { let t = 0; for (let i = 0; i < 6; i++) { const a = performance.now(); det.detectForVideo(c, ++reloj); if (i > 2) t += performance.now() - a; } return t / 3; };
+    try { det = await crear('full', true); tipo = 'full'; medir(); } catch (e) { console.warn('sin GPU', e); gpu = false; det = await crear('full', false); tipo = 'full'; }
+    if (medir() > 34) { try { const l = await crear('lite', gpu); det.close(); det = l; tipo = 'lite'; medir(); } catch (e) { console.warn('modelo liviano', e); } }
+    return estado();
+  })().catch(e => { carga = null; throw e; }));
+}
+export const estado = () => ({ tipo, gpu });
+let reloj = 0;
+const PAR = [[1, 4], [2, 5], [3, 6], [7, 8], [9, 10], [11, 12], [13, 14], [15, 16], [17, 18], [19, 20], [21, 22], [23, 24], [25, 26], [27, 28], [29, 30], [31, 32]];
+/** Devuelve 33 puntos [x, y, visibilidad] en fracción de la imagen, o null. espejo: la imagen está dada vuelta. */
+export function detectar(img, espejo) {
+  reloj = Math.max(reloj + 1, Math.round(performance.now())); const r = det.detectForVideo(img, reloj), l = r.landmarks && r.landmarks[0]; if (!l) return null;
+  const p = l.map(q => [q.x, q.y, q.visibility]); if (espejo) for (const [a, b] of PAR) { const t = p[a]; p[a] = p[b]; p[b] = t; } return p;
+}
+/** ¿Se ve el cuerpo entero? Devuelve { ok, falta, lejos } */
+export function completo(p) {
+  if (!p) return { ok: false, falta: 'nadie' };
+  const ve = i => p[i][2] > .5 && p[i][0] > .005 && p[i][0] < .995 && p[i][1] > .005 && p[i][1] < .995, alguno = L => L.some(ve), dentro = i => p[i][0] > -.01 && p[i][0] < 1.01 && p[i][1] > -.01 && p[i][1] < 1.01;
+  const falta = !alguno([0, 2, 5, 7, 8]) ? 'cabeza' : !(alguno([27, 31]) && alguno([28, 32])) && !(ve(27) && ve(28)) ? 'pies' : !(alguno([25, 26]) && alguno([23, 24]) && alguno([11, 12])) ? 'cuerpo' : !(dentro(15) && dentro(16)) ? 'manos' : '';
+  const alto = Math.max(p[27][1], p[28][1]) - p[0][1]; return { ok: !falta, falta, lejos: !falta && alto < .34 };
+}
+export const FALTA = { nadie: ['No te veo', 'no se ve a nadie'], cabeza: ['Falta tu cabeza', 'no se ve la cabeza'], pies: ['Faltan tus pies', 'no se ven los pies'], cuerpo: ['No te veo entero', 'el cuerpo está tapado o cortado'], manos: ['Tus manos se salen', 'las manos se salen del cuadro'] };

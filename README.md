@@ -1,1 +1,31 @@
-# ADN-Ritmo
+# ADN Ritmo
+
+**Registrá tu Ritmo.** App para Android que registra cómo se mueve cada persona: elegís un ritmo, bailás unos segundos frente a la cámara y te llevás tu sello.
+
+[Descargar la última versión](https://github.com/victortandil/ADN-Ritmo/releases/latest/download/ADN-Ritmo.apk) (Android 10 o más nuevo)
+
+## Cómo está hecha
+
+- `app/src/main/java`: contenedor de Android (cámara, galería, compartir, actualización).
+- `app/src/main/assets/www`: la app. `musica.js` sintetiza las bases, `cuerpo.js` detecta el cuerpo, `analisis.js` calcula los rasgos, `sello.js` dibuja la huella y `fantasma.js` compara dos bailes.
+- `pruebas`: se corren solas en un Android emulado antes de publicar.
+
+Para publicar una versión: subir `version.properties` (nombre y código), escribir `NOVEDADES.md` y mandar a `main`. GitHub compila, prueba y publica; la app avisa.
+
+## Privacidad
+
+Los videos y los movimientos se analizan y se guardan en el teléfono. La app no usa el micrófono y solo se conecta a GitHub para buscar versiones nuevas.
+
+## Qué mide y qué no
+
+Los rasgos describen un baile, no lo califican. Dos registros de la misma persona se parecen, pero no son idénticos: el sello **no sirve para identificar a nadie**.
+
+## Recursos
+
+| Recurso | Licencia |
+|---|---|
+| MediaPipe Tasks Vision y modelos Pose Landmarker, de Google | Apache 2.0 |
+| Fluent Emoji, de Microsoft | MIT |
+| Baloo 2 | OFL |
+| Bases musicales y sonidos | Propios |
+| Media3, de Google | Apache 2.0 |
