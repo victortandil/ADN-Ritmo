@@ -53,7 +53,7 @@ def carpeta(w): # carga la carpeta Music con el selector real de Android
     w.js('[...document.querySelectorAll("button")].find(b=>/^Agregar/.test(b.textContent.trim())).click()'); time.sleep(3)
     log('canciones', w.js('return Object.entries(await __adn.M.porEstilo()).map(([k,v])=>[k,v.map(c=>[c.nombre,c.bpm,c.desde])])'))
     # tras cerrar y abrir la app el permiso tiene que seguir
-    sh(f'am force-stop {PKG}'); time.sleep(2); sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(7)
+    sh(f'am force-stop {PKG}'); time.sleep(2); sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(7); w.js('window.__sinGPU=true')
     r = w.js('const L=await __adn.M.porEstilo();const r=await __adn.M.recorte(L.cumbia[0],10);return [r.titulo,r.bpm,r.dur,r.buffer.length]'); log('suena después de reiniciar', r); assert r[3] > 200000
     w.js('__adn.elegir("camara")'); time.sleep(2); w.js('document.querySelector("[data-id=cumbia]").click()'); time.sleep(3); shot('17_con_cancion'); return w
 def app():
