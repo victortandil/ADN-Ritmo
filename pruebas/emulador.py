@@ -56,6 +56,20 @@ def carpeta(w): # carga la carpeta Music con el selector real de Android
     sh(f'am force-stop {PKG}'); time.sleep(2); sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(7); w.js('window.__sinGPU=true')
     r = w.js('const L=await __adn.M.porEstilo();const r=await __adn.M.recorte(L.cumbia[0],10);return [r.titulo,r.bpm,r.dur,r.buffer.length]'); log('suena después de reiniciar', r); assert r[3] > 200000
     w.js('__adn.elegir("camara")'); time.sleep(2); w.js('document.querySelector("[data-id=cumbia]").click()'); time.sleep(3); shot('17_con_cancion'); return w
+def persona(w): # la cámara muestra al muñeco bailando: se registra un baile y después se practica
+    import base64
+    b = base64.b64encode(open('pruebas/muneco.webm', 'rb').read()).decode(); w.js('window.__b="";'); [w.js('window.__b+=%s' % json.dumps(b[i:i + 200000])) for i in range(0, len(b), 200000)]
+    w.js("""const v=document.createElement('video');v.muted=v.loop=true;v.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(window.__b),c=>c.charCodeAt(0))],{type:'video/webm'}));document.body.append(v);v.style.cssText='position:fixed;width:2px;height:2px;opacity:.01';await v.play();const c=document.createElement('canvas');c.width=540;c.height=960;const g=c.getContext('2d');setInterval(()=>g.drawImage(v,0,0,540,960),66);navigator.mediaDevices.getUserMedia=async()=>c.captureStream(15);window.__tipoPrueba='video/webm;codecs=vp8,opus';__adn.P.seg=15;__adn.P.nombre='Prueba'""")
+    def hasta(q, n, que):
+        for i in range(n):
+            if w.js(f'return !!document.querySelector({json.dumps(q)})'): return
+            time.sleep(1)
+        shot('falla_' + que); raise RuntimeError(que + ': ' + str(w.js('return [document.body.innerText.slice(0,400),__adn.errores]')))
+    w.js('__adn.camara(["cumbia"])'); hasta('.poster', 90, 'baile'); time.sleep(2); log('baile con cámara', w.js('const s=(await __adn.G.todos())[0];return [s.codigo,s.cobertura,s.pistas[0].titulo||"base",s.poses.length/100]')); w.js('__adn.G.todos().then(S=>__adn.conFantasma(S[0]))'); time.sleep(1.5); shot('18_practica_velocidad')
+    w.js('[...document.querySelectorAll(".vel .k")][0].click()'); hasta('.cam .mini', 40, 'practica'); hasta('.cuenta i', 60, 'cuenta'); time.sleep(9)
+    m = 'return [performance.now(),[...document.querySelectorAll(".partes i")].reduce((a,i)=>a+(+(i.style.transform.match(/[\\d.]+/)||[0])[0]),0)*%s]'
+    dur = w.js('const s=(await __adn.G.todos())[0];return s.pistas[0].t1/document.querySelectorAll(".partes i").length'); a = w.js(m % dur); time.sleep(6); b = w.js(m % dur); v = (b[1] - a[1]) / (b[0] - a[0]) * 1000; log('velocidad real a 0,5x', round(v, 3)); shot('19_practica'); assert .4 < v < .6, v
+    hasta('.vuelta', 60, 'vuelta'); time.sleep(1); shot('20_vuelta'); log('práctica', w.js('return document.querySelector(".cam").innerText')); w.js('document.querySelector("[aria-label=Terminar]").click()'); time.sleep(2); shot('21_fin'); log('fin', w.js('return document.querySelector("#app").innerText')); w.js('__back()')
 def app():
     adb('install', '-r', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300); log(sh('dumpsys webviewupdate | grep -i "current webview"').strip())
     sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(6); shot('1_bienvenida'); w.js('[...document.querySelectorAll("button")].find(b=>/Empezar/.test(b.textContent)).click()'); time.sleep(3); shot('2_ayuda'); w.js('__back()'); time.sleep(1); shot('3_inicio')
@@ -78,6 +92,7 @@ def app():
     log('compartir', act.strip()[:200]); shot('9_compartir'); sh('input keyevent 4'); time.sleep(2)
     w.js('__adn.perfiles()'); time.sleep(2); shot('10_perfiles'); w.js('__adn.fantasmas()'); time.sleep(2); shot('11_fantasmas'); w.js('document.querySelector(".sel").click()'); time.sleep(15); shot('12_fantasma'); log('fantasma', w.js('return [document.querySelector(".cart")?.innerText,__adn.errores]')); w.js('__back()'); time.sleep(1)
     w = carpeta(w); w.js('__back()'); time.sleep(1)
+    persona(w)
     w.js('__adn.P.tema="caramelo";__adn.G.pref("tema","caramelo");location.reload()'); time.sleep(8); shot('13_caramelo'); log('buscar versión', w.js('const n=await import("/js/nativo.js");try{return await n.buscarVersion()||"al día"}catch(e){return "error "+e.message}'))
 def actualizar():
     adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())

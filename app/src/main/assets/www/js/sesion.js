@@ -21,7 +21,7 @@ export class Sesion {
     const LW = this.lienzo.width, LH = this.lienzo.height, a = performance.now(); g.save(); if (this.espejo) { g.translate(LW, 0); g.scale(-1, 1); } g.drawImage(v, 0, 0, LW, LH); g.restore();
     const p = detectar(this.lienzo, this.espejo), c = completo(p); this.ms = this.ms * .9 + (performance.now() - a) * .1; if (p && (this.vistos = (this.vistos || 0) + 1) > 14 && this.ms > 48) aligerar(); this.estela.push(p); this.tes = (this.tes || []); this.tes.push(a); while (this.tes.length && a - this.tes[0] > 420) { this.tes.shift(); this.estela.shift(); }
     this.debajo && this.debajo(g, LW, LH, p, c); // el fantasma va entre la imagen y el esqueleto
-    esqueleto(g, p, LW, LH, this.estela, '#000', !c.ok && c.falta !== 'manos');
+    esqueleto(g, p, LW, LH, this.estela, '#000', !c.ok && c.falta !== 'manos', this.colores);
     if (this.marca) { const z = LH * .026; g.font = `800 ${z}px Baloo`; g.textBaseline = 'top'; g.lineJoin = 'round'; g.lineWidth = z * .22; g.strokeStyle = '#0009'; g.fillStyle = '#fff'; g.strokeText(this.marca, z, z * .8); g.fillText(this.marca, z, z * .8); }
     if (this.puntos != null) { const z = LH * .05, x = LW - z * .5; g.font = `800 ${z}px Baloo`; g.textBaseline = 'bottom'; g.textAlign = 'right'; g.lineJoin = 'round'; g.lineWidth = z * .2; g.strokeStyle = '#000a'; g.fillStyle = '#ffe14d'; const n = this.puntos.toLocaleString('es-AR'); g.strokeText(n, x, LH - z * .3); g.fillText(n, x, LH - z * .3); g.textAlign = 'left'; }
     this.cuadro && this.cuadro({ t: m.captureTime || t || performance.now(), medio: m.mediaTime == null ? v.currentTime : m.mediaTime, p, c });

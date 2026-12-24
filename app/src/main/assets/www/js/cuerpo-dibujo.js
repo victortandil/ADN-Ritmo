@@ -3,13 +3,13 @@
 export const TINTAS = { cabeza: '#FFFFFF', torso: '#FFE14A', brazoI: '#FF3D7F', brazoD: '#23B5F5', piernaI: '#FF8A1F', piernaD: '#4BE07A' };
 const HUESOS = [['torso', 11, 12], ['torso', 23, 24], ['torso', 11, 23], ['torso', 12, 24], ['piernaI', 23, 25], ['piernaI', 25, 27], ['piernaI', 27, 31], ['piernaD', 24, 26], ['piernaD', 26, 28], ['piernaD', 28, 32], ['brazoI', 11, 13], ['brazoI', 13, 15], ['brazoI', 15, 19], ['brazoD', 12, 14], ['brazoD', 14, 16], ['brazoD', 16, 20]];
 /** estela: últimas poses, para que se lea el recorrido de manos y pies. */
-export function esqueleto(g, p, w, h, estela = [], borde = '#000', apagado = false) {
+export function esqueleto(g, p, w, h, estela = [], borde = '#000', apagado = false, colores = TINTAS) {
   if (!p) return; const X = i => p[i][0] * w, Y = i => p[i][1] * h, ms = [(X(11) + X(12)) / 2, (Y(11) + Y(12)) / 2], mc = [(X(23) + X(24)) / 2, (Y(23) + Y(24)) / 2], e = Math.max(h * .0035, Math.hypot(ms[0] - mc[0], ms[1] - mc[1]) * .055);
   g.save(); g.lineCap = g.lineJoin = 'round'; if (apagado) g.globalAlpha = .55;
-  if (estela.length > 2) for (const [k, i] of [['brazoI', 15], ['brazoD', 16], ['piernaI', 27], ['piernaD', 28]]) for (let j = 1; j < estela.length; j++) { const a = estela[j - 1], b = estela[j]; if (!a || !b || a[i][2] < .4 || b[i][2] < .4) continue; g.globalAlpha = .75 * j / estela.length; g.strokeStyle = TINTAS[k]; g.lineWidth = e * .9 * j / estela.length; g.beginPath(); g.moveTo(a[i][0] * w, a[i][1] * h); g.lineTo(b[i][0] * w, b[i][1] * h); g.stroke(); }
+  if (estela.length > 2) for (const [k, i] of [['brazoI', 15], ['brazoD', 16], ['piernaI', 27], ['piernaD', 28]]) for (let j = 1; j < estela.length; j++) { const a = estela[j - 1], b = estela[j]; if (!a || !b || a[i][2] < .4 || b[i][2] < .4) continue; g.globalAlpha = .75 * j / estela.length; g.strokeStyle = colores[k]; g.lineWidth = e * .9 * j / estela.length; g.beginPath(); g.moveTo(a[i][0] * w, a[i][1] * h); g.lineTo(b[i][0] * w, b[i][1] * h); g.stroke(); }
   g.globalAlpha = apagado ? .55 : 1; const L = HUESOS.filter(([, a, b]) => p[a][2] > .3 && p[b][2] > .3);
-  for (const paso of [0, 1]) { for (const [k, a, b] of L) { g.strokeStyle = paso ? TINTAS[k] : borde; g.lineWidth = paso ? e : e * 1.8; g.beginPath(); g.moveTo(X(a), Y(a)); g.lineTo(X(b), Y(b)); g.stroke(); }
-    if (p[0][2] > .3) { const r = Math.max(e * 1.6, Math.hypot(X(7) - X(8), Y(7) - Y(8)) * .62, Math.hypot(ms[0] - X(0), ms[1] - Y(0)) * .42), cx = (X(7) + X(8)) / 2, cy = (Y(7) + Y(8)) / 2; g.strokeStyle = paso ? TINTAS.cabeza : borde; g.lineWidth = paso ? e : e * 1.8; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.moveTo(cx, cy + r); g.lineTo(ms[0], ms[1]); g.stroke(); } }
+  for (const paso of [0, 1]) { for (const [k, a, b] of L) { g.strokeStyle = paso ? colores[k] : borde; g.lineWidth = paso ? e : e * 1.8; g.beginPath(); g.moveTo(X(a), Y(a)); g.lineTo(X(b), Y(b)); g.stroke(); }
+    if (p[0][2] > .3) { const r = Math.max(e * 1.6, Math.hypot(X(7) - X(8), Y(7) - Y(8)) * .62, Math.hypot(ms[0] - X(0), ms[1] - Y(0)) * .42), cx = (X(7) + X(8)) / 2, cy = (Y(7) + Y(8)) / 2; g.strokeStyle = paso ? colores.cabeza : borde; g.lineWidth = paso ? e : e * 1.8; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.moveTo(cx, cy + r); g.lineTo(ms[0], ms[1]); g.stroke(); } }
   for (const i of [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28]) if (p[i][2] > .3) { g.fillStyle = borde; g.beginPath(); g.arc(X(i), Y(i), e * 1.05, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(X(i), Y(i), e * .62, 0, 7); g.fill(); }
   g.restore();
 }

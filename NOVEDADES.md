@@ -1,7 +1,7 @@
-Ahora podés bailar con tu propia música.
+Nuevo modo práctica: aprendé los pasos de un fantasma.
 
-- Cargá canciones en cada estilo: suenan esas en la vista previa y al bailar, en lugar de las bases de la app.
-- Cargá una carpeta entera: la app analiza cada canción, la reparte por ritmo y te muestra la lista para corregirla. Con barra de progreso y porcentaje.
-- Calcula el tempo de cada canción. Si se equivoca, lo marcás tocando al pulso.
-- Elegí desde dónde empieza cada tema, o cuál suena siempre.
-- El fantasma baila con la misma canción que usaste.
+- Elegí la velocidad: 0,5x, 0,75x o 1x. La música se hace más lenta sin cambiar el tono.
+- Tu esqueleto se pone verde donde acompañás al fantasma y rojo donde no, con indicaciones como "Brazo derecho: más arriba".
+- Sin puntos: ves qué porcentaje de la canción te sale bien, parte por parte, y podés repetir solo la que te cuesta.
+- Los videos de tus sellos también se pueden ver más lento.
+- Corregido el cartel de aviso que se veía desarmado.
