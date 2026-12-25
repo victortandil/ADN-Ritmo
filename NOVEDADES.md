@@ -1,6 +1,6 @@
-El muro: muchas más poses y cada jugador bien identificado.
+La cámara ve más: no hace falta alejarse tanto.
 
-- 54 poses individuales y 33 de a dos, en cuatro niveles. Suben de dificultad más rápido y las más fáciles dejan de salir.
-- De a dos, cada jugador tiene su color, su nombre encima de la cabeza y su foto en el marcador. El contorno, el hueco y el número en el piso van en su color.
-- Pueden poner sus nombres antes de empezar.
-- Si la cámara se engancha con otra cosa, vuelve a buscar a los jugadores sola.
+- La app elige sola la lente más amplia del teléfono, adelante y atrás.
+- En El muro se usa la imagen completa de la cámara, sin el recorte de antes.
+- En Opciones está "Visión de la cámara", por si preferís la normal.
+- El muro avisa si no entran los brazos levantados.

@@ -7,6 +7,8 @@ window.__nat = (k, a, b) => { if (k === 'vs') avisoVs && avisoVs(a, b); else if 
 const pedir = f => new Promise(r => { const id = String(seq++); espera[id] = r; f(id); });
 export const despierto = on => { N && N.awake(on); };
 export const girar = acostado => { N && N.girar && N.girar(acostado); };
+/** Lentes del teléfono: [{id, lado, ve, zoom}] */
+export const camaras = () => { try { return window.__camaras || (N && N.camaras ? JSON.parse(N.camaras()) : []); } catch (e) { console.warn('lentes', e); return []; } };
 export const volumen = () => N ? N.volume() : 1;
 export const camaraNegada = () => !!(N && N.cameraDenied());
 export const abrirAjustes = () => N && N.openSettings();
