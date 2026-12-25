@@ -58,12 +58,15 @@ export function medidas(L) { const o = { ...MEDIDA }; for (const k in MEDIDA) { 
 export const DUOS = [
   ['El puente', { alto: 1, flex: .8, fuera: [14, 8], pf: [8, 8], pd: [8, 8] }], ['¡Chóquenla!', { alto: .72, flex: .72, fuera: [90, 90], pf: [16, 16], pd: [10, 10] }], ['El abanico', { alto: .3, flex: 1, inc: -20, fuera: [128, 128], pf: [30, 30], pd: [6, 6] }],
   ['La estrella doble', { alto: .5, flex: 1, fuera: [135, 135], pf: [24, 24], pies: true }], ['La montaña', { alto: 1, flex: .75, inc: 13, fuera: [22, 14], pf: [32, 32], pd: [2, 2] }], ['El molino', { alto: .45, flex: .95, fuera: [[172, 172], [18, 8]], pf: [14, 14], pd: [14, 14] }],
-  ['Los patinadores', { alto: .15, flex: .95, inc: -10, fuera: [100, 100], pf: [52, 52], pd: [3, 3] }], ['El balancín', { alto: .5, flex: .9, fuera: [90, 90], baja: true }], ['El paraguas', { tapa: true }],
+  ['Los patinadores', { n: 2, alto: .15, flex: .95, inc: -10, fuera: [100, 100], pf: [52, 52], pd: [3, 3] }], ['El balancín', { n: 2, alto: .5, flex: .9, fuera: [90, 90], baja: true }], ['El paraguas', { n: 2, tapa: true }],
+  ['La doble V', { alto: .05, flex: .95, inc: -12, fuera: [160, 168], pf: [20, 20], pd: [16, 16] }], ['El viento', { n: 2, alto: .5, flex: .9, inc: [20, -20], fuera: [[128, 128], [60, 60]], pf: [14, 14], pd: [14, 14] }], ['Los sumos', { n: 2, alto: .7, flex: .9, fuera: [90, 176], pf: [60, -4], pd: [60, -4] }],
+  ['Los flamencos', { n: 3, alto: .6, flex: .9, fuera: [150, 165], pf: [58, -72], pd: [3, 3] }], ['La doble patada', { n: 3, alto: .85, flex: .8, inc: 10, fuera: [70, 70], pf: [66, 66], pd: [3, 3] }],
 ];
 /** Arma las dos figuras de una pose compartida según el tamaño de cada uno. J: [{M, S, y}] izquierda y derecha, y c: el centro; todo en altos de imagen. Devuelve [{f, x}]. */
-export function armarDuo([, d], J, c) {
+export function armarDuo([, d, vuelta], J, c) {
+  const de = (v, i) => v[vuelta ? 1 - i : i]; // en las que cada uno hace algo distinto, a veces se cambian los papeles
   const [chico, grande] = J[0].S * (1 + J[0].M.cabeza) <= J[1].S * (1 + J[1].M.cabeza) ? [0, 1] : [1, 0], R = J.map(j => (j.M.brazo + j.M.ante + j.M.mano * .6) * j.S * .96), hacer = (i, fuera, dentro, pf, pd, inc = 0) => { const p = ['', 0, inc, fuera, dentro, pf, pd]; return figura(i ? espejar(p) : p, J[i].M); }; let X = J.map(j => j.S * .42), F = [];
-  const base = (i, a) => { if (d.tapa) return i === grande ? hacer(i, [52, -48], [100, 100], [14, 14], [8, 8]) : hacer(i, [48, -52], [48, -52], [58, -6], [58, -6]); if (d.baja && i === chico) return hacer(i, d.fuera, [90, 90], [60, -4], [60, -4]); return hacer(i, Array.isArray(d.fuera[0]) ? d.fuera[i] : d.fuera, [90, 90], d.pf || [10, 10], d.pies ? [a, a] : d.pd || [10, 10], d.inc || 0); };
+  const base = (i, a) => { if (d.tapa) return i === grande ? hacer(i, [52, -48], [100, 100], [14, 14], [8, 8]) : hacer(i, [48, -52], [48, -52], [58, -6], [58, -6]); if (d.baja && i === chico) return hacer(i, d.fuera, [90, 90], [60, -4], [60, -4]); return hacer(i, Array.isArray(d.fuera[0]) ? de(d.fuera, i) : d.fuera, [90, 90], d.pf || [10, 10], d.pies ? [a, a] : d.pd || [10, 10], Array.isArray(d.inc) ? de(d.inc, i) : d.inc || 0); };
   const H = i => { const h = F[i][i ? 'hI' : 'hD']; return { u: h[1] * J[i].S - J[i].y, x: Math.abs(h[0]) * J[i].S * (Math.sign(h[0]) === (i ? -1 : 1) ? 1 : -1) }; }; let P = null;
   for (let v = 0; v < 4; v++) {
     F = J.map((j, i) => base(i, Math.asin(Math.max(0, Math.min(.68, (X[i] - j.M.cadera * j.S) / ((j.M.muslo + j.M.canilla) * j.S)))) / RAD)); const h = [H(0), H(1)];
@@ -72,7 +75,8 @@ export function armarDuo([, d], J, c) {
   }
   return J.map((j, i) => { const f = F[i], s = i ? 'I' : 'D', x = c + (i ? 1 : -1) * X[i]; if (!d.tapa || i === grande) { const h = f['h' + s], t = [(c + P.x - x) / j.S, (P.u + j.y) / j.S], a = j.M.brazo, b = j.M.ante + j.M.mano * .6, vx = t[0] - h[0], vy = t[1] - h[1], L = Math.max(Math.abs(a - b) + .02, Math.min((a + b) * .995, Math.hypot(vx, vy))), ex = vx / (Math.hypot(vx, vy) || 1), ey = vy / (Math.hypot(vx, vy) || 1), p = (a * a + L * L - b * b) / 2 / L, q = Math.sqrt(Math.max(0, a * a - p * p)), n = [1, -1].map(z => [h[0] + ex * p - ey * q * z, h[1] + ey * p + ex * q * z]).sort((u, v) => u[1] - v[1])[0], w = [h[0] + ex * L, h[1] + ey * L], l = Math.hypot(w[0] - n[0], w[1] - n[1]) || 1, g = [(w[0] - n[0]) / l, (w[1] - n[1]) / l]; f['c' + s] = n; f['m' + s] = [n[0] + g[0] * j.M.ante, n[1] + g[1] * j.M.ante]; f['d' + s] = [n[0] + g[0] * (j.M.ante + j.M.mano), n[1] + g[1] * (j.M.ante + j.M.mano)]; } return { f, x }; });
 }
-export function sortearDuo(usadas) { const L = DUOS.filter(p => !usadas.includes(p[0])), p = L[Math.floor(Math.random() * L.length)]; usadas.push(p[0]); if (usadas.length > 5) usadas.shift(); return p; }
+/** tope: 1 a 3, qué tan difíciles pueden salir. */
+export function sortearDuo(usadas, tope = 3) { const L = DUOS.filter(p => !usadas.includes(p[0]) && (p[1].n || 1) <= tope), p = L[Math.floor(Math.random() * L.length)]; usadas.push(p[0]); if (usadas.length > 5) usadas.shift(); return [...p, Math.random() < .5]; }
 /** Elige la próxima pose sin repetir las últimas; los niveles se abren a medida que avanza la partida. */
 export function sortear(n, dif, usadas) { const tope = Math.min(3, 1 + Math.floor((n + dif * 2) / 4)), piso = n + dif * 2 > 11 ? 2 : 1, L = POSES.filter(p => p[1] <= tope && p[1] >= piso && !usadas.includes(p[0])), p = L[Math.floor(Math.random() * L.length)]; usadas.push(p[0]); if (usadas.length > 6) usadas.shift(); return Math.random() < .5 ? espejar(p) : p; }
 export const tiempoMuro = (n, dif) => Math.max([5.2, 3.8, 2.8][dif], [9, 7, 5.6][dif] * .945 ** n);

@@ -84,3 +84,4 @@ input[type=range]{appearance:none;-webkit-appearance:none;height:26px;min-height
 .grito.m{animation-duration:1.3s;top:36%;padding:0 8px;text-wrap:balance}.grito.m span{font-size:30px}.grito.si{color:#7dffab}.grito.no{color:#ff8f9c}.grito.si span{font-size:56px}
 .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fotos.ancha{grid-template-columns:1fr 1fr}.fotos button{position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--ln);min-height:48px}.fotos canvas{display:block;width:100%;height:auto}.fotos span{position:absolute;left:4px;bottom:4px;display:flex;gap:3px}
 .nompose span{display:block;font-size:24px;color:#ffe14d;margin-top:2px}
+.equipo .grito.m{font-size:64px}
