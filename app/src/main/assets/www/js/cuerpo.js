@@ -28,6 +28,8 @@ export function detectar(img, espejo) {
   reloj = Math.max(reloj + 1, Math.round(performance.now())); const r = det.detectForVideo(img, reloj), l = r.landmarks && r.landmarks[0]; if (!l) return null;
   const p = l.map(q => [q.x, q.y, q.visibility]); if (espejo) for (const [a, b] of PAR) { const t = p[a]; p[a] = p[b]; p[b] = t; } return p;
 }
+/** El detector sigue lo último que vio; si se quedó enganchado con algo que no era la persona, esto lo hace buscar de nuevo. */
+export async function buscarDeNuevo() { for (const d of [det, det2]) if (d) try { await d.setOptions({ numPoses: 1 }); } catch (e) { console.warn('detector', e); } }
 /** De a dos: un detector para cada mitad de la imagen. Es más confiable que pedirle dos personas a uno solo, y nadie se confunde con el de al lado. */
 export async function dePares(si) { if (!si) { const v = det2; det2 = null; mitad = null; v && v.close(); return; } await preparar(); det2 = det2 || await crear(tipo, gpu); mitad = [0, 1].map(() => document.createElement('canvas')); }
 let mitad = null; const PARTE = .56, corto = [0, 0]; // las mitades se pisan un poco, para que un brazo abierto no quede cortado; si una agarra al de al lado, se achica un rato
