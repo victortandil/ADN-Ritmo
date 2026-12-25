@@ -1,0 +1,2 @@
+-rw-r--r-- 1 runner runner 50465057 Dec 25 16:37 ADN-Ritmo.apk
+V2 Signer: certificate SHA-256 digest: b367d8e86e7b4327c5fc3a78a54f0e4056d5457088078b76981113333a230220

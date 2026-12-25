@@ -1,0 +1,1 @@
+1ff192f1b853e021d353eb1ff810975e825904e0 v1.12.1 firma=si emulador=success/skipped

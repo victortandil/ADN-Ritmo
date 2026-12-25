@@ -1,0 +1,4 @@
+antes versionName=0.0.1
+aviso Hay una versión nueva: 1.12.1
+Actualizar
+después versionName=1.12.1

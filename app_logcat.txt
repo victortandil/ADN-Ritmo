@@ -1,0 +1,1085 @@
+ not present.
+12-25 16:39:29.036   524   524 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.android is allowlisted but not present.
+12-25 16:39:29.036   524   524 W UserSystemPackageInstaller: com.android.theme.color.palette is allowlisted but not present.
+12-25 16:39:29.036   524   524 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.launcher is allowlisted but not present.
+12-25 16:39:29.036   524   524 W UserSystemPackageInstaller: com.android.theme.color.carbon is allowlisted but not present.
+12-25 16:39:29.036   524   524 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.launcher is allowlisted but not present.
+12-25 16:39:29.036   524   524 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.themepicker is allowlisted but not present.
+12-25 16:39:29.036   524   524 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.themepicker is allowlisted but not present.
+12-25 16:39:29.036   524   524 W UserSystemPackageInstaller: com.android.theme.color.orchid is allowlisted but not present.
+12-25 16:39:29.036   524   524 W UserSystemPackageInstaller: com.android.deskclock is allowlisted but not present.
+12-25 16:39:29.036   524   524 W UserSystemPackageInstaller: com.android.theme.color.purple is allowlisted but not present.
+12-25 16:39:29.036   524   524 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.themepicker is allowlisted but not present.
+12-25 16:39:29.037   524   524 W UserSystemPackageInstaller: com.android.wallpaperpicker is allowlisted but not present.
+12-25 16:39:29.037   524   524 W UserSystemPackageInstaller: com.android.theme.icon.roundedrect is allowlisted but not present.
+12-25 16:39:29.037   524   524 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.settings is allowlisted but not present.
+12-25 16:39:29.037   524   524 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.android is allowlisted but not present.
+12-25 16:39:29.037   524   524 I UserSystemPackageInstaller: Reviewing whitelisted packages due to [firstBoot]
+12-25 16:39:29.045   136   136 I lowmemorykiller: lmkd data connection established
+12-25 16:39:29.045   524   553 I ActivityManager: Connection with lmkd established
+12-25 16:39:29.458   524   524 D SystemServerTiming: OnBootPhase_200_com.android.server.pm.PackageInstallerService$Lifecycle
+12-25 16:39:29.458   524   524 V SystemServerTiming: OnBootPhase_200_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-25 16:39:34.470   524   642 I ArtService: Dexopt result: [packageName = com.google.android.packageinstaller] DexContainerFileDexoptResult{dexContainerFile=/system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=SKIPPED, dex2oatWallTimeMillis=0, dex2oatCpuTimeMillis=0, sizeBytes=0, sizeBeforeBytes=0}
+12-25 16:39:38.074   524   524 I ContentCaptureHelper: Setting logging level to DEBUG
+12-25 16:39:38.384   524   524 D SystemServerTiming: OnBootPhase_480_com.android.server.pm.PackageInstallerService$Lifecycle
+12-25 16:39:38.384   524   524 V SystemServerTiming: OnBootPhase_480_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-25 16:39:38.416   524   524 D SystemServerTiming: OnBootPhase_500_com.android.server.pm.PackageInstallerService$Lifecycle
+12-25 16:39:38.416   524   524 V SystemServerTiming: OnBootPhase_500_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-25 16:39:38.638   524   524 D SystemServerTiming: OnBootPhase_520_com.android.server.pm.PackageInstallerService$Lifecycle
+12-25 16:39:38.638   524   524 V SystemServerTiming: OnBootPhase_520_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-25 16:39:38.696   524   524 D SystemServerTiming: OnBootPhase_550_com.android.server.pm.PackageInstallerService$Lifecycle
+12-25 16:39:38.696   524   524 V SystemServerTiming: OnBootPhase_550_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-25 16:39:39.371   524   524 D SystemServerTiming: OnBootPhase_600_com.android.server.pm.PackageInstallerService$Lifecycle
+12-25 16:39:39.371   524   524 V SystemServerTiming: OnBootPhase_600_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-25 16:39:39.421   973   973 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 16:39:39.429   524   944 I ActivityManager: Process WebViewLoader-x86_64 (pid 973) has died: psvc PER 
+12-25 16:39:39.506   524   524 D SystemServerTimingAsync: ssm.onStartUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+12-25 16:39:39.506   524   524 V SystemServerTimingAsync: ssm.onStartUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-25 16:39:43.764   524   544 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.pm.PackageInstallerService$Lifecycle
+12-25 16:39:43.764   524   544 V ActivityManagerTiming: OnBootPhase_1000_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-25 16:39:44.222  1566  1566 I CrashDataStore: CrashDataStore.getNativeCrashFileInLastStartup():204 Not found file for native crash.
+12-25 16:39:44.400   524   551 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+12-25 16:39:44.400   524   551 V SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-25 16:39:46.238  1857  1857 I UserRestrictionsPolicyHandler: Build type DEBUG = true
+12-25 16:39:47.431  1566  1704 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-25 16:39:50.713  1744  2531 I A       : Loaded shared library: nativecrashreporter
+12-25 16:39:51.400  1638  1949 I AiAiAdaptiveAudio: AdaptiveAudio config updated, new config=AdaptiveAudioConfig{shouldEnableAdaptiveAudio=false, shouldBypassQprCheck=false, shouldLimitCalibration=true, shouldShowDebugNotification=false, userSettingDefaultValue=false, crashOnError=true, shouldShowPromoNotification=false, useSilenceDetectorStateBugFix=false}
+12-25 16:39:51.703   197   197 I tombstoned: received crash request for pid 1111
+12-25 16:39:51.972   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-25 16:39:51.972   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-25 16:39:51.972   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-25 16:39:52.179   197   197 I tombstoned: received crash request for pid 524
+12-25 16:39:52.278   197   197 I tombstoned: received crash request for pid 1699
+12-25 16:39:52.327   197   197 I tombstoned: received crash request for pid 1064
+12-25 16:39:52.355   197   197 I tombstoned: received crash request for pid 1052
+12-25 16:39:52.392   197   197 I tombstoned: received crash request for pid 1012
+12-25 16:39:52.483  1784  2691 W android.youtube: Long monitor contention with owner ThreadPoolForeg (2657) at void org.chromium.net.X509Util.ensureInitialized()(PG:7) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 164ms
+12-25 16:39:52.772   524   552 I ActivityManager: Start proc 2768:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-25 16:39:52.838   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-25 16:39:52.863   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-25 16:39:52.864   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-25 16:39:53.029   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-25 16:39:53.101   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-25 16:39:53.180   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-25 16:39:53.366   197   197 I tombstoned: received crash request for pid 848
+12-25 16:39:53.373   150   150 I libc    : Requested dump for pid 150 (binder:150_2)
+12-25 16:39:53.466  2847  2847 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-25 16:39:53.467   197   197 I tombstoned: received crash request for pid 150
+12-25 16:39:53.467  2847  2847 I crash_dump64: performing dump of process 150 (target tid = 150)
+12-25 16:39:53.485   160   160 I libc    : Requested dump for pid 160 (binder:160_2)
+12-25 16:39:53.703  2872  2872 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-25 16:39:53.703   197   197 I tombstoned: received crash request for pid 160
+12-25 16:39:53.704  2872  2872 I crash_dump64: performing dump of process 160 (target tid = 160)
+12-25 16:39:53.724   336   336 I libc    : Requested dump for pid 336 (binder:336_2)
+12-25 16:39:53.762  2879  2879 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-25 16:39:53.762   197   197 I tombstoned: received crash request for pid 336
+12-25 16:39:53.762  2879  2879 I crash_dump64: performing dump of process 336 (target tid = 336)
+12-25 16:39:53.806   337   337 I libc    : Requested dump for pid 337 (binder:337_3)
+12-25 16:39:53.936  2768  2768 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome isIsolated=false
+12-25 16:39:53.999  2891  2891 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-25 16:39:54.000   197   197 I tombstoned: received crash request for pid 337
+12-25 16:39:54.001  2891  2891 I crash_dump64: performing dump of process 337 (target tid = 337)
+12-25 16:39:54.044   397   397 I libc    : Requested dump for pid 397 (audioserver)
+12-25 16:39:54.152  2768  2928 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~2gldqmZYrZwIMkiW468b6Q==/com.android.chrome-Hh3c-iPhjX3fkcjliJuXrw==/Chrome.apk
+12-25 16:39:54.154  2768  2928 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=1
+12-25 16:39:54.186   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-25 16:39:54.186   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-25 16:39:54.186   524   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-25 16:39:54.352  2768  2928 I cr_LibraryLoader: Successfully loaded native library
+12-25 16:39:54.371  2768  2928 I cr_CachingUmaRecorder: Flushed 21 samples from 21 histograms.
+12-25 16:39:55.022  2950  2950 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-25 16:39:55.022   197   197 I tombstoned: received crash request for pid 397
+12-25 16:39:55.022  2950  2950 I crash_dump64: performing dump of process 397 (target tid = 397)
+12-25 16:39:55.230  2282  2782 I org.webrtc.Logging: CrashStartupListener: Checking conference crashes for 0 account(s).
+12-25 16:39:55.654   401   401 I libc    : Requested dump for pid 401 (surfaceflinger)
+12-25 16:39:55.683  3062  3062 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-25 16:39:55.683   197   197 I tombstoned: received crash request for pid 401
+12-25 16:39:55.684  3062  3062 I crash_dump64: performing dump of process 401 (target tid = 401)
+12-25 16:39:55.738   429   429 I libc    : Requested dump for pid 429 (drmserver)
+12-25 16:39:55.834  3080  3080 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-25 16:39:55.835   197   197 I tombstoned: received crash request for pid 429
+12-25 16:39:55.835  3080  3080 I crash_dump64: performing dump of process 429 (target tid = 429)
+12-25 16:39:55.871   460   460 I libc    : Requested dump for pid 460 (binder:460_2)
+12-25 16:39:56.211  3125  3125 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-25 16:39:56.216   197   197 I tombstoned: received crash request for pid 460
+12-25 16:39:56.216  3125  3125 I crash_dump64: performing dump of process 460 (target tid = 460)
+12-25 16:39:56.279   197   197 I tombstoned: received crash request for pid 465
+12-25 16:39:56.343   470   470 I libc    : Requested dump for pid 470 (mediametrics)
+12-25 16:39:56.394   524   576 I ActivityManager: Killing 1784:com.google.android.youtube/u0a139 (adj 905): change com.google.android.gms
+12-25 16:39:56.433   524   576 I ActivityManager: Killing 1413:com.google.android.gms.persistent/u0a131 (adj 0): change com.google.android.gms
+12-25 16:39:56.437   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 1000ms for connection
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 11000ms for connection
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 21000ms for start-requested
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 31000ms for connection
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 41000ms for connection
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 51000ms for connection
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 61000ms for connection
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.GetToken in 71000ms for connection
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.PushMessagingRegistrarProxy in 81000ms for connection
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 91000ms for connection
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 101000ms for start-requested
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.account.authenticator.GoogleAccountAuthenticatorService in 111000ms for connection
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 121000ms for start-requested
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps in 131000ms for connection
+12-25 16:39:56.438   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 141000ms for connection
+12-25 16:39:56.445   524   576 I ActivityManager: Killing 1475:com.google.android.gms/u0a131 (adj 0): change com.google.android.gms
+12-25 16:39:56.446   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 150992ms for connection
+12-25 16:39:56.446   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 160992ms for start-requested
+12-25 16:39:56.446   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.sharing.SharingTileService in 170992ms for connection
+12-25 16:39:56.447   524   576 I ActivityManager: Killing 1713:com.google.android.apps.youtube.music/u0a156 (adj 0): change com.google.android.gms
+12-25 16:39:56.790  1603  1733 E AndroidFutures: Timeout exceeded waiting on crashApplicationOnFailure future. Waited 6000 MILLISECONDS. Allowing future npd@26c5e8b[status=PENDING, delegate=[lmz@774cb68[status=PENDING]]] to continue anyway.
+12-25 16:39:57.215  1744  2227 I cr_CronetLibraryLoader: Cronet version: 102.0.4973.2, arch: x86_64
+12-25 16:39:57.596  1744  2207 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-25 16:39:57.614  3171  3171 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-25 16:39:57.615   197   197 I tombstoned: received crash request for pid 470
+12-25 16:39:57.615  3171  3171 I crash_dump64: performing dump of process 470 (target tid = 470)
+12-25 16:39:57.642   471   471 I libc    : Requested dump for pid 471 (mediaserver)
+12-25 16:39:57.662   524   551 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+12-25 16:39:57.662   524   551 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-25 16:39:57.771  1744  3249 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed_new"
+12-25 16:39:57.771  1744  3249 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed"
+12-25 16:39:57.775  1744  3249 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+12-25 16:39:57.809  1744  2207 I cr_LibraryLoader: Successfully loaded native library
+12-25 16:39:57.809  1744  2207 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-25 16:39:57.813   524   552 I ActivityManager: Start proc 3255:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-25 16:39:58.314  3255  3255 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_service
+12-25 16:39:58.323  3255  3255 W cr_PlatformSer-Internal: GMS is installed but not enabled
+12-25 16:39:58.349  3256  3256 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-25 16:39:58.349   197   197 I tombstoned: received crash request for pid 471
+12-25 16:39:58.351  3256  3256 I crash_dump64: performing dump of process 471 (target tid = 471)
+12-25 16:39:58.453  3255  3323 I cr_VariationsUtils: Scheduling seed download job
+12-25 16:39:58.505   197   197 I tombstoned: received crash request for pid 479
+12-25 16:39:58.715  1143  1143 I libc    : Requested dump for pid 1143 (droid.bluetooth)
+12-25 16:39:58.761  3345  3345 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-25 16:39:58.761   197   197 I tombstoned: received crash request for pid 1143
+12-25 16:39:58.761  3345  3345 I crash_dump64: performing dump of process 1143 (target tid = 1143)
+12-25 16:39:58.905  3255  3318 I cr_VariationsUtils: Downloading new seed
+12-25 16:39:59.156   197   197 I tombstoned: received crash request for pid 2104
+12-25 16:39:59.232   524   542 I ActivityManager: Killing 1111:com.google.android.apps.nexuslauncher/u0a169 (adj 0): user request after error
+12-25 16:39:59.318   524  2402 W ActivityManager: Scheduling restart of crashed service com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService in 1000ms for connection
+12-25 16:39:59.321   524  2402 W ActivityManager: Scheduling restart of crashed service com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener in 10973ms for connection
+12-25 16:40:00.048  3255  3318 I cr_VariationsSeedFetch: Fetched first run seed in 1133 ms
+12-25 16:40:00.307   524   576 I ActivityManager: Killing 3469:com.android.intentresolver/u0a92 (adj 0): change com.android.intentresolver
+12-25 16:40:00.831   524   576 I ActivityManager: Killing 3491:com.android.nfc/1027 (adj 905): change com.android.nfc
+12-25 16:40:02.032   524   576 I ActivityManager: Killing 2282:com.google.android.gm/u0a143 (adj 0): change com.google.android.gm
+12-25 16:40:02.033   524   576 W ActivityManager: Scheduling restart of crashed service com.google.android.gm/.job.GoogleMailWidgetAndShortcutSwitchJob$GoogleMailWidgetAndShortcutSwitchJobService in 1000ms for connection
+12-25 16:40:02.193  3705  3705 D nativeloader: Configuring clns-shared-6 for other apk /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/GooglePackageInstaller/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.packageinstaller:/system/priv-app/GooglePackageInstaller:/system/lib64:/system_ext/lib64
+12-25 16:40:02.712   524  3769 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.PackageInstallerService$Lifecycle
+12-25 16:40:02.712   524  3769 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-25 16:40:03.710   524   576 I ActivityManager: Killing 3816:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-25 16:40:04.910  3782  3879 I org.webrtc.Logging: CrashStartupListener: Checking conference crashes for 0 account(s).
+12-25 16:40:05.504  1566  1630 I Environment: Environment.isPackageInstalled():237 com.bitstrips.imoji is not installed
+12-25 16:40:08.646  1066  1078 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-25 16:40:08.854  1066  1078 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-25 16:40:08.863  1066  1078 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-25 16:40:08.906  1066  1078 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-25 16:40:09.148  1066  1078 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-25 16:40:09.171  1066  1078 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-25 16:40:09.172  1066  1078 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-25 16:40:21.736   524  2421 W system_server: Long monitor contention with owner PackageInstaller (595) at boolean com.android.server.pm.PackageInstallerSession.streamValidateAndCommit()(PackageInstallerSession.java:2207) waiters=0 in int com.android.server.pm.PackageInstallerSession.getInstallerUid() for 179ms
+12-25 16:40:21.791   524   576 D PackageInstallerSession: Marking session 1080999564 as applied
+12-25 16:40:22.812  4437  4437 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-25 16:40:22.822  4437  4437 I cr_LibraryLoader: Successfully loaded native library
+12-25 16:40:22.822  4437  4437 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-25 16:40:22.827  4437  4468 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.victortandil.adnritmo/app_webview/variations_seed_new"
+12-25 16:40:22.827  4437  4468 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.victortandil.adnritmo/app_webview/variations_seed"
+12-25 16:40:22.828  4437  4468 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+12-25 16:40:22.839  4437  4437 W cr_PlatformSer-Internal: GMS is installed but not enabled
+12-25 16:40:22.888   524   552 I ActivityManager: Start proc 4478:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.victortandil.adnritmo/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 16:40:22.958  4478  4478 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 16:40:22.962  4478  4478 I cr_ChildProcessService: Creating new ChildProcessService pid=4478
+12-25 16:40:22.981   524   552 I ActivityManager: Start proc 4505:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-25 16:40:23.073  4478  4502 I cr_LibraryLoader: Successfully loaded native library
+12-25 16:40:23.073  4478  4502 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+12-25 16:40:23.137  4505  4505 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+12-25 16:40:23.161  3255  3323 I cr_VariationsUtils: Throttling seed download job
+12-25 16:40:23.161  3255  3323 I cr_VariationsUtils: Writing new seed to app's data directory
+12-25 16:40:23.250  4505  4505 I cr_LibraryLoader: Successfully loaded native library
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: Exception in upload method
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.cd.g.a.f.e(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-25 16:40:23.602  1744  2270 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-25 16:40:23.666  4505  4541 W cr_AWNetworkFetcherTask: IOException during downloadToFile.
+12-25 16:40:23.666  4505  4541 W cr_AWNetworkFetcherTask: java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+12-25 16:40:23.666  4505  4541 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+12-25 16:40:23.666  4505  4541 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+12-25 16:40:23.666  4505  4541 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-25 16:40:23.666  4505  4541 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-25 16:40:23.666  4505  4541 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-25 16:40:23.903  4437  4472 W ADNRitmo: 404 favicon.ico
+12-25 16:40:23.903  4437  4472 W ADNRitmo: java.io.FileNotFoundException: www/favicon.ico
+12-25 16:40:23.903  4437  4472 W ADNRitmo: 	at android.content.res.AssetManager.nativeOpenAsset(Native Method)
+12-25 16:40:23.903  4437  4472 W ADNRitmo: 	at android.content.res.AssetManager.open(AssetManager.java:904)
+12-25 16:40:23.903  4437  4472 W ADNRitmo: 	at android.content.res.AssetManager.open(AssetManager.java:881)
+12-25 16:40:23.903  4437  4472 W ADNRitmo: 	at com.victortandil.adnritmo.MainActivity$Client.shouldInterceptRequest(MainActivity.java:180)
+12-25 16:40:23.903  4437  4472 W ADNRitmo: 	at I9.a(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:79)
+12-25 16:40:23.903  4437  4472 W ADNRitmo: 	at org.chromium.android_webview.AwContentsBackgroundThreadClient.shouldInterceptRequestFromNative(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:39.492  4437  4437 I ADNRitmo: WARNING sin GPU Error: prueba sin GPU @https://appassets.androidplatform.net/js/cuerpo.js:14
+12-25 16:40:41.245  4437  4437 I ADNRitmo: LOG Graph successfully started running. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:40:41.429  4437  4437 I ADNRitmo: ERROR INFO: Created TensorFlow Lite XNNPACK delegate for CPU. @https://appassets.androidplatform.net/js/app.js:28
+12-25 16:40:45.291  4478  4502 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:49.328  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:49.335  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:49.336  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:49.344  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isZoomSupported(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:49.354  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceSupportedFormats(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:49.363  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:49.928  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:49.963  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:49.964  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:49.968  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:50.153  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:50.158  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:50.159  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:50.179  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:50.353  4437  4834 E cr_VideoCapture: CameraDevice.StateCallback onOpened
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:50.523  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:50.530  4437  4483 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:50.537  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:50.545  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:40:50.549  4437  4525 E cr_VideoCapture: 	... 4 more
+12-25 16:41:19.284  4437  4472 I cr_MediaCodecBridge: create MediaCodec video decoder, mime video/x-vnd.on2.vp8
+12-25 16:41:20.470  4437  4437 I ADNRitmo: WARNING Clamping calculated audio bitrate (160000bps) to the maximum (128000bps) @https://appassets.androidplatform.net/js/sesion.js:32
+12-25 16:41:20.479   524   836 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4437 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f callingPack=com.victortandil.adnritmo req=1 flags=0x0 sdk=35
+12-25 16:41:21.624  4437  4437 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f
+12-25 16:41:24.018  4437  4437 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f
+12-25 16:41:26.607  4437  4437 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f
+12-25 16:41:27.178  4437  4437 I ADNRitmo: LOG Graph successfully started running. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:41:27.178  4437  4437 I ADNRitmo: LOG modelo liviano por velocidad @https://appassets.androidplatform.net/js/cuerpo.js:45
+12-25 16:41:27.302  4437  4437 I ADNRitmo: ERROR INFO: Created TensorFlow Lite XNNPACK delegate for CPU. @https://appassets.androidplatform.net/js/app.js:28
+12-25 16:41:27.584  4437  4437 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the following Content Security Policy directive: "connect-src 'self' blob: data: https://api.github.com".
+12-25 16:41:27.584  4437  4437 I ADNRitmo:  @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:41:27.584  4437  4437 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the document's Content Security Policy. @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:41:27.590  4437  4437 I ADNRitmo: LOG Graph finished closing successfully. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:41:28.960  4437  4437 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f
+12-25 16:41:30.035   524   836 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/4437 clientId=android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f
+12-25 16:41:30.273  4437  4472 W cr_MediaCodecBridge: Releasing: c2.goldfish.vp8.decoder
+12-25 16:41:30.299  4437  4437 I ADNRitmo: LOG ADN análisis {"n":39,"cob":0.28205128205128205,"err":"cuerpo","modelo":{"tipo":"lite","gpu":false}} @https://appassets.androidplatform.net/js/app.js:239
+12-25 16:41:30.320  4437  4472 W cr_MediaCodecBridge: Codec released
+12-25 16:41:37.890  4437  4472 I cr_MediaCodecBridge: create MediaCodec video decoder, mime video/x-vnd.on2.vp8
+12-25 16:41:38.756  4437  5088 W chromium: [WARNING:sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+12-25 16:41:38.783  4437  4437 I ADNRitmo: WARNING Clamping calculated audio bitrate (160000bps) to the maximum (128000bps) @https://appassets.androidplatform.net/js/sesion.js:32
+12-25 16:41:38.957   524  1765 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4437 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f callingPack=com.victortandil.adnritmo req=1 flags=0x0 sdk=35
+12-25 16:41:41.676  4437  4437 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f
+12-25 16:41:44.006  4437  4437 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f
+12-25 16:41:46.606  4437  4437 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f
+12-25 16:41:48.947  4437  4437 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f
+12-25 16:41:50.767   524  1104 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/4437 clientId=android.media.AudioManager@43ca90eorg.chromium.content.browser.AudioFocusDelegate@82a6f2f
+12-25 16:41:51.028  4437  4437 I ADNRitmo: LOG ADN análisis {"n":64,"cob":0.984375,"cod":"E5 A6 F6 R4 S5 P- V3","modelo":{"tipo":"lite","gpu":false}} @https://appassets.androidplatform.net/js/app.js:239
+12-25 16:41:51.346  4437  4472 W cr_MediaCodecBridge: Releasing: c2.goldfish.vp8.decoder
+12-25 16:41:51.354  4437  4472 W cr_MediaCodecBridge: Codec released
+12-25 16:42:26.548  4437  4437 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the following Content Security Policy directive: "connect-src 'self' blob: data: https://api.github.com".
+12-25 16:42:26.548  4437  4437 I ADNRitmo:  @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:42:26.548  4437  4437 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the document's Content Security Policy. @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:42:53.882  5420  5420 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 16:42:53.887  5420  5420 I AndroidRuntime: Using default boot image
+12-25 16:42:53.887  5420  5420 I AndroidRuntime: Leaving lock profiling enabled
+12-25 16:42:53.959  5420  5420 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 16:42:53.996  5420  5420 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-25 16:42:53.997  5420  5420 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-25 16:42:53.997  5420  5420 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-25 16:42:53.998  5420  5420 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-25 16:42:55.211  5420  5420 D AndroidRuntime: Shutting down VM
+12-25 16:43:13.771  5526  5555 W NativeCrashHandlerImpl: unable to load native_crash_handler_jni
+12-25 16:43:13.771  5526  5555 W NativeCrashHandlerImpl: java.lang.UnsatisfiedLinkError: dlopen failed: library "libnative_crash_handler_jni.so" not found
+12-25 16:43:13.771  5526  5555 W NativeCrashHandlerImpl: 	at com.google.android.libraries.performance.primes.metrics.crash.NativeCrashHandlerImpl.b(PG:2)
+12-25 16:43:18.662  5627  5627 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 16:43:18.667  5627  5627 I AndroidRuntime: Using default boot image
+12-25 16:43:18.667  5627  5627 I AndroidRuntime: Leaving lock profiling enabled
+12-25 16:43:18.733  5627  5627 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 16:43:18.770  5627  5627 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-25 16:43:18.770  5627  5627 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-25 16:43:18.771  5627  5627 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-25 16:43:18.771  5627  5627 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 16:43:19.834  5627  5627 D AndroidRuntime: Shutting down VM
+12-25 16:43:22.964  5667  5667 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 16:43:22.976  5667  5667 I AndroidRuntime: Using default boot image
+12-25 16:43:22.976  5667  5667 I AndroidRuntime: Leaving lock profiling enabled
+12-25 16:43:23.048  5667  5667 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 16:43:23.084  5667  5667 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-25 16:43:23.087  5667  5667 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-25 16:43:23.087  5667  5667 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-25 16:43:23.089  5667  5667 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 16:43:24.124  5667  5667 D AndroidRuntime: Shutting down VM
+12-25 16:43:33.261   524  2415 I ActivityManager: Killing 4437:com.victortandil.adnritmo/u0a192 (adj 0): stop com.victortandil.adnritmo due to from pid 5730
+12-25 16:43:33.266   524  2415 I ActivityManager: Killing 4478:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-25 16:43:36.153  5758  5758 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-25 16:43:36.161  5758  5758 I cr_LibraryLoader: Successfully loaded native library
+12-25 16:43:36.162  5758  5758 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-25 16:43:36.167  5758  5758 I cr_VariationsUtils: Loaded seed with age 216s
+12-25 16:43:36.170  5758  5758 W cr_PlatformSer-Internal: GMS is installed but not enabled
+12-25 16:43:36.194   524   552 I ActivityManager: Start proc 5787:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.victortandil.adnritmo/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 16:43:36.210  5787  5787 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 16:43:36.212  5787  5787 I cr_ChildProcessService: Creating new ChildProcessService pid=5787
+12-25 16:43:36.306  5787  5806 I cr_LibraryLoader: Successfully loaded native library
+12-25 16:43:36.306  5787  5806 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+12-25 16:43:37.078  5758  5799 W ADNRitmo: 404 favicon.ico
+12-25 16:43:37.078  5758  5799 W ADNRitmo: java.io.FileNotFoundException: www/favicon.ico
+12-25 16:43:37.078  5758  5799 W ADNRitmo: 	at android.content.res.AssetManager.nativeOpenAsset(Native Method)
+12-25 16:43:37.078  5758  5799 W ADNRitmo: 	at android.content.res.AssetManager.open(AssetManager.java:904)
+12-25 16:43:37.078  5758  5799 W ADNRitmo: 	at android.content.res.AssetManager.open(AssetManager.java:881)
+12-25 16:43:37.078  5758  5799 W ADNRitmo: 	at com.victortandil.adnritmo.MainActivity$Client.shouldInterceptRequest(MainActivity.java:180)
+12-25 16:43:37.078  5758  5799 W ADNRitmo: 	at I9.a(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:79)
+12-25 16:43:37.078  5758  5799 W ADNRitmo: 	at org.chromium.android_webview.AwContentsBackgroundThreadClient.shouldInterceptRequestFromNative(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:43:46.154  5787  5806 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-25 16:43:46.293  5758  5758 I ADNRitmo: WARNING sin GPU Error: prueba sin GPU @https://appassets.androidplatform.net/js/cuerpo.js:14
+12-25 16:43:47.818  5758  5758 I ADNRitmo: LOG Graph successfully started running. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:43:53.595  5758  5807 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:43:53.603  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:43:53.646  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:43:53.691  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:43:53.709  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isZoomSupported(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:43:53.713  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceSupportedFormats(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:43:53.718  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:43:57.147  5758  5758 I ADNRitmo: ERROR INFO: Created TensorFlow Lite XNNPACK delegate for CPU. @https://appassets.androidplatform.net/js/app.js:28
+12-25 16:43:58.395  5758  5758 I ADNRitmo: WARNING Clamping calculated audio bitrate (160000bps) to the maximum (128000bps) @https://appassets.androidplatform.net/js/sesion.js:32
+12-25 16:44:33.522  5758  5758 I ADNRitmo: LOG ADN análisis {"n":165,"cob":1,"cod":"E8 A7 F4 R3 S9 P2 V7","modelo":{"tipo":"lite","gpu":false}} @https://appassets.androidplatform.net/js/app.js:239
+12-25 16:44:39.243  5758  5807 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:44:39.245  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:44:39.263  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:44:39.266  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:44:39.270  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:44:45.789   524  2470 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/5758 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3 callingPack=com.victortandil.adnritmo req=1 flags=0x0 sdk=35
+12-25 16:44:46.754  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:44:47.664  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the following Content Security Policy directive: "connect-src 'self' blob: data: https://api.github.com".
+12-25 16:44:47.664  5758  5758 I ADNRitmo:  @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:44:47.668  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the document's Content Security Policy. @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:44:49.235  5758  5758 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:44:51.731  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:44:59.145  5758  5758 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:01.714  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:04.110  5758  5758 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:06.671  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:09.074  5758  5758 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:11.697  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:14.169  5758  5758 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:16.719  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:19.155  5758  5758 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:21.762  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:24.095  5758  5758 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:26.748  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:29.087  5758  5758 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:31.696  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:34.052  5758  5758 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:36.704  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:39.110  5758  5758 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:41.675  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:44.042  5758  5758 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:46.763  5758  5758 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:47.620   524  2398 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/5758 clientId=android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:45:47.620   524  2398 I MediaFocusControl: AudioFocus  removeFocusStackEntry(): removing entry for android.media.AudioManager@55b22c2org.chromium.content.browser.AudioFocusDelegate@7118d3
+12-25 16:46:24.129  5787  5806 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-25 16:46:24.137  5758  5758 I ADNRitmo: WARNING sin GPU Error: prueba sin GPU @https://appassets.androidplatform.net/js/cuerpo.js:14
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:46:24.182  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:46:24.190  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:46:24.191  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:46:24.192  5758  5807 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:46:24.235  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:46:25.341  5758  5758 I ADNRitmo: LOG Graph successfully started running. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:46:26.676  5758  5758 I ADNRitmo: ERROR INFO: Created TensorFlow Lite XNNPACK delegate for CPU. @https://appassets.androidplatform.net/js/app.js:28
+12-25 16:46:50.937  5758  5758 I ADNRitmo: ERROR Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216. @https://appassets.androidplatform.net/js/muro.js:109
+12-25 16:46:55.360  5758  5807 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:46:55.361  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:46:55.366  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:46:55.368  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:46:55.371  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:47:21.776  5758  5807 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:47:21.783  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:47:21.800  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:47:21.801  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: getCameraCharacteristics: 
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at Dw0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:1)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+12-25 16:47:21.833  5758  5830 E cr_VideoCapture: 	... 4 more
+12-25 16:47:25.488  5758  5758 I ADNRitmo: LOG Graph successfully started running. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:47:25.513  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the following Content Security Policy directive: "connect-src 'self' blob: data: https://api.github.com".
+12-25 16:47:25.513  5758  5758 I ADNRitmo:  @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:47:25.514  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the document's Content Security Policy. @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:47:26.202  5758  5758 I ADNRitmo: LOG Graph successfully started running. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:47:26.278  5758  5758 I ADNRitmo: ERROR INFO: Created TensorFlow Lite XNNPACK delegate for CPU. @https://appassets.androidplatform.net/js/app.js:28
+12-25 16:47:26.475  5758  5758 I ADNRitmo: ERROR INFO: Created TensorFlow Lite XNNPACK delegate for CPU. @https://appassets.androidplatform.net/js/app.js:28
+12-25 16:47:36.780  1066  1079 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-25 16:47:36.835  1066  1079 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-25 16:47:36.838  1066  1079 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-25 16:47:39.274  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the following Content Security Policy directive: "connect-src 'self' blob: data: https://api.github.com".
+12-25 16:47:39.274  5758  5758 I ADNRitmo:  @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:47:39.274  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the document's Content Security Policy. @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:47:39.274  5758  5758 I ADNRitmo: LOG Graph finished closing successfully. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:47:39.275  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the following Content Security Policy directive: "connect-src 'self' blob: data: https://api.github.com".
+12-25 16:47:39.275  5758  5758 I ADNRitmo:  @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:47:39.275  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the document's Content Security Policy. @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:47:39.275  5758  5758 I ADNRitmo: LOG Graph finished closing successfully. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:47:46.189  5758  5758 I ADNRitmo: LOG Graph successfully started running. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:47:47.398  5758  5758 I ADNRitmo: LOG Graph successfully started running. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:47:47.520  5758  5758 I ADNRitmo: ERROR INFO: Created TensorFlow Lite XNNPACK delegate for CPU. @https://appassets.androidplatform.net/js/app.js:28
+12-25 16:47:47.710  5758  5758 I ADNRitmo: ERROR INFO: Created TensorFlow Lite XNNPACK delegate for CPU. @https://appassets.androidplatform.net/js/app.js:28
+12-25 16:47:47.962  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the following Content Security Policy directive: "connect-src 'self' blob: data: https://api.github.com".
+12-25 16:47:47.962  5758  5758 I ADNRitmo:  @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:47:47.963  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the document's Content Security Policy. @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:47:47.963  5758  5758 I ADNRitmo: LOG Graph finished closing successfully. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857
+12-25 16:47:47.963  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the following Content Security Policy directive: "connect-src 'self' blob: data: https://api.github.com".
+12-25 16:47:47.963  5758  5758 I ADNRitmo:  @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:47:47.963  5758  5758 I ADNRitmo: ERROR Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the document's Content Security Policy. @https://appassets.androidplatform.net/lib/vision_bundle.mjs:1
+12-25 16:47:47.963  5758  5758 I ADNRitmo: LOG Graph finished closing successfully. @https://appassets.androidplatform.net/lib/wasm/vision_wasm_internal.js:1857

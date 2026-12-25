@@ -1,0 +1,99 @@
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+equipo Google sdk_gphone64_x86_64, Android 14, WebView 113.0.5672.136
+grabación ['video/mp4;codecs=avc1.42E01F,mp4a.40.2: false', 'video/mp4: false', 'video/webm;codecs=vp8,opus: true']
+modelo [{'tipo': 'full', 'gpu': False}, 2948]
+vista previa True
+cámara [720, 1280, 'No te veo\nParate frente al teléfono', []]
+cuerpo cortado Falta el cuerpo completo
+
+Solo se ve entero el 28 % del tiempo: en el resto, no se ven los pies. Para armar el sello necesito al menos el 60 %, de la cabeza a los pies.
+
+Elegir otro video
+Ahora no
+sello ['E5 A6 F6 R4 S5 P- V3', 0.984375, 540, 960, 64, 2273352, 'video/webm']
+/sdcard/Movies/ADN Ritmo:
+total 2228
+-rwxrwx--- 1 u0_a179 media_rw 2273352 2026-12-25 16:42 ADN-Ritmo-sello-1798216910935.webm
+
+/sdcard/Pictures/ADN Ritmo:
+total 492
+-rwxrwx--- 1 u0_a179 media_rw 496029 2026-12-25 16:42 ADN-Ritmo-sello-1798216910935.png
+
+compartir topResumedActivity=ActivityRecord{a6cc53d u0 com.android.intentresolver/.ChooserActivity t8}
+  ResumedActivity: ActivityRecord{a6cc53d u0 com.android.intentresolver/.ChooserActivity t8}
+fantasma [None, []]
+música encontrada [['La Mona Jimenez - Prueba.mp3', 'Music/varios', 20428], ['Tema de prueba.mp3', 'Music/Cumbia', 20428], ['descargada.mp3', 'Download', 20428], ['enganchado cumbia.mp3', 'Download', 1222844]]
+enganchado largo ['cumbia', 101.64, 1223, 122.43, 14.167650531286895, 4741]
+selector de carpeta True True
+reparto Así quedan
+
+Tocá el estilo para cambiarlo. Las que están para confirmar no se agregan solas.
+
+Reconocidas (2)
+Tema de prueba
+por la carpeta
+Cumbia
+La Mona Jimenez - Prueba
+por el artista
+Cuarteto
+Agregar 2 canciones
+canciones [['cuarteto', [['La Mona Jimenez - Prueba', 134.26, 0.005]]], ['cumbia', [['Tema de prueba', 101.52, 0.005]]]]
+suena después de reiniciar ['Tema de prueba', 101.52, 9.456264775413713, 432455]
+baile con cámara ['E8 A7 F4 R3 S9 P2 V7', 1, 'base', 165]
+velocidad real a 0,5x 0.501
+práctica 0,5x
+0,75x
+1x
+9 %
+de la canción bien
+Te cuesta la parte 2
+Tocá su número para repetirla sola
+1
+2
+3
+4
+5
+6
+9 %
+de la canción te salió bien
+fin Tu práctica
+9 %
+de la canción te sale bien
+
+A velocidad 0,5x, con el fantasma de Prueba.
+
+Parte por parte
+Parte 1
+38 %
+Parte 2
+0 %
+Parte 3
+0 %
+Parte 4
+15 %
+Parte 5
+0 %
+Parte 6
+0 %
+
+Lo que más te cuesta copiar: brazo izquierdo.
+
+Seguir practicando
+Repetir la parte 2, la más difícil
+Bailar por puntos
+versus sin Servicios de Google (tiene que avisar, no cerrarse) []
+portada Así baila uno de tus perfiles
+buscar versión al día
+el muro ['fin', 1, 0, 0, 207] ['0\nmuros superados\n\nTu récord: 0. Hiciste 0 puntos', []]
+verificación de la GPU [None, None]
+lentes [[{'id': '1', 'lado': 'user', 've': 66, 'zoom': 1}], ['']]
+giro de pantalla [[412, 915], [866, 412], [412, 915]]
+bailarín 3D [752, []]
+en vivo cam conpj pjgrande
+vista previa ['¿Queda bien?', '', 'Dura 5,0 s', []]
+manos [[3187, 152, [None, None]], 0, []]
+total 92
+-rwxrwx--- 1 u0_a179 media_rw 89604 2026-12-25 16:47 prueba-nico.glb
+
+animación exportada []
