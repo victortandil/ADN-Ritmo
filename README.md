@@ -32,3 +32,16 @@ Los rasgos describen un baile, no lo califican. Dos registros de la misma person
 | Bases musicales y sonidos | Propios |
 | Media3, de Google | Apache 2.0 |
 | Nearby Connections (Servicios de Google Play) | Condiciones de Google |
+
+## Animaciones para otros juegos
+
+La sección **Animaciones** convierte un movimiento filmado en una animación de esqueleto (GLB, 30 cuadros por segundo). El archivo está hecho a la medida del personaje elegido y conserva los nombres originales de sus huesos, así que se aplica sobre ese mismo personaje en el juego:
+
+```js
+const g = await loader.loadAsync('saludo-nico.glb');
+const mixer = new THREE.AnimationMixer(personaje);
+mixer.clipAction(g.animations[0]).play();
+// en cada cuadro: mixer.update(dt)
+```
+
+Para otro personaje hay que cargar su `.glb` en la app y exportar de nuevo. Sirven esqueletos humanos con nombres de Mixamo, Unreal, VRM, 3ds Max o Blender. No se animan los dedos ni la cara.

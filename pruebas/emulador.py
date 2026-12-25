@@ -110,6 +110,23 @@ def app():
     try: # los bailarines 3D usan WebGL: va al final por si el emulador no lo aguanta
         w.js('__adn.P.baila="ramos";__adn.inicio()'); time.sleep(12); log('bailarín 3D', w.js('return [document.querySelector("#bail").width,__adn.errores]')); shot('24_bailarin'); w.js('document.querySelector("#bail").click()'); time.sleep(2); shot('25_elenco')
     except Exception as e: log('bailarín 3D: no se pudo probar acá', e)
+    animacion(w)
+def animacion(w): # se graba un movimiento con el personaje copiando en vivo, se mira y se exporta
+    try:
+        w.js("window.__sinGPU=true;const {pose}=await import('/js/bailarin.js'),{muneco}=await import('/js/cuerpo-dibujo.js'),c=document.createElement('canvas');c.width=288;c.height=512;const g=c.getContext('2d'),t0=performance.now();setInterval(()=>{g.fillStyle='#b8c6cc';g.fillRect(0,0,288,400);g.fillStyle='#7d5f55';g.fillRect(0,400,288,112);g.save();g.translate(-75,32);muneco(g,pose((performance.now()-t0)/1000,60),438,438);g.restore()},90);navigator.mediaDevices.getUserMedia=async()=>c.captureStream(12);__adn.ANIM.entrar()"); time.sleep(3); shot('29_animaciones')
+        w.js('[...document.querySelectorAll("button")].find(b=>b.textContent.includes("Grabar movimiento")).click()'); listo = False
+        for i in range(120):
+            time.sleep(1)
+            if w.js('return !!document.querySelector(".rec:not([hidden])")') and not listo: listo = True; shot('30_en_vivo'); log('en vivo', w.js('return document.querySelector(".cam").className'))
+            if w.js('return !!document.querySelector("#vista")'): break
+        for i in range(60):
+            time.sleep(1)
+            if w.js('const e=document.querySelector(".estado");return !!e&&!e.textContent'): break
+        shot('31_queda_bien'); log('vista previa', w.js('return [document.querySelector("h1").textContent,document.querySelector(".estado").textContent,document.querySelector(".ajustes p").textContent,__adn.errores]'))
+        toca = lambda t: w.js('[...document.querySelectorAll("#hoja button,#app button")].find(b=>b.textContent.includes("%s")).click()' % t)
+        toca('Queda bien'); time.sleep(1); w.js('document.querySelector("#hoja input").value="Prueba"'); toca('Listo'); time.sleep(2); toca('Exportar'); time.sleep(1); shot('32_exportar'); toca('Guardar'); time.sleep(12)
+        x = sh('ls -la "/sdcard/Download/ADN Ritmo"'); log(x); log('animación exportada' if re.search(r'prueba-\w+\.glb\s', x) else 'FALTA el .glb', w.js('return __adn.errores')); w.js('__back()')
+    except Exception as e: shot('falla_animacion'); log('animación: no se pudo probar acá', e)
 def actualizar():
     adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())
     sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(6); w.js('document.querySelector(".hola .k")?.click()'); time.sleep(3); w.js('__back()'); time.sleep(6)

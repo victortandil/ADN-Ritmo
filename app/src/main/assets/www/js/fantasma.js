@@ -33,3 +33,14 @@ export class Fantasma {
   get ultimo() { const L = this.marcas.slice(-14); return L.length ? L.reduce((a, b) => a + b, 0) / L.length : 0; }
   get total() { return this.marcas.length ? this.marcas.reduce((a, b) => a + b, 0) / this.marcas.length : null; }
 }
+
+/** Acomoda cada postura de la cámara para que un personaje la copie en el momento. */
+export class Vivo {
+  constructor(espejo) { this.espejo = espejo; this.L = []; }
+  /** p: lo que da detectar(). Devuelve los puntos para Personaje.dibujar, o null si todavía no hay con qué. */
+  poner(p, asp) {
+    const q = this.espejo ? p.map(v => [1 - v[0], v[1], v[2], v[3]]) : p, m = medida(q, asp); if (!(m.S > .08)) return null; const T = p.cuerpo || 0, y = (q[27][1] + q[28][1] - q[11][1] - q[12][1]) / 2 / m.S;
+    this.L.push({ ...m, T, inc: T && y > .5 ? ((q[11][3] + q[12][3] - q[27][3] - q[28][3]) / 2 / T) / y : 0 }); if (this.L.length > 90) this.L.shift(); const L = this.L, S = med(L.map(a => a.S)), pie = med(L.map(a => a.pie)), x = med(L.map(a => a.x)), t = med(L.map(a => a.T)), k = Math.max(-.7, Math.min(.7, med(L.map(a => a.inc)))), y0 = (q[23][1] + q[24][1]) / 2, K = .415;
+    return q.map(v => [.5 + Math.max(-1.2, Math.min(1.2, (v[0] * asp - x) / S)) * K, .87 + (v[1] - pie) / S * K, Math.max(.35, v[2]), t ? (v[3] / t + (v[1] - y0) / S * k) * K : undefined]);
+  }
+}

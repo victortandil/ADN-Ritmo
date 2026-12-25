@@ -1,5 +1,8 @@
-Bailarines 3D más fieles.
+Animaciones para tus juegos.
 
-- Los sellos nuevos guardan también la profundidad de cada movimiento: cuánto se acerca o se aleja cada parte del cuerpo.
-- Con eso los bailarines giran cuando girás vos, se inclinan bien y ponen brazos y piernas adelante o atrás según corresponda.
-- Los sellos que ya tenías siguen funcionando igual que antes.
+- Nueva sección Animaciones: grabá un movimiento de 3 a 30 segundos, o sacalo de un video o de un perfil.
+- Vista en vivo: mientras grabás, el personaje que elijas copia tus movimientos. Tocá el recuadro para agrandar tu cámara.
+- Al terminar, el personaje repite la acción para que decidas si queda bien o la grabás de nuevo.
+- Podés recortar, hacer que se repita sin corte, dejarla en el lugar y cambiar de personaje.
+- Exporta en GLB, solo la animación o con el personaje. También podés cargar tus propios personajes en GLB.
+- Corregido: los bailarines 3D aparecían de espaldas con los bailes grabados con la cámara frontal.

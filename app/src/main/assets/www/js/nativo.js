@@ -19,6 +19,11 @@ export async function elegirVideo() {
   if (N) return pedir(id => N.pickType(id, 'video/*'));
   return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'video/*'; i.onchange = () => r(i.files[0] ? URL.createObjectURL(i.files[0]) : null); i.oncancel = () => r(null); i.click(); });
 }
+/** Un modelo 3D (.glb) del teléfono. */
+export async function elegirModelo() {
+  if (N) { const u = await pedir(id => N.pickType(id, '*/*')); return u ? (await fetch(u + '?raw')).blob() : null; }
+  return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.glb'; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); });
+}
 export const convertir = u => N ? pedir(id => N.convertVideo(id, u)) : Promise.resolve(null);
 export async function guardar(blob, nombre, modo) { // modo: gallery | share
   if (!N) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return 'ok'; }
