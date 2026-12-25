@@ -30,11 +30,11 @@ export function detectar(img, espejo) {
 }
 /** De a dos: un detector para cada mitad de la imagen. Es más confiable que pedirle dos personas a uno solo, y nadie se confunde con el de al lado. */
 export async function dePares(si) { if (!si) { const v = det2; det2 = null; mitad = null; v && v.close(); return; } await preparar(); det2 = det2 || await crear(tipo, gpu); mitad = [0, 1].map(() => document.createElement('canvas')); }
-let mitad = null; const PARTE = .56; // las mitades se pisan un poco, para que un brazo abierto no quede cortado
+let mitad = null; const PARTE = .56, corto = [0, 0]; // las mitades se pisan un poco, para que un brazo abierto no quede cortado; si una agarra al de al lado, se achica un rato
 /** Las personas que se ven, sobre la imagen sin espejar: una, o la de la izquierda y la de la derecha. */
 export function detectarVarios(img) {
   reloj = Math.max(reloj + 1, Math.round(performance.now())); const uno = (d, c, x0, k) => { const l = d.detectForVideo(c, reloj).landmarks[0]; return l ? l.map(q => [x0 + q.x * k, q.y, q.visibility]) : null; }; if (!mitad) { const p = uno(det, img, 0, 1); return p ? [p] : []; }
-  const w = Math.round(img.width * PARTE); return [det, det2].map((d, i) => { const c = mitad[i], x = i ? img.width - w : 0; if (c.width !== w || c.height !== img.height) { c.width = w; c.height = img.height; } c.getContext('2d', { alpha: false }).drawImage(img, x, 0, w, img.height, 0, 0, w, img.height); const p = uno(d, c, x / img.width, w / img.width), m = p && (p[23][0] + p[24][0]) / 2; return p && (i ? m > .47 : m < .53) ? p : null; }).filter(Boolean);
+  return [det, det2].map((d, i) => { const w = Math.round(img.width * (corto[i]-- > 0 ? .46 : PARTE)), c = mitad[i], x = i ? img.width - w : 0; if (c.width !== w || c.height !== img.height) { c.width = w; c.height = img.height; } c.getContext('2d', { alpha: false }).drawImage(img, x, 0, w, img.height, 0, 0, w, img.height); const p = uno(d, c, x / img.width, w / img.width), m = p && (p[23][0] + p[24][0]) / 2; if (p && (i ? m > .47 : m < .53)) return p; if (p) corto[i] = 12; return null; }).filter(Boolean);
 }
 /** ¿Se ve el cuerpo entero? Devuelve { ok, falta, lejos } */
 export function completo(p) {
