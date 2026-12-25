@@ -9,7 +9,7 @@ import { analizar, RASGOS, PARTES, NOMBRE } from './analisis.js';
 import { afiche, huella, tintas, nombresRitmos, fechaTxt } from './sello.js';
 import { Sesion, audio, salida, sonar, componer, tocar } from './sesion.js';
 import { animar, Elenco, BAILARINES } from './bailarin.js';
-import { Fantasma } from './fantasma.js';
+import { Fantasma, profundidad } from './fantasma.js';
 import * as M from './canciones.js';
 import { crearVersus } from './versus.js';
 import { crearMuro } from './muro.js';
@@ -239,7 +239,8 @@ async function terminar(E, { cuadros, tramos, vid, w, al, repetir, ids, subido, 
   const marca = fantasma ? { puntos: fantasma.puntos, pct: fantasma.pct } : { puntos: 0, pct: 0 }; if (a.error && pelea) { E.cerrar(); pelea.termino(marca); return; }
   if (a.error) { E.cerrar(); inicio(); sonar('error', .4); const f = FALTA[a.falta] || FALTA.cuerpo, pc = Math.round((a.cobertura || 0) * 100); hoja(a.error === 'pocos' ? 'El teléfono no llegó a seguirte' : a.error === 'quieto' ? 'Casi no hubo movimiento' : a.error === 'falla' ? 'No pude leer los movimientos' : 'Falta el cuerpo completo', h('span', { html: emo(a.error === 'quieto' ? '🧍' : '🙆', 96), style: 'align-self:center' }), h('p', { textContent: a.error === 'pocos' ? 'Se pudieron leer muy pocos movimientos. Cerrá otras apps y probá de nuevo, con más tiempo de baile.' : a.error === 'quieto' ? 'Movete un poco más para que pueda registrar tu ritmo.' : a.error === 'falla' ? 'Probá de nuevo. Si se repite, mandá el registro de errores desde Opciones.' : `Solo se ve entero el ${pc} % del tiempo${f ? `: en el resto, ${f[1]}` : ''}. Para armar el sello necesito al menos el 60 %, de la cabeza a los pies.` }), tecla('🔁', subido ? 'Elegir otro video' : 'Intentar de nuevo', () => { cerrarHoja(); repetir(); }, '.pr'), tecla('', 'Ahora no', cerrarHoja)); return; }
   const poses = new Float32Array(cuadros.length * 100); cuadros.forEach((c, i) => { poses[i * 100] = c.t; if (c.p) c.p.forEach((q, j) => { poses[i * 100 + 1 + j * 3] = q[0]; poses[i * 100 + 2 + j * 3] = q[1]; poses[i * 100 + 3 + j * 3] = q[2]; }); });
-  const s = { id: Date.now(), uid: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`, nombre: subido ? '' : P.nombre, ritmos: ids, rasgos: a.rasgos, cuerpo: a.cuerpo, curvas: a.curvas, tramos: a.tramos, pistas: tramos.map(({ id, t0, t1, bpm, cancion, titulo, desde }) => ({ id, t0, t1, bpm, cancion, titulo, desde })), codigo: a.codigo, cobertura: a.cobertura, w, al, poses, video: !!vid, subido: !!subido, espejo: !!espejo, fantasma: fantasma || null };
+  const prof = profundidad(cuadros);
+  const s = { id: Date.now(), uid: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`, nombre: subido ? '' : P.nombre, ritmos: ids, rasgos: a.rasgos, cuerpo: a.cuerpo, curvas: a.curvas, tramos: a.tramos, pistas: tramos.map(({ id, t0, t1, bpm, cancion, titulo, desde }) => ({ id, t0, t1, bpm, cancion, titulo, desde })), codigo: a.codigo, cobertura: a.cobertura, w, al, poses, prof, video: !!vid, subido: !!subido, espejo: !!espejo, fantasma: fantasma || null };
   try { await G.poner(s); if (vid) await G.ponerVideo(s.id, vid); } catch (e) { console.error('guardar', e); avisar('No hay espacio para guardar el video'); s.video = false; try { await G.poner(s); } catch (_) { } }
   E.cerrar(); if (pelea) { pelea.termino({ ...marca, sello: s }); return; } await ver(s, true); if (!s.nombre) setTimeout(() => $('.poster') && $('#hoja').hidden && nombrar(s), 2600);
 }

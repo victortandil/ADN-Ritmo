@@ -1,6 +1,5 @@
-La cámara ve más: no hace falta alejarse tanto.
+Bailarines 3D más fieles.
 
-- La app elige sola la lente más amplia del teléfono, adelante y atrás.
-- En El muro se usa la imagen completa de la cámara, sin el recorte de antes.
-- En Opciones está "Visión de la cámara", por si preferís la normal.
-- El muro avisa si no entran los brazos levantados.
+- Los sellos nuevos guardan también la profundidad de cada movimiento: cuánto se acerca o se aleja cada parte del cuerpo.
+- Con eso los bailarines giran cuando girás vos, se inclinan bien y ponen brazos y piernas adelante o atrás según corresponda.
+- Los sellos que ya tenías siguen funcionando igual que antes.

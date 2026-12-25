@@ -14,8 +14,8 @@ export class Elenco {
     this.f = null;
   }
   pose(t) {
-    if (!this.f) return null; if (t - this.t0 > this.dura) this.sigue(t); if (!this.f) return null; const u = t - this.t0, q = this.f.pose(this.ini + u), cx = (q[23][0] + q[24][0]) / 2 * .6, k = .415; let p = q.map(v => [.5 + (v[0] - cx) * k, .87 + v[1] * k, Math.max(.35, v[2])]);
-    if (this.previa && u < .7) { const a = u / .7, e = a * a * (3 - 2 * a); p = p.map((v, i) => [this.previa[i][0] + (v[0] - this.previa[i][0]) * e, this.previa[i][1] + (v[1] - this.previa[i][1]) * e, 1]); } this.ultima = p; return p;
+    if (!this.f) return null; if (t - this.t0 > this.dura) this.sigue(t); if (!this.f) return null; const u = t - this.t0, q = this.f.pose(this.ini + u), cx = (q[23][0] + q[24][0]) / 2 * .6, k = .415; let p = q.map(v => [.5 + (v[0] - cx) * k, .87 + v[1] * k, Math.max(.35, v[2]), this.f.hondo ? v[3] * k : undefined]);
+    if (this.previa && u < .7) { const a = u / .7, e = a * a * (3 - 2 * a); p = p.map((v, i) => [this.previa[i][0] + (v[0] - this.previa[i][0]) * e, this.previa[i][1] + (v[1] - this.previa[i][1]) * e, 1, v[3]]); } this.ultima = p; return p;
   }
 }
 /** Los que pueden bailar en la portada. El primero se dibuja acá; los demás son modelos 3D. */

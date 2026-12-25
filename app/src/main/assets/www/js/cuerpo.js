@@ -22,11 +22,12 @@ let cambiando = false;
 export async function aligerar(recordar = true) { if (cambiando || tipo !== 'full') return; cambiando = true; try { const l = await crear('lite', gpu), l2 = det2 && await crear('lite', gpu), v = det, v2 = det2; det = l; if (l2) det2 ? det2 = l2 : l2.close(); tipo = 'lite'; setTimeout(() => { v.close(); l2 && v2 && v2.close(); }, 0); if (recordar) try { localStorage.setItem('adn.modelo', 'lite'); } catch (_) { } console.log('modelo liviano por velocidad'); } catch (e) { console.warn('modelo liviano', e); } }
 export const estado = () => ({ tipo, gpu });
 let reloj = 0;
+const talla = m => { const d = k => (m[11][k] + m[12][k] - m[27][k] - m[28][k]) / 2; return Math.hypot(d('x'), d('y'), d('z')); }; // de hombros a tobillos, en metros
 const PAR = [[1, 4], [2, 5], [3, 6], [7, 8], [9, 10], [11, 12], [13, 14], [15, 16], [17, 18], [19, 20], [21, 22], [23, 24], [25, 26], [27, 28], [29, 30], [31, 32]];
-/** Devuelve 33 puntos [x, y, visibilidad] en fracción de la imagen, o null. espejo: la imagen está dada vuelta. */
+/** Devuelve 33 puntos [x, y, visibilidad, cercanía] o null. x e y en fracción de la imagen; la cercanía, en metros hacia la cámara desde la cadera (es una estimación del modelo). espejo: la imagen está dada vuelta. */
 export function detectar(img, espejo) {
   reloj = Math.max(reloj + 1, Math.round(performance.now())); const r = det.detectForVideo(img, reloj), l = r.landmarks && r.landmarks[0]; if (!l) return null;
-  const p = l.map(q => [q.x, q.y, q.visibility]); if (espejo) for (const [a, b] of PAR) { const t = p[a]; p[a] = p[b]; p[b] = t; } return p;
+  const m = r.worldLandmarks && r.worldLandmarks[0], p = l.map((q, i) => [q.x, q.y, q.visibility, m ? -m[i].z : 0]); p.cuerpo = m ? talla(m) : 0; if (espejo) for (const [a, b] of PAR) { const t = p[a]; p[a] = p[b]; p[b] = t; } return p;
 }
 /** El detector sigue lo último que vio; si se quedó enganchado con algo que no era la persona, esto lo hace buscar de nuevo. */
 export async function buscarDeNuevo() { for (const d of [det, det2]) if (d) try { await d.setOptions({ numPoses: 1 }); } catch (e) { console.warn('detector', e); } }
