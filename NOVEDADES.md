@@ -1,8 +1,7 @@
-Animaciones para tus juegos.
+Animaciones con manos y dedos.
 
-- Nueva sección Animaciones: grabá un movimiento de 3 a 30 segundos, o sacalo de un video o de un perfil.
-- Vista en vivo: mientras grabás, el personaje que elijas copia tus movimientos. Tocá el recuadro para agrandar tu cámara.
-- Al terminar, el personaje repite la acción para que decidas si queda bien o la grabás de nuevo.
-- Podés recortar, hacer que se repita sin corte, dejarla en el lugar y cambiar de personaje.
-- Exporta en GLB, solo la animación o con el personaje. También podés cargar tus propios personajes en GLB.
-- Corregido: los bailarines 3D aparecían de espaldas con los bailes grabados con la cámara frontal.
+- Las animaciones nuevas siguen también las muñecas y los dedos: mano abierta, puño, señalar, pulgar arriba.
+- En la vista en vivo el personaje mueve los dedos con vos. Si el teléfono no llega a hacerlo en el momento, las manos se leen al terminar de grabar.
+- También funciona con los videos que subas.
+- Se puede apagar antes de grabar o después, en los ajustes de la animación.
+- La app avisa si el personaje que elegiste no puede mover los dedos por cómo está hecho su modelo.

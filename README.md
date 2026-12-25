@@ -24,7 +24,7 @@ Los rasgos describen un baile, no lo califican. Dos registros de la misma person
 
 | Recurso | Licencia |
 |---|---|
-| MediaPipe Tasks Vision y modelos Pose Landmarker, de Google | Apache 2.0 |
+| MediaPipe Tasks Vision y modelos Pose Landmarker y Hand Landmarker, de Google | Apache 2.0 |
 | three.js r170 y meshoptimizer (`lib/tres.js`) | MIT |
 | Bailarines 3D (`personajes/`): Nico, Ramos, Mateo y Lucía, del juego La Casa sin Luz, y el robot, aportados por el autor del repositorio | Origen y licencia por confirmar |
 | Fluent Emoji, de Microsoft | MIT |
@@ -44,4 +44,4 @@ mixer.clipAction(g.animations[0]).play();
 // en cada cuadro: mixer.update(dt)
 ```
 
-Para otro personaje hay que cargar su `.glb` en la app y exportar de nuevo. Sirven esqueletos humanos con nombres de Mixamo, Unreal, VRM, 3ds Max o Blender. No se animan los dedos ni la cara.
+Para otro personaje hay que cargar su `.glb` en la app y exportar de nuevo. Sirven esqueletos humanos con nombres de Mixamo, Unreal, VRM, 3ds Max o Blender. Se animan también las muñecas y los dedos, si el modelo los tiene: los cinco, o los cuatro largos juntos cuando comparten un solo hueso. No se anima la cara.

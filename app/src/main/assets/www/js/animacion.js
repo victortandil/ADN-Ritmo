@@ -1,4 +1,5 @@
 // Convierte una toma en una animación de esqueleto (un clip por hueso) y la exporta en GLB, lista para three.js, Blender, Unity o Godot.
+import { TomaManos } from './dedos.js';
 import { AnimationClip, AnimationMixer, QuaternionKeyframeTrack, VectorKeyframeTrack, GLTFExporter, Quaternion, Vector3 } from '../lib/tres.js';
 export { Personaje } from './bailarin3d.js';
 export const FPS = 30; const respiro = () => new Promise(r => setTimeout(r));
@@ -11,14 +12,14 @@ const distancia = (p, q) => { let s = 0; for (const i of [13, 14, 15, 16, 25, 26
  * P: Personaje. f: Fantasma con la toma. a y b: principio y fin en segundos.
  * bucle: el final empalma con el principio. lugar: sin desplazarse. suave: quita el temblor del detector.
  */
-export async function hornear(P, f, { a, b, bucle, lugar, suave, nombre }, sigue = () => true, avance = () => { }) {
+export async function hornear(P, f, { a, b, bucle, lugar, suave, nombre, manos, dedos }, sigue = () => true, avance = () => { }) {
   const t0 = f.F[0].t, t1 = f.F[f.F.length - 1].t, mezcla = bucle ? Math.min(12, Math.floor((b - a) * FPS / 3)) : 0, pre = Math.min(20, Math.floor((a - t0) * FPS)), extra = bucle ? Math.min(12, Math.floor((t1 - b) * FPS)) : 0, n = Math.max(2, Math.round((b - a) * FPS)); let L = [];
   for (let i = -pre; i <= n + extra; i++) L.push(f.pose(a + i / FPS).map(v => [v[0], v[1], v[2], v[3] === undefined || !f.hondo ? 0 : v[3]])); if (suave) L = suavizar(L, 1.4);
   let fin = n; if (bucle) { let m = 1e9; for (let i = Math.max(mezcla + 2, n - 12); i <= n + extra; i++) { const d = distancia(L[pre], L[pre + i]) + distancia(L[pre + 1], L[Math.min(L.length - 1, pre + i + 1)]) + .0004 * (i - n) ** 2; if (d < m) { m = d; fin = i; } } } // el corte se corre hasta medio segundo para caer donde la postura más se parece a la inicial
   const N = pre + fin + 1, huesos = P.q0.map(([h]) => h), Q = huesos.map(() => new Float32Array(N * 4)), C = [], esc = P.tor + P.lado[0].mu + P.lado[0].pi, bajo = L.map(p => Math.max(p[27][1], p[28][1])), piso = media(bajo.map((_, i) => Math.max(...bajo.slice(Math.max(0, i - 16), i + 17))), 5), x = L.map(p => (p[23][0] + p[24][0]) / 2), xl = media(x, 14), v = new Vector3(), con = f.hondo;
-  const pose = i => con ? L[i] : L[i].map(q => [q[0], q[1], q[2]]); P.olvidar(); P.o.updateMatrixWorld(true); for (let r = 0; r < 24; r++) P.posar(pose(0), 1); let reloj = performance.now();
+  const pose = i => con ? L[i] : L[i].map(q => [q[0], q[1], q[2]]); P.olvidar(); P.o.updateMatrixWorld(true); const TM = manos && dedos !== false ? new TomaManos(manos, suave) : null, conManos = i => { if (TM) P.manos = TM.en(a + (i - pre) / FPS); }; conManos(0); for (let r = 0; r < 24; r++) P.posar(pose(0), 1); let reloj = performance.now();
   for (let i = 0; i < N; i++) {
-    const base = P.posar(pose(i), 1), salto = Math.max(0, piso[i] - bajo[i] - .035) * esc; P.b.cadera.getWorldPosition(v); v.x = (lugar ? (x[i] - xl[i]) : x[i] - x[pre]) * esc; v.y += P.piso - base + Math.min(.6, salto); P.b.cadera.parent.worldToLocal(v); C.push([v.x, v.y, v.z]);
+    conManos(i); const base = P.posar(pose(i), 1), salto = Math.max(0, piso[i] - bajo[i] - .035) * esc; P.b.cadera.getWorldPosition(v); v.x = (lugar ? (x[i] - xl[i]) : x[i] - x[pre]) * esc; v.y += P.piso - base + Math.min(.6, salto); P.b.cadera.parent.worldToLocal(v); C.push([v.x, v.y, v.z]);
     huesos.forEach((h, j) => { const q = h.quaternion, o = Q[j], k = i * 4, s = i && o[k - 4] * q.x + o[k - 3] * q.y + o[k - 2] * q.z + o[k - 1] * q.w < 0 ? -1 : 1; o[k] = q.x * s; o[k + 1] = q.y * s; o[k + 2] = q.z * s; o[k + 3] = q.w * s; });
     if (performance.now() - reloj > 24) { avance(i / N); await respiro(); if (!sigue()) return null; reloj = performance.now(); }
   }

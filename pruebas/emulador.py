@@ -123,6 +123,7 @@ def animacion(w): # se graba un movimiento con el personaje copiando en vivo, se
             time.sleep(1)
             if w.js('const e=document.querySelector(".estado");return !!e&&!e.textContent'): break
         shot('31_queda_bien'); log('vista previa', w.js('return [document.querySelector("h1").textContent,document.querySelector(".estado").textContent,document.querySelector(".ajustes p").textContent,__adn.errores]'))
+        log('manos', w.js("const M=await import('/js/manos.js'),t=performance.now();await M.prepararManos();const a=document.createElement('canvas');a.width=512;a.height=256;const b=performance.now(),r=M.leer(a,[[.5,.5],[.5,.5]]);const o=[Math.round(b-t),Math.round(performance.now()-b),r];M.soltarManos();const an=(await __adn.G.lista('animaciones')).length;return [o,an,__adn.errores]"))
         toca = lambda t: w.js('[...document.querySelectorAll("#hoja button,#app button")].find(b=>b.textContent.includes("%s")).click()' % t)
         toca('Queda bien'); time.sleep(1); w.js('document.querySelector("#hoja input").value="Prueba"'); toca('Listo'); time.sleep(2); toca('Exportar'); time.sleep(1); shot('32_exportar'); toca('Guardar'); time.sleep(12)
         x = sh('ls -la "/sdcard/Download/ADN Ritmo"'); log(x); log('animación exportada' if re.search(r'prueba-\w+\.glb\s', x) else 'FALTA el .glb', w.js('return __adn.errores')); w.js('__back()')
