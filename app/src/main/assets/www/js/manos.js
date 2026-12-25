@@ -2,10 +2,10 @@
 import { FilesetResolver, HandLandmarker } from '../lib/vision_bundle.mjs';
 import { estado } from './cuerpo.js';
 export { TomaManos, medirMano } from './dedos.js';
-let D = null, carga = null, reloj = 0; const LADO = 256;
+let D = null, carga = null, reloj = 0, conGpu = false; const LADO = 256;
 async function crear(gpu) { const f = await FilesetResolver.forVisionTasks(new URL('../lib/wasm', import.meta.url).href), uno = () => HandLandmarker.createFromOptions(f, { baseOptions: { modelAssetPath: new URL('../modelos/hand_landmarker.task', import.meta.url).href, delegate: gpu ? 'GPU' : 'CPU' }, runningMode: 'VIDEO', numHands: 1, minHandDetectionConfidence: .35, minHandPresenceConfidence: .4, minTrackingConfidence: .4 }); return [await uno(), await uno()]; }
 /** Un detector por mano: cada uno sigue la suya y no se confunden. */
-export function prepararManos() { return carga || (carga = (async () => { const c = document.createElement('canvas'); c.width = c.height = LADO; c.getContext('2d').fillRect(0, 0, LADO, LADO); const probar = async g => { D = await crear(g); for (const d of D) d.detectForVideo(c, ++reloj); }; if (estado().gpu && !window.__sinGPU) try { await probar(true); return true; } catch (e) { console.warn('manos sin GPU', e); } await probar(false); return true; })().catch(e => { carga = null; D = null; throw e; })); }
+export function prepararManos() { return carga || (carga = (async () => { const c = document.createElement('canvas'); c.width = c.height = LADO; c.getContext('2d').fillRect(0, 0, LADO, LADO); const probar = async g => { D = await crear(g); for (const d of D) d.detectForVideo(c, ++reloj); }; if (estado().gpu && !window.__sinGPU) try { await probar(true); conGpu = true; return true; } catch (e) { console.warn('manos sin GPU', e); } conGpu = false; await probar(false); return true; })().catch(e => { carga = null; D = null; throw e; })); }
 export function soltarManos() { const d = D; D = null; carga = null; d && d.forEach(x => x.close()); }
 /** Un recorte por mano, uno al lado del otro. img: la misma imagen en la que se detectó el cuerpo; si está espejada, los recortes salen derechos. p: puntos del cuerpo (los de detectar()). Devuelve qué manos hay para buscar. */
 export function recortar(img, p, espejo, atlas, fijo) {
@@ -19,7 +19,8 @@ export function recortar(img, p, espejo, atlas, fijo) {
 const chico = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = c.height = LADO; return c; });
 /** Lee las dos manos de un par de recortes. Cada una: 63 números (x a la derecha, y hacia arriba, z hacia la cámara, en décimas de milímetro) o null. */
 export function leer(atlas, hay) {
-  if (!D) return [null, null]; reloj++; return [0, 1].map(i => {
+  if (D && conGpu && !estado().gpu) { soltarManos(); conGpu = false; prepararManos().catch(e => console.error('manos', e)); } if (!D) return [null, null]; reloj++; // si la GPU resultó mala para el cuerpo, tampoco se usa acá
+  return [0, 1].map(i => {
     if (!hay[i]) return null; chico[i].getContext('2d', { alpha: false }).drawImage(atlas, i * LADO, 0, LADO, LADO, 0, 0, LADO, LADO); const r = D[i].detectForVideo(chico[i], reloj), W = r.worldLandmarks && r.worldLandmarks[0], L = r.landmarks && r.landmarks[0]; if (!W || Math.hypot(L[0].x - hay[i][0], L[0].y - hay[i][1]) > .3) return null; // si la muñeca cae lejos de donde debe estar, es la otra mano
     const o = new Int16Array(63); W.forEach((q, j) => { o[j * 3] = Math.round(q.x * 1e4); o[j * 3 + 1] = Math.round(-q.y * 1e4); o[j * 3 + 2] = Math.round(-q.z * 1e4); }); o.lado = r.handedness[0] && r.handedness[0][0]; return o;
   });

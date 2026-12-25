@@ -105,6 +105,7 @@ def app():
         if e and e[0] == 'medir': shot('27_muro_medir')
         if w.js('return !!document.querySelector(".fotos")'): fin = True; break
     time.sleep(1); log('el muro', e, w.js('return [document.querySelector(".logro")?.innerText,__adn.errores]')); shot('28_muro_fin'); assert fin and e[1] >= 1, 'el muro no terminó'
+    log('verificación de la GPU', w.js('return [localStorage.getItem("adn.gpu2"),localStorage.getItem("adn.gpu.nota")]'))
     log('lentes', w.js('return [__adn.camaras(), (await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="videoinput").map(d=>d.label)]'))
     a = w.js('const n=await import("/js/nativo.js"),z=()=>[innerWidth,innerHeight],r=[z()];n.girar(true);await new Promise(o=>setTimeout(o,3000));r.push(z());n.girar(false);await new Promise(o=>setTimeout(o,3000));r.push(z());return r'); log('giro de pantalla', a); assert a[1][0] > a[1][1] and a[2][0] < a[2][1], 'no giró'
     try: # los bailarines 3D usan WebGL: va al final por si el emulador no lo aguanta
